@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossario e fonti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.search{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}
+@media(max-width:1000px){.search{top:57px}}
+.search input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.search output{font-size:14px;color:var(--ink2);white-space:nowrap}
+dl.gl{margin:8px 0}
+dl.gl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dl.gl dt{font-family:Literata,Georgia,serif;font-weight:600;font-size:18px}
+dl.gl dd{margin:2px 0 0}
+dl.gl dd small{display:block;margin-top:3px;font-size:13.5px}
+dl.gl mark{background:var(--vio-soft);color:inherit;border-radius:3px}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.letters[hidden]{display:none}
+.letters a{display:inline-block;min-width:30px;padding:3px 6px;text-align:center;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:14px}
+dl.gl h3{margin:1.2em 0 .2em;color:var(--vio)}
+</style>
+</head>
+<body data-page="glossario.html">
+<header class="topbar"><b>Percezione visiva</b><button class="btn" type="button" aria-controls="side">Indice</button></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Indice del corso"></nav>
+<main class="main">
+<div class="col">
+<h1>Glossario e fonti</h1>
+<p class="lead">Tutti i termini del corso con la loro definizione e un rimando alla sezione in cui sono spiegati, la bibliografia completa pagina per pagina e qualche lettura per approfondire.</p>
+
+<h2 id="termini" data-short="Glossario">Glossario</h2>
+<div class="search"><input id="q" type="search" placeholder="Cerca un termine o una parola nella definizione" aria-label="Cerca nel glossario"><output id="qn"></output></div>
+<div class="letters" id="letters"></div>
+<dl class="gl" id="gl"></dl>
+
+<h2 id="bibliografia" data-short="Bibliografia">Bibliografia, pagina per pagina</h2>
+<p>Le 110 voci elencate nelle sezioni «Fonti» delle singole pagine, raccolte qui nell’ordine in cui compaiono. Una fonte usata in più pagine compare in ciascuna. Accanto a ogni studio, nel testo delle pagine, è indicato il livello di prova con cui è stato citato.</p>
+<h3 id="fonti-0">0. <a href="index.html">Introduzione</a></h3>
+<ul class="fonti">
+  <li>Loschky L. C., Larson A. M., Magliano J. P., Smith T. J. (2015). <a href="https://doi.org/10.1371/journal.pone.0142474">What Would Jaws Do? The Tyranny of Film and the Relationship between Gaze and Higher-Level Narrative Film Comprehension</a>. PLoS ONE 10(11): e0142474.</li>
+  <li>Itti L., Koch C., Niebur E. (1998). A Model of Saliency-Based Visual Attention for Rapid Scene Analysis. IEEE Transactions on Pattern Analysis and Machine Intelligence 20(11): 1254–1259. Base del modello usato nella figura in alto.</li>
+</ul>
+<h3 id="fonti-1">1. <a href="occhio.html">Come vede l’occhio</a></h3>
+<ul class="fonti">
+  <li>Curcio C. A., Sloan K. R., Kalina R. E., Hendrickson A. E. (1990). <a href="https://doi.org/10.1002/cne.902920402">Human photoreceptor topography</a>. Journal of Comparative Neurology 292(4): 497–523.</li>
+  <li>O’Shea R. P. (1991). <a href="https://doi.org/10.1068/p200415">Thumb’s rule tested: visual angle of thumb’s width is about 2 deg</a>. Perception 20(3): 415–418.</li>
+  <li>Strasburger H., Rentschler I., Jüttner M. (2011). <a href="https://doi.org/10.1167/11.5.13">Peripheral vision and pattern recognition: a review</a>. Journal of Vision 11(5): 13.</li>
+  <li>ISO 8596, Ophthalmic optics — Visual acuity testing — Standard and clinical optotypes and their presentation (definizione dell’acuità con l’anello di Landolt).</li>
+  <li>Nuthmann A., Smith T. J., Engbert R., Henderson J. M. (2010). CRISP: a computational model of fixation durations in scene viewing. Psychological Review 117(2): 382–405.</li>
+  <li>Henderson J. M., Choi W. (2015). Neural correlates of fixation duration during real-world scene viewing: evidence from fixation-related (FIRE) fMRI. Journal of Cognitive Neuroscience 27(6): 1137–1145.</li>
+  <li>Cronin D. A., Hall E. H., Goold J. E., Hayes T. R., Henderson J. M. (2020). <a href="https://doi.org/10.3389/fpsyg.2019.02915">Eye movements in real-world scene photographs: general characteristics and effects of viewing task</a>. Frontiers in Psychology 10: 2915.</li>
+  <li>Nicolas G., Castet E., Rabier A., Kristensen E., Dojat M., Guérin-Dugué A. (2021). <a href="https://doi.org/10.1167/jov.21.11.19">Neural correlates of intra-saccadic motion perception</a>. Journal of Vision 21(11): 19.</li>
+  <li>Ling X., Silson E. H., McIntosh R. D. (2021). <a href="https://doi.org/10.1371/journal.pone.0254195">Did you see it? A Python tool for psychophysical assessment of the human blind spot</a>. PLoS ONE 16(11): e0254195.</li>
+  <li>Bouma H. (1970). Interaction effects in parafoveal letter recognition. Nature 226: 177–178.</li>
+  <li>Strasburger H. (2020). <a href="https://doi.org/10.1177/2041669520913052">Seven myths on crowding and peripheral vision</a>. i-Perception 11(3).</li>
+  <li>Hartmann E., Lachenmayr B., Brettel H. (1979). The peripheral critical flicker frequency. Vision Research 19(9): 1019–1023.</li>
+  <li>Krajancich B., Kellnhofer P., Wetzstein G. (2021). A perceptual model for eccentricity-dependent spatio-temporal flicker fusion and its applications to foveated graphics. ACM Transactions on Graphics 40(4), SIGGRAPH 2021.</li>
+</ul>
+<h3 id="fonti-2">2. <a href="salienza.html">Cosa attira lo sguardo da sé</a></h3>
+<ul class="fonti">
+  <li>Wolfe J. M. (2021). <a href="https://doi.org/10.3758/s13423-020-01859-9">Guided Search 6.0: an updated model of visual search</a>. Psychonomic Bulletin &amp; Review 28(4): 1060–1092.</li>
+  <li>Kuffler S. W. (1953). Discharge patterns and functional organization of mammalian retina. Journal of Neurophysiology 16(1): 37–68.</li>
+  <li>Hubel D. H., Wiesel T. N. (1959). Receptive fields of single neurones in the cat’s striate cortex. Journal of Physiology 148(3): 574–591. — (1962). Receptive fields, binocular interaction and functional architecture in the cat’s visual cortex. Journal of Physiology 160(1): 106–154.</li>
+  <li>Treisman A. M., Gelade G. (1980). A feature-integration theory of attention. Cognitive Psychology 12(1): 97–136.</li>
+  <li>Treisman A., Souther J. (1985). <a href="https://doi.org/10.1037/0096-3445.114.3.285">Search asymmetry: a diagnostic for preattentive processing of separable features</a>. Journal of Experimental Psychology: General 114(3): 285–310.</li>
+  <li>Wolfe J. M. (1998). What can 1 million trials tell us about visual search? Psychological Science 9(1): 33–39.</li>
+  <li>Koch C., Ullman S. (1985). Shifts in selective visual attention: towards the underlying neural circuitry. Human Neurobiology 4(4): 219–227.</li>
+  <li>Itti L., Koch C., Niebur E. (1998). A model of saliency-based visual attention for rapid scene analysis. IEEE Transactions on Pattern Analysis and Machine Intelligence 20(11): 1254–1259.</li>
+  <li>Yantis S., Jonides J. (1984). <a href="https://doi.org/10.1037/0096-1523.10.5.601">Abrupt visual onsets and selective attention: evidence from visual search</a>. Journal of Experimental Psychology: Human Perception and Performance 10(5): 601–621.</li>
+  <li>Abrams R. A., Christ S. E. (2003). <a href="https://doi.org/10.1111/1467-9280.01458">Motion onset captures attention</a>. Psychological Science 14(5): 427–432.</li>
+  <li>Franconeri S. L., Simons D. J. (2005). <a href="https://doi.org/10.3758/BF03193623">The dynamic events that capture visual attention: a reply to Abrams and Christ (2005)</a>. Perception &amp; Psychophysics 67(6): 962–966.</li>
+  <li>Theeuwes J. (1995). <a href="https://doi.org/10.3758/BF03213269">Abrupt luminance change pops out; abrupt color change does not</a>. Perception &amp; Psychophysics 57(5): 637–644.</li>
+  <li>Lu S., Zhou K. (2005). Stimulus-driven attentional capture by equiluminant color change. Psychonomic Bulletin &amp; Review 12(3): 567–572.</li>
+  <li>Itti L. (2005). Quantifying the contribution of low-level saliency to human eye movements in dynamic scenes. Visual Cognition 12(6): 1093–1123.</li>
+  <li>Carmi R., Itti L. (2006). <a href="https://doi.org/10.1016/j.visres.2006.08.019">Visual causes versus correlates of attentional selection in dynamic scenes</a>. Vision Research 46(26): 4333–4345.</li>
+  <li>Henderson J. M., Hayes T. R. (2017). <a href="https://doi.org/10.1038/s41562-017-0208-0">Meaning-based guidance of attention in scenes as revealed by meaning maps</a>. Nature Human Behaviour 1(10): 743–747.</li>
+</ul>
+<h3 id="fonti-3">3. <a href="cervello.html">Cosa sceglie il cervello</a></h3>
+<ul class="fonti">
+  <li>Yarbus A. L. (1967). Eye Movements and Vision. New York: Plenum Press.</li>
+  <li>DeAngelus M., Pelz J. B. (2009). Top-down control of eye movements: Yarbus revisited. Visual Cognition 17(6–7): 790–811.</li>
+  <li>Greene M. R., Liu T., Wolfe J. M. (2012). Reconsidering Yarbus: a failure to predict observers’ task from eye movement patterns. Vision Research 62: 1–8.</li>
+  <li>Borji A., Itti L. (2014). Defending Yarbus: eye movements reveal observers’ task. Journal of Vision 14(3): 29.</li>
+  <li>Hutson J. P., Smith T. J., Magliano J. P., Loschky L. C. (2017). <a href="https://doi.org/10.1186/s41235-017-0080-5">What is the role of the film viewer? The effects of narrative comprehension and viewing task on gaze control in film</a>. Cognitive Research: Principles and Implications 2: 46.</li>
+  <li>Cerf M., Frady E. P., Koch C. (2009). <a href="https://doi.org/10.1167/9.12.10">Faces and text attract gaze independent of the task: experimental data and computer model</a>. Journal of Vision 9(12): 10.</li>
+  <li>Smith T. J. (2011). <a href="https://www.davidbordwell.net/blog/2011/02/14/watching-you-watch-there-will-be-blood/">Watching you watch There Will Be Blood</a>. Blog Observations on film art di David Bordwell e Kristin Thompson.</li>
+  <li>Friesen C. K., Kingstone A. (1998). <a href="https://doi.org/10.3758/BF03208827">The eyes have it! Reflexive orienting is triggered by nonpredictive gaze</a>. Psychonomic Bulletin &amp; Review 5(3): 490–495.</li>
+  <li>Ristic J., Friesen C. K., Kingstone A. (2002). <a href="https://doi.org/10.3758/BF03196306">Are eyes special? It depends on how you look at it</a>. Psychonomic Bulletin &amp; Review 9(3): 507–513.</li>
+  <li>Tatler B. W. (2007). The central fixation bias in scene viewing: selecting an optimal viewing position independently of motor biases and image feature distributions. Journal of Vision 7(14): 4.</li>
+  <li>Hayes T. R., Henderson J. M. (2020). <a href="https://doi.org/10.3758/s13414-019-01849-7">Center bias outperforms image salience but not semantics in accounting for attention during scene viewing</a>. Attention, Perception, &amp; Psychophysics 82: 985–994.</li>
+  <li>Simons D. J., Chabris C. F. (1999). Gorillas in our midst: sustained inattentional blindness for dynamic events. Perception 28(9): 1059–1074.</li>
+  <li>Simons D. J. (2010). <a href="https://doi.org/10.1068/i0386">Monkeying around with the gorillas in our midst: familiarity with an inattentional-blindness task does not improve the detection of unexpected events</a>. i-Perception 1(1): 3–6.</li>
+  <li>Rensink R. A., O’Regan J. K., Clark J. J. (1997). <a href="https://doi.org/10.1111/j.1467-9280.1997.tb00427.x">To see or not to see: the need for attention to perceive changes in scenes</a>. Psychological Science 8(5): 368–373.</li>
+  <li>O’Regan J. K., Deubel H., Clark J. J., Rensink R. A. (1997). Picture changes during blinks: not seeing where you look and seeing where you don’t look. Investigative Ophthalmology &amp; Visual Science 38: S707 (comunicazione a congresso; versione estesa in Visual Cognition 7, 2000).</li>
+  <li>Simons D. J., Levin D. T. (1998). Failure to detect changes to people during a real-world interaction. Psychonomic Bulletin &amp; Review 5(4): 644–649.</li>
+  <li>Levin D. T., Simons D. J. (1997). <a href="https://doi.org/10.3758/BF03214339">Failure to detect changes to attended objects in motion pictures</a>. Psychonomic Bulletin &amp; Review 4(4): 501–506.</li>
+</ul>
+<h3 id="fonti-4">4. <a href="costruzione.html">Come il cervello costruisce l’immagine</a></h3>
+<ul class="fonti">
+  <li>Adelson E. H. (2000). Lightness perception and lightness illusions. In M. Gazzaniga (a cura di), The New Cognitive Neurosciences, 2ª ed., MIT Press, 339–351. L’illusione della scacchiera con l’ombra è del 1995.</li>
+  <li>Lafer-Sousa R., Hermann K. L., Conway B. R. (2015). Striking individual differences in color perception uncovered by ‘the dress’ photograph. Current Biology 25(13): R545–R546.</li>
+  <li>Witzel C., Racey C., O’Regan J. K. (2017). The most reasonable explanation of “the dress”: implicit assumptions about illumination. Journal of Vision 17(2): 1.</li>
+  <li>Mach E. (1865). Über die Wirkung der räumlichen Vertheilung des Lichtreizes auf die Netzhaut. Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften, Wien, 52: 303–322.</li>
+  <li>Wertheimer M. (1923). Untersuchungen zur Lehre von der Gestalt II. Psychologische Forschung 4: 301–350.</li>
+  <li>Wagemans J. e colleghi (2012). <a href="https://doi.org/10.1037/a0029333">A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure-ground organization</a>. Psychological Bulletin 138(6): 1172–1217.</li>
+  <li>Ramachandran V. S. (1988). Perception of shape from shading. Nature 331: 163–166.</li>
+  <li>Sun J., Perona P. (1998). Where is the sun? Nature Neuroscience 1(3): 183–184.</li>
+  <li>O’Shea R. P., Blackburn S. G., Ono H. (1994). Contrast as a depth cue. Vision Research 34(12): 1595–1604.</li>
+  <li>Kersten D., Mamassian P., Knill D. C. (1997). <a href="https://doi.org/10.1068/p260171">Moving cast shadows induce apparent motion in depth</a>. Perception 26(2): 171–192.</li>
+  <li>Held R. T., Cooper E. A., O’Brien J. F., Banks M. S. (2010). <a href="https://doi.org/10.1145/1731047.1731057">Using blur to affect perceived distance and size</a>. ACM Transactions on Graphics 29(2): 19.</li>
+  <li>Ernst M. O., Banks M. S. (2002). Humans integrate visual and haptic information in a statistically optimal fashion. Nature 415: 429–433.</li>
+  <li>Landy M. S., Maloney L. T., Johnston E. B., Young M. (1995). Measurement and modeling of depth cue combination: in defense of weak fusion. Vision Research 35(3): 389–412.</li>
+</ul>
+<h3 id="fonti-5">5. <a href="luce-colore.html">Guidare lo sguardo con luce e colore</a></h3>
+<ul class="fonti">
+  <li>Block B. The Visual Story: Creating the Visual Structure of Film, TV, and Digital Media. Routledge (3ª ed. 2020; prima edizione 2001).</li>
+  <li>Su Gordon Willis e l’illuminazione di Brando nel Padrino: intervista a Willis per Craft Truck ripresa da <a href="https://filmmakermagazine.com/?p=75536">Filmmaker Magazine</a>; <a href="https://www.cbsnews.com/pictures/cinematographer-gordon-willis-1931-2014">CBS News, Cinematographer Gordon Willis 1931–2014</a>.</li>
+  <li>Livingstone M. (2002). Vision and Art: The Biology of Seeing. New York: Harry N. Abrams. Sulla misura della luminanza in Impression, soleil levant: <a href="https://www.apa.org/monitor/2010/02/painters">American Psychological Association, Monitor on Psychology, febbraio 2010</a>.</li>
+  <li>Theeuwes J. (1995). Abrupt luminance change pops out; abrupt color change does not. Perception &amp; Psychophysics 57(5): 637–644.</li>
+  <li>Zhang T., Xia L., Liu X., Kong W., Wu X. (2019). <a href="https://doi.org/10.1049/joe.2018.9207">Effects of depth of field on eye movement</a>. The Journal of Engineering 2019(23).</li>
+  <li>Amirshahi S. A., Hayn-Leichsenring G. U., Denzler J., Redies C. (2014). Evaluating the rule of thirds in photographs and paintings. Art &amp; Perception 2: 163–182.</li>
+  <li>Impact of leading line composition on visual cognition: an eye-tracking study (2024). <a href="https://doi.org/10.16910/jemr.17.5.2">Journal of Eye Movement Research 17(5)</a>.</li>
+  <li>Mital P. K., Smith T. J., Hill R. L., Henderson J. M. (2011). Clustering of gaze during dynamic scene viewing is predicted by motion. Cognitive Computation 3(1): 5–24.</li>
+  <li>Dorr M., Martinetz T., Gegenfurtner K. R., Barth E. (2010). <a href="https://doi.org/10.1167/10.10.28">Variability of eye movements when viewing dynamic natural scenes</a>. Journal of Vision 10(10): 28.</li>
+  <li>Smith T. J., Henderson J. M. (2008). <a href="https://doi.org/10.16910/jemr.2.2.6">Edit blindness: the relationship between attention and global change blindness in dynamic scenes</a>. Journal of Eye Movement Research 2(2): 6.</li>
+  <li>Smith T. J., Martin-Portugues Santacreu J. Y. (2017). Match-action: the role of motion and audio in creating global change blindness in film. Media Psychology 20(2).</li>
+  <li>Smith T. J. (2012). The attentional theory of cinematic continuity. Projections 6(1): 1–27.</li>
+  <li>Murch W. (1995). In the Blink of an Eye: A Perspective on Film Editing. Silman-James Press (2ª ed. 2001); edizione italiana In un batter d’occhio, Lindau.</li>
+</ul>
+<h3 id="fonti-6">6. <a href="vfx.html">Nei VFX: guidare e nascondere</a></h3>
+<ul class="fonti">
+  <li>Cutting J. E., DeLong J. E., Nothelfer C. E. (2010). Attention and the evolution of Hollywood film. Psychological Science 21: 440–447.</li>
+  <li>Cutting J. E., Brunick K. L., DeLong J. E., Iricinschi C., Candan A. (2011). <a href="https://doi.org/10.1068/i0441aap">Quicker, faster, darker: changes in Hollywood film over 75 years</a>. i-Perception 2(6): 569–576.</li>
+  <li>Sulla durata media delle inquadrature, da circa 12 s a circa 2,5 s: dichiarazione di James Cutting riportata da <a href="https://flowingdata.com/2014/09/22/evolution-of-movies/">FlowingData, Evolution of movies (2014)</a>.</li>
+  <li>Westheimer G. (1975). Visual acuity and hyperacuity. Investigative Ophthalmology 14(8): 570–572.</li>
+  <li>Westheimer G., McKee S. P. (1977). Spatial configurations for visual hyperacuity. Vision Research 17(8): 941–947.</li>
+  <li>W3C, CSS Values and Units, definizione del <a href="https://www.w3.org/TR/css-values-3/#reference-pixel">pixel di riferimento</a> (0,0213° a 28 pollici).</li>
+  <li>Ostrovsky Y., Cavanagh P., Sinha P. (2005). Perceiving illumination inconsistencies in scenes. Perception 34(11): 1301–1314.</li>
+  <li>Tan M., Lalonde J.-F., Sharan L., Rushmeier H., O’Sullivan C. (2015). <a href="https://doi.org/10.1145/2810038">The perception of lighting inconsistencies in composite outdoor scenes</a>. ACM Transactions on Applied Perception 12(4): 18.</li>
+  <li>Rensink R. A., Cavanagh P. (2004). The influence of cast shadows on visual search. Perception 33: 1339–1358.</li>
+  <li>Ehinger K. A., Allen K., Wolfe J. M. (2016). Change blindness for cast shadows in natural scenes: even informative shadow changes are missed. Attention, Perception, &amp; Psychophysics 78.</li>
+  <li>Visual attention in change blindness for objects and shadows (2022). <a href="https://doi.org/10.1177/03010066221109936">Perception 51(9)</a>.</li>
+  <li>Cavanagh P. (2005). The artist as neuroscientist. Nature 434: 301–307.</li>
+  <li>Johansson G. (1973). Visual perception of biological motion and a model for its analysis. Perception &amp; Psychophysics 14: 201–211.</li>
+  <li>Kozlowski L. T., Cutting J. E. (1977). <a href="https://doi.org/10.3758/BF03198740">Recognizing the sex of a walker from a dynamic point-light display</a>. Perception &amp; Psychophysics 21: 575–580.</li>
+  <li>Dittrich W. H., Troscianko T., Lea S. E. G., Morgan D. (1996). <a href="https://doi.org/10.1068/p250727">Perception of emotion from dynamic point-light displays represented in dance</a>. Perception 25(6): 727–738.</li>
+  <li>Mori M. (1970). Bukimi no tani (La valle del perturbante). Energy 7(4): 33–35; traduzione inglese autorizzata di K. F. MacDorman e N. Kageki, IEEE Robotics &amp; Automation Magazine 19(2), 2012.</li>
+  <li>Kätsyri J., Förger K., Mäkäräinen M., Takala T. (2015). <a href="https://doi.org/10.3389/fpsyg.2015.00390">A review of empirical evidence on different uncanny valley hypotheses: support for perceptual mismatch as one road to the valley of eeriness</a>. Frontiers in Psychology 6: 390.</li>
+  <li>Mathur M. B., Reichling D. B. (2016). Navigating a social world with robot partners: a quantitative cartography of the Uncanny Valley. Cognition 146: 22–32.</li>
+  <li>Su Rogue One: <a href="https://www.slashfilm.com/1535713/star-wars-rogue-one-visual-effects-peter-cushing-de-aging-tick">/Film, intervista a John Knoll</a>; <a href="https://qz.com/868278/rogue-one-a-star-wars-story-features-a-controversial-cg-peter-cushing">Quartz, dicembre 2016</a>; <a href="https://www.engadget.com/2016-12-27-how-rogue-one-resurrected-a-dead-actor-as-a-cgi-character.html">Engadget, dicembre 2016</a>.</li>
+</ul>
+<h3 id="fonti-7">7. <a href="emozioni.html">Dalla percezione all’emozione</a></h3>
+<ul class="fonti">
+  <li>Russell J. A. (1980). A circumplex model of affect. Journal of Personality and Social Psychology 39(6): 1161–1178.</li>
+  <li>Meier B. P., Robinson M. D., Clore G. L. (2004). Why good guys wear white: automatic inferences about stimulus valence based on brightness. Psychological Science 15(2): 82–87.</li>
+  <li>Meier B. P., Fetterman A. K., Robinson M. D. (2015). Black and white as valence cues: a large-scale replication effort of Meier, Robinson, and Clore (2004). Social Psychology 46(3): 174–178.</li>
+  <li>Valdez P., Mehrabian A. (1994). <a href="https://doi.org/10.1037/0096-3445.123.4.394">Effects of color on emotions</a>. Journal of Experimental Psychology: General 123(4): 394–409.</li>
+  <li>Wilms L., Oberfeld D. (2018). <a href="https://doi.org/10.1007/s00426-017-0880-8">Color and emotion: effects of hue, saturation, and brightness</a>. Psychological Research 82(5): 896–914.</li>
+  <li>Jonauskaite D. e altri 35 autori (2020). <a href="https://doi.org/10.1177/0956797620948810">Universal patterns in color-emotion associations are further shaped by linguistic and geographic proximity</a>. Psychological Science 31(10): 1245–1260.</li>
+  <li>Su Traffic: <a href="https://www.criterion.com/current/posts/203">Criterion Collection, Traffic: Border Wars</a>; <a href="https://catalog.afi.com/Catalog/moviedetails/53887">AFI Catalog</a>; <a href="https://www.livedesignonline.com/traffic-patterns">Live Design, Traffic Patterns</a>.</li>
+  <li>Bar M., Neta M. (2006). Humans prefer curved visual objects. Psychological Science 17(8): 645–648.</li>
+  <li>Bertamini M., Palumbo L., Gheorghes T. N., Galatsidas M. (2016). <a href="https://doi.org/10.1111/bjop.12132">Do observers like curvature or do they dislike angularity?</a> British Journal of Psychology 107(1): 154–178.</li>
+  <li>Keltner D., Haidt J. (2003). <a href="https://doi.org/10.1080/02699930302297">Approaching awe, a moral, spiritual, and aesthetic emotion</a>. Cognition and Emotion 17(2): 297–314.</li>
+  <li>Kraft R. N. (1987). <a href="https://doi.org/10.3758/BF03197032">The influence of camera angle on comprehension and retention of pictorial events</a>. Memory &amp; Cognition 15(4): 291–307.</li>
+  <li>Baranowski A. M., Hecht H. (2018). <a href="https://doi.org/10.1177/0276237417710762">Effect of camera angle on perception of trust and attractiveness</a>. Empirical Studies of the Arts 36(1): 90–100.</li>
+  <li>Rooney B., Bálint K. E. (2018). <a href="https://doi.org/10.3389/fpsyg.2017.02349">Watching more closely: shot scale affects film viewers’ theory of mind tendency but not ability</a>. Frontiers in Psychology 8: 2349.</li>
+  <li>Prince S., Hensley W. E. (1992). The Kuleshov effect: recreating the classic experiment. Cinema Journal 31(2): 59–75.</li>
+  <li>Mobbs D., Weiskopf N., Lau H. C., Featherstone E., Dolan R. J., Frith C. D. (2006). The Kuleshov effect: the influence of contextual framing on emotional attributions. Social Cognitive and Affective Neuroscience 1(2): 95–106.</li>
+  <li>Barratt D., Rédei A. C., Innes-Ker Å., van de Weijer J. (2016). Does the Kuleshov effect really exist? Revisiting a classic film experiment on facial expressions and emotional contexts. Perception 45(8): 847–874.</li>
+  <li>Calbi M., Heimann K., Barratt D., Siri F., Umiltà M. A., Gallese V. (2017). <a href="https://doi.org/10.3389/fpsyg.2017.01684">How context influences our perception of emotional faces: a behavioral study on the Kuleshov effect</a>. Frontiers in Psychology 8: 1684.</li>
+</ul>
+
+<h2 id="letture" data-short="Letture consigliate">Letture consigliate</h2>
+<dl class="nom">
+  <dt>Livingstone, <em>Vision and Art</em></dt><dd>Margaret Livingstone, Vision and Art: The Biology of Seeing (Abrams, 2002). Il libro di riferimento sul rapporto tra i due sistemi visivi, luminanza e colore, e la pittura; molte illustrazioni. Base delle pagine 2 e 5.</dd>
+  <dt>Block, <em>The Visual Story</em></dt><dd>Bruce Block, The Visual Story (Routledge, 3ª ed. 2020). Manuale di struttura visiva per cinema e video costruito su contrasto e affinità: spazio, linee, forme, tono, colore, movimento, ritmo. Il più vicino alla pratica di chi fa immagini.</dd>
+  <dt>Murch, <em>In un batter d’occhio</em></dt><dd>Walter Murch, In the Blink of an Eye (Silman-James, 2ª ed. 2001; ed. italiana Lindau). Breve riflessione di un grande montatore su tagli, sguardo ed emozione; la «regola del sei» della pagina 5.</dd>
+  <dt>Cutting, <em>Movies on Our Minds</em></dt><dd>James E. Cutting, Movies on Our Minds: The Evolution of Cinematic Engagement (Oxford University Press, 2021). Le misure su durata delle inquadrature, movimento e luminosità dei film raccolte in un libro, con la loro interpretazione psicologica. Base della pagina 6.</dd>
+  <dt>Palmer, <em>Vision Science</em></dt><dd>Stephen E. Palmer, Vision Science: Photons to Phenomenology (MIT Press, 1999). Il manuale universitario di riferimento sulla percezione visiva, per chi vuole approfondire i meccanismi delle pagine 1–4.</dd>
+  <dt>Smith (2012) e Cavanagh (2005)</dt><dd>Due articoli brevi e leggibili: Tim J. Smith, The attentional theory of cinematic continuity (Projections 6(1), 2012), sul perché il montaggio di continuità funziona; Patrick Cavanagh, The artist as neuroscientist (Nature 434, 2005), su ciò che le «violazioni» dei pittori rivelano del cervello.</dd>
+</dl>
+
+<nav class="pn" aria-label="Pagine"></nav>
+</div>
+</main>
+</div>
+<script src="assets/glossario.js"></script>
+<script src="assets/course.js"></script>
+<script>
+{
+  const G = window.GLOSSARIO, NUM = { 'index.html': 'Introduzione', 'occhio.html': 'Pagina 1', 'salienza.html': 'Pagina 2', 'cervello.html': 'Pagina 3', 'costruzione.html': 'Pagina 4', 'luce-colore.html': 'Pagina 5', 'vfx.html': 'Pagina 6', 'emozioni.html': 'Pagina 7' };
+  const list = Object.entries(G).map(([k, v]) => ({ k, ...v })).sort((a, b) => a.t.localeCompare(b.t, 'it', { sensitivity: 'base' }));
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const strip = s => s.replace(/<[^>]+>/g, '');
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const gl = document.getElementById('gl'), q = document.getElementById('q'), qn = document.getElementById('qn'), letters = document.getElementById('letters');
+  const first = t => norm(t)[0].toUpperCase();
+  function hl(text, term) {
+    if (!term) return text;
+    // evidenzia senza distinguere accenti: si confronta sul testo normalizzato, carattere per carattere
+    const n = norm(text), i = n.indexOf(term);
+    return i < 0 ? text : text.slice(0, i) + '<mark>' + text.slice(i, i + term.length) + '</mark>' + text.slice(i + term.length);
+  }
+  function render() {
+    const term = norm(q.value.trim());
+    const rows = list.filter(e => !term || norm(e.t).includes(term) || norm(strip(e.d)).includes(term));
+    let cur = '', h = '';
+    rows.forEach(e => {
+      const L = first(e.t);
+      if (!term && L !== cur) { cur = L; h += `<h3 id="lettera-${L}">${L}</h3>`; }
+      const [f, a] = (e.p || '').split('#');
+      h += `<div id="g-${e.k}"><dt>${hl(e.t, term)}</dt><dd>${hl(e.d, term)}${e.p ? `<small><a href="${e.p}">${NUM[f] || f}, dove se ne parla</a></small>` : ''}</dd></div>`;
+    });
+    gl.innerHTML = h || '<p>Nessun termine trovato.</p>';
+    qn.textContent = term ? `${rows.length} di ${list.length}` : `${list.length} termini`;
+    letters.hidden = !!term;
+  }
+  letters.innerHTML = [...new Set(list.map(e => first(e.t)))].map(L => `<a href="#lettera-${L}">${L}</a>`).join('');
+  q.addEventListener('input', render);
+  render();
+}
+</script>
+</body>
+</html>

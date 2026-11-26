@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nei VFX: guidare e nascondere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.meter2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 22px;align-items:center;padding:12px 16px;background:var(--surf);border:1px solid var(--line);border-top:0}
+.meter2 .lab{font-size:14px;color:var(--ink2)}
+.meter2 .val{font:600 30px/1.1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);margin:4px 0}
+.meter2 .note{font-size:14px;color:var(--ink)}
+.meter2 svg{display:block;width:100%;height:150px}
+@media(max-width:700px){.meter2{grid-template-columns:minmax(0,1fr)}}
+.res{font-size:15px;color:var(--ink);min-height:1.6em}
+.res b{font-variant-numeric:tabular-nums}
+.vbox{background:#f3f1ec;border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}
+.vbox svg{display:block;width:100%;height:220px}
+</style>
+</head>
+<body data-page="vfx.html">
+<header class="topbar"><b>Percezione visiva</b><button class="btn" type="button" aria-controls="side">Indice</button></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Indice del corso"></nav>
+<main class="main">
+
+<div class="col">
+<h1>Nei VFX: guidare e nascondere</h1>
+<p class="lead">Un compositor lavora in due direzioni: porta lo sguardo dove serve alla storia e fa passare inosservato tutto ciò che è artificiale. Questa pagina rilegge le pagine precedenti dal punto di vista dello shot: quanto tempo ha lo spettatore, quanto dettaglio gli arriva, a quali incoerenze è sensibile e a quali no.</p>
+</div>
+
+<figure class="fig wide">
+  <div class="stage"><canvas id="sd" width="1280" height="720" aria-label="Piazza con un difetto da posizionare; simulazione di dove guardano cento spettatori"></canvas><span class="hint" id="sd-hint">Clicca sull’immagine per spostare il difetto</span></div>
+  <div class="meter2">
+    <div>
+      <div class="lab">Spettatori simulati che guardano vicino al difetto</div>
+      <div class="val" id="sd-val">–</div>
+      <div class="note" id="sd-note"></div>
+    </div>
+    <svg id="sd-chart" role="img" aria-label="Percentuale di spettatori simulati che guardano vicino al difetto in funzione della durata dello shot"></svg>
+  </div>
+  <div class="ctrls" style="border-top:1px solid var(--line)">
+    <div class="ctrl"><label for="sd-dur">Durata dello shot</label><div class="row"><input id="sd-dur" type="range" min="1" max="8" step="0.5" value="2.5"><output id="sd-dur-o"></output></div>
+      Dove si trova il difetto
+      <div class="seg" id="sd-pre">
+        <button class="btn" type="button" data-d="facciata">Sulla facciata</button>
+        <button class="btn" type="button" data-d="ombrello">Accanto all’ombrello</button>
+        <button class="btn" type="button" data-d="angolo">In un angolo</button>
+      </div>
+    </div>
+    <div class="ctrl">Comportamento del difetto
+      <label class="chk"><input id="sd-flick" type="checkbox"> Il difetto sfarfalla</label>
+      Modello
+      <label class="chk"><input id="sd-centre" type="checkbox" checked> Tendenza al centro</label>
+    </div>
+    <div class="ctrl">Vista
+      <div class="seg" role="group" aria-label="Vista">
+        <button class="btn" type="button" data-v="img" aria-pressed="false">Immagine</button>
+        <button class="btn" type="button" data-v="heat" aria-pressed="true">Dove guardano</button>
+        <button class="btn" type="button" data-v="path" aria-pressed="false">Uno spettatore</button>
+      </div>
+    </div>
+  </div>
+  <figcaption>Il difetto è una piccola toppa appena più chiara, larga 1°; il cerchio tratteggiato ha un raggio di 2°, la distanza alla quale l’acuità è già dimezzata (<a href="occhio.html#acuita">pagina 1</a>). Lo schermo è quello di un cinema visto dalla fila centrale, 44° di larghezza. La pagina simula 300 spettatori e conta quanti fanno almeno una fissazione dentro il cerchio; il risultato è espresso su 100. «Dove guardano» mostra la densità di tutte le fissazioni simulate, «Uno spettatore» il percorso di uno di loro. È un modello costruito con regole dichiarate, non una misura: il riquadro più in basso spiega come funziona.</figcaption>
+</figure>
+
+<div class="col">
+<div class="goal"><b>In questa pagina</b>
+<ul>
+  <li>quante fissazioni ha a disposizione lo spettatore in uno shot, e perché la durata dello shot conta per decidere cosa sistemare;</li>
+  <li>quanto vale un pixel in minuti d’arco su schermi diversi, e perché gli allineamenti si vedono anche sotto il pixel;</li>
+  <li>a quali incoerenze di luce e ombra lo spettatore è poco sensibile, e quali differenze invece tradiscono un’integrazione;</li>
+  <li>perché il movimento umano e i volti digitali sono sotto la lente più severa.</li>
+</ul></div>
+
+<div class="box limite"><b>Come funziona la simulazione in alto</b>
+<ol style="margin:6px 0 0;padding-left:1.3em">
+  <li>Calcola la mappa di salienza dell’immagine con il modello della <a href="salienza.html#modello">pagina 2</a>.</li>
+  <li>Ogni spettatore simulato parte dal centro dello schermo e fa circa tre fissazioni al secondo, come indicano le misure della <a href="occhio.html#saccadi">pagina 1</a>.</li>
+  <li>Ogni fissazione successiva cade in un punto scelto a caso, con probabilità più alta dove la salienza è alta: la probabilità cresce con la quarta potenza della salienza, così le zone più salienti vincono quasi sempre ma non sempre.</li>
+  <li>I punti appena guardati vengono penalizzati per le quattro fissazioni seguenti (<span class="t" data-t="ior">inibizione di ritorno</span>), poi tornano disponibili.</li>
+  <li>Con «Tendenza al centro» la probabilità viene moltiplicata per un peso che cala allontanandosi dal centro, come nelle misure della <a href="cervello.html#centro">pagina 3</a>.</li>
+  <li>Con «Il difetto sfarfalla» si aggiunge sul difetto un picco di salienza pari al massimo della mappa: un’ipotesi del modello, motivata dal fatto che lo sfarfallio è tra i richiami più forti misurati nei video (<a href="luce-colore.html#movimento">pagina 5</a>).</li>
+</ol>
+Il modello non conosce volti, testo, storia, suono né il movimento interno allo shot: le percentuali servono a confrontare situazioni tra loro, non a prevedere spettatori veri. Esponenti, pesi e numero di spettatori sono scelte di questa pagina.</div>
+
+<h2 id="tempo" data-short="Tempo">Quanto tempo ha lo spettatore</h2>
+<p>La <a href="occhio.html#saccadi">pagina 1</a> ha mostrato che l’occhio esplora a salti: circa tre fissazioni al secondo, di circa 300 ms ciascuna <span class="prova mis">misurato</span>. Da qui una stima semplice ma utile.</p>
+<div class="formula">
+  <div class="f"><i>N</i> ≈ <i>f</i> · <i>T</i></div>
+  <p class="legge"><b>Si legge:</b> il numero di punti che uno spettatore riesce a guardare in uno shot è circa la frequenza delle fissazioni moltiplicata per la durata dello shot.</p>
+  <dl>
+    <dt>N</dt><dd>numero di fissazioni durante lo shot</dd>
+    <dt>f</dt><dd>fissazioni al secondo: circa 3 (pagina 1)</dd>
+    <dt>T</dt><dd>durata dello shot in secondi</dd>
+  </dl>
+</div>
+<p>Uno shot di 2,5 secondi lascia quindi circa 7–8 fissazioni. Con i tagli di oggi è un caso frequente: secondo lo psicologo James Cutting, la durata media delle inquadrature dei film in lingua inglese è scesa da circa 12 secondi nel 1930 a circa 2,5 secondi oggi. Misurando 160 film usciti tra il 1935 e il 2010, Cutting e colleghi (2011) hanno trovato inquadrature sempre più brevi, più movimento e immagini più scure, e hanno interpretato le tre tendenze come un controllo sempre più stretto dell’attenzione dello spettatore da parte di chi fa i film <span class="prova mis">misurato</span>.</p>
+<p>Poche fissazioni, inoltre, finiscono quasi tutte negli stessi punti per tutti gli spettatori: Dorr e colleghi (2010) hanno trovato sguardi molto concordi proprio nei film costruiti per guidare l’occhio (<span class="t" data-t="sincronia">sincronia attentiva</span>, <a href="luce-colore.html#movimento">pagina 5</a>) <span class="prova mis">misurato</span>. La demo in alto mostra la conseguenza. Con il difetto sulla facciata del caffè e uno shot di 2,5 s, lo guardano circa 3 spettatori simulati su 100; allungando lo shot la percentuale cresce lentamente, perché solo dopo le zone più salienti lo sguardo passa a quelle meno salienti. Accanto all’ombrello rosso, cioè vicino a uno dei punti che attirano lo sguardo, lo guardano circa due spettatori simulati su tre già a 2,5 s. In un angolo, nessuno. Se il difetto sulla facciata sfarfalla, a 2,5 s lo guarda più di metà degli spettatori simulati.</p>
+<div class="box lavoro"><b>La durata dello shot entra nelle priorità</b>Lo stesso difetto pesa in modo diverso in uno shot di 1 secondo e in uno di 8. Una stima della priorità combina tre domande: quanto è probabile che lo sguardo passi da lì (salienza, volti, storia, movimento), per quanto tempo lo shot resta sullo schermo, e se il difetto cambia nel tempo. Un difetto fermo, lontano dal centro d’interesse, in uno shot breve ha buone probabilità di non essere mai guardato direttamente; un difetto che sfarfalla attira lo sguardo da sé, ovunque si trovi <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="dettaglio" data-short="Dettaglio">Quanto dettaglio arriva all’occhio</h2>
+<p>Un pixel non è piccolo o grande in assoluto: conta l’<span class="t" data-t="angolo">angolo visivo</span> che occupa per chi guarda. Al centro dello schermo si calcola così:</p>
+<div class="formula">
+  <div class="f"><i>θ</i><sub>px</sub> ≈ <span class="frac"><span><i>L</i> / <i>N</i></span><span><i>D</i></span></span> · 3438</div>
+  <p class="legge"><b>Si legge:</b> l’angolo di un pixel, in minuti d’arco, è la larghezza dello schermo divisa per il numero di pixel in orizzontale, divisa per la distanza di visione, moltiplicata per 3438.</p>
+  <dl>
+    <dt>θ<sub>px</sub></dt><dd>angolo di un pixel al centro dello schermo, in <span class="t" data-t="arcmin">minuti d’arco</span></dd>
+    <dt>L</dt><dd>larghezza dello schermo (stessa unità di <i>D</i>)</dd>
+    <dt>N</dt><dd>numero di pixel in orizzontale</dd>
+    <dt>D</dt><dd>distanza di visione</dd>
+    <dt>3438</dt><dd>minuti d’arco in un radiante: 60 × 180 / π</dd>
+  </dl>
+</div>
+<p>La tabella usa gli stessi schermi della <a href="occhio.html#angolo">pagina 1</a>. Il valore da confrontare è il <span class="t" data-t="mar">minimo angolo risolvibile</span> di una vista normale, 1′ (norma ISO 8596, pagina 1).</p>
+<div class="scroll"><table>
+  <thead><tr><th>Schermo e distanza</th><th>Formato</th><th class="n">Pixel in orizzontale</th><th class="n">Un pixel vale</th></tr></thead>
+  <tbody>
+    <tr><td>TV da 121 cm di larghezza (55″) a 2,5 m</td><td>UHD</td><td class="n">3840</td><td class="n">0,43′</td></tr>
+    <tr><td></td><td>HD</td><td class="n">1920</td><td class="n">0,87′</td></tr>
+    <tr><td>Cinema, schermo da 12 m a 15 m</td><td>4K DCI</td><td class="n">4096</td><td class="n">0,67′</td></tr>
+    <tr><td></td><td>2K DCI</td><td class="n">2048</td><td class="n">1,34′</td></tr>
+    <tr><td>Monitor da 60 cm a 70 cm</td><td>UHD</td><td class="n">3840</td><td class="n">0,77′</td></tr>
+    <tr><td></td><td>HD</td><td class="n">1920</td><td class="n">1,53′</td></tr>
+  </tbody>
+</table></div>
+<p>Sotto 1′, due dettagli larghi un pixel e affiancati non si separano nemmeno al centro dello sguardo; sopra 1′ un dettaglio di un pixel diventa risolvibile, ma solo dove si sta guardando. Già a 2° dal centro l’acuità è dimezzata (<a href="occhio.html#acuita">pagina 1</a>), quindi nella maggior parte dell’inquadratura la soglia è molto più alta <span class="prova mis">misurato</span>. Il valore di 1′ vale per dettagli ad alto contrasto: per dettagli a basso contrasto, come una grana o una toppa leggera, serve una dimensione maggiore perché vengano visti.</p>
+<div class="box lavoro"><b>Il viewer non è lo schermo dello spettatore</b>Al lavoro un pixel occupa spesso un angolo molto più grande che per lo spettatore: si ingrandisce l’immagine, si sta vicini al monitor, si guarda lo stesso punto per minuti invece che per una fissazione. Un difetto evidente nel viewer può essere sotto la soglia al cinema, e un difetto invisibile su un fotogramma fermo può emergere in movimento. Controllare lo shot anche a dimensione e distanza di visione realistiche, a velocità reale, dà una stima più vicina a quella dello spettatore <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="iperacuita" data-short="Iperacuità">Gli allineamenti: l’iperacuità</h2>
+<p>C’è però un’eccezione importante. Se il compito non è separare due dettagli ma accorgersi che due linee non sono allineate, l’occhio arriva molto più in fondo: in condizioni ideali bastano 2–5 secondi d’arco, cioè meno di un decimo di minuto d’arco (Westheimer, 1975; Westheimer e McKee, 1977). È un valore più fine della distanza tra i coni al centro della fovea, che è di circa mezzo minuto d’arco: il cervello stima la posizione di un bordo combinando le risposte di molti recettori vicini. Il fenomeno si chiama <span class="t" data-t="iperacuita">iperacuità</span>, e la sua forma più studiata è l’<span class="t" data-t="vernier">acuità di Vernier</span> <span class="prova mis">misurato</span>.</p>
+<figure class="fig">
+  <div class="vbox"><svg id="va" role="img" aria-label="Due segmenti verticali, uno sopra l'altro, con uno spostamento orizzontale da giudicare"></svg></div>
+  <div class="ctrls">
+    <div class="ctrl">Il segmento in basso è spostato a sinistra o a destra rispetto a quello in alto?
+      <div class="seg"><button class="btn pri" type="button" id="va-start">Inizia la prova</button><button class="btn" type="button" id="va-l" disabled>← Sinistra</button><button class="btn" type="button" id="va-r" disabled>Destra →</button></div>
+    </div>
+    <div class="ctrl">Risultato<div class="res" id="va-res">La prova dura circa un minuto. Si possono usare anche i tasti freccia.</div></div>
+  </div>
+  <figcaption>Lo spostamento parte da 3 pixel e si riduce dopo due risposte giuste di fila, mentre cresce dopo ogni errore: così si assesta attorno allo spostamento che si indovina circa sette volte su dieci. La coppia di segmenti cambia posizione a ogni prova, perché non si possa sfruttare il movimento da una prova all’altra. La conversione in secondi d’arco usa il pixel di riferimento dei CSS, definito dal W3C come l’angolo di un pixel a 96 dpi visto a 71 cm, circa 0,0213°, cioè circa 77″: lo schermo reale e la distanza reale possono essere diversi. Il risultato sarà più alto dei valori di laboratorio, che usano condizioni ottimali, ma spesso resta sotto un pixel.</figcaption>
+</figure>
+<p>Il confronto con la tabella precedente spiega perché gli allineamenti sono così delicati. Su una TV UHD a 2,5 m un pixel vale circa 26″: in condizioni ideali, uno scarto di una frazione di pixel tra due tratti che dovrebbero continuarsi è sopra la soglia di Vernier.</p>
+<div class="box lavoro"><b>Le linee continue sono un controllo più severo della risoluzione</b>Lo spigolo di un edificio che prosegue oltre il bordo di una toppa, l’orizzonte che attraversa uno stitch, il bordo di un set extension che riprende la geometria del plate, una linea che salta di una frazione di pixel tra un fotogramma e l’altro per uno slittamento del track: sono tutti compiti di allineamento, e l’occhio li giudica con l’iperacuità, non con l’acuità ordinaria. Un difetto che sarebbe invisibile come dettaglio può diventare visibile come gradino o come piega in una linea retta <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="luce" data-short="Luci e ombre">Luci e ombre: dove l’occhio perdona</h2>
+<p>Ostrovsky, Cavanagh e Sinha (2005) hanno trovato che il sistema visivo è sorprendentemente poco sensibile alle incoerenze di illuminazione: in gruppi di oggetti, quello illuminato da una direzione diversa è difficile da trovare, e nelle fotografie oggetti illuminati in modo incoerente passano spesso inosservati <span class="prova mis">misurato</span>. Tan e colleghi (2015) hanno studiato proprio i compositi di scene esterne: le persone possono non accorgersi di grandi differenze di illuminazione, e secondo gli autori questa incapacità è spesso la chiave del successo dei fotomontaggi <span class="prova mis">misurato</span>.</p>
+<figure class="fig wide">
+  <div class="stage"><canvas id="cb" width="1280" height="720" aria-label="Ventiquattro cubi; uno è illuminato dalla direzione opposta agli altri"></canvas><span class="hint" id="cb-hint">Premi «Inizia» e clicca sul cubo illuminato dall’altra parte</span></div>
+  <div class="ctrls">
+    <div class="ctrl">Prova
+      <div class="seg"><button class="btn pri" type="button" id="cb-start">Inizia (4 prove)</button><button class="btn" type="button" id="cb-give" disabled>Mostra quale</button></div>
+    </div>
+    <div class="ctrl">Orientamento dei cubi
+      <div class="seg" role="group" aria-label="Orientamento dei cubi"><button class="btn" type="button" data-o="casuali" aria-pressed="true">Casuale</button><button class="btn" type="button" data-o="uguali" aria-pressed="false">Tutti uguali</button></div>
+    </div>
+    <div class="ctrl">Tempi<div class="res" id="cb-res">Nessuna prova ancora.</div></div>
+  </div>
+  <figcaption>Tutti i cubi sono illuminati da sinistra in alto, tranne uno, illuminato da destra in alto. Con orientamenti casuali, per trovarlo di solito bisogna esaminare i cubi uno per uno e ragionare su come sono girati; con orientamenti tutti uguali il cubo diverso salta all’occhio, perché la sua immagine è diversa da quella degli altri. Il confronto mostra che l’occhio nota facilmente le differenze tra immagini, molto meno le incoerenze fisiche. Demo ispirata agli esperimenti di Ostrovsky e colleghi; non ne riproduce gli stimoli.</figcaption>
+</figure>
+<p>Anche le ombre portate ricevono poca attenzione. Rensink e Cavanagh (2004) hanno mostrato che il sistema visivo identifica molto presto le zone che hanno l’aspetto di ombre, più scure dello sfondo e coerenti con una luce dall’alto, e le mette in secondo piano <span class="prova mis">misurato</span>. Ehinger, Allen e Wolfe (2016) hanno applicato la <a href="cervello.html#cambiamento">cecità al cambiamento</a> alle ombre: togliere l’ombra di un oggetto, ruotarla verso un’altra direzione o spostarla in basso, come se l’oggetto galleggiasse, veniva notato meno spesso dei cambiamenti agli oggetti. Uno studio successivo con eye-tracking, che bilanciava il numero di cambiamenti di oggetti e di ombre, ha però trovato il risultato opposto (Perception, 2022): quanto si notino i cambiamenti delle ombre dipende dal compito e dal contesto <span class="prova dis">discusso</span>.</p>
+<p>Lo psicologo Patrick Cavanagh (2005) ha raccolto molti esempi di pittura in cui ombre, riflessi e colori violano la fisica senza disturbare chi guarda, e ne ha tratto un’idea: il cervello usa una fisica semplificata, e i pittori hanno scoperto per tentativi quali regole si possono violare.</p>
+<div class="box film"><b>Rimando: Un bar aux Folies-Bergère (Édouard Manet, 1882)</b>Alla Courtauld Gallery di Londra. La cameriera è al centro, di fronte; nello specchio alle sue spalle il suo riflesso è spostato molto a destra, e vi compare un cliente che davanti a lei non c’è. Il riflesso è geometricamente impossibile, eppure la scena si legge senza fatica: è un esempio di incoerenza fisica che non ostacola la percezione della scena <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>La direzione della luce si può approssimare, il contatto no</b>Le prove indicano che una direzione della luce un po’ diversa tra un elemento e il plate viene tollerata più di quanto si teme. Le ombre però hanno anche un altro ruolo: dicono dove si trova un oggetto rispetto alle superfici. Nella demo della <a href="costruzione.html#profondita">pagina 4</a>, ispirata a Kersten, Mamassian e Knill (1997), la sola posizione dell’ombra fa sembrare la palla appoggiata o sollevata. Un’ombra di contatto mancante o staccata cambia quindi la posizione percepita dell’oggetto, anche quando la sua direzione è poco precisa <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="tradisce" data-short="Cosa tradisce">Cosa invece tradisce un’integrazione</h2>
+<p>Se l’occhio perdona le incoerenze fisiche, è molto sensibile alle differenze tra immagini: contrasti locali, tessiture, movimenti. Sono le caratteristiche che i primi stadi della visione registrano da sé, quelle che producono il <a href="salienza.html#popout">pop-out</a> e la salienza. Ne deriva un elenco di cose da controllare per prime. Ogni voce applica un meccanismo misurato delle pagine precedenti; l’applicazione al compositing resta una <span class="prova mes">regola di mestiere</span>.</p>
+<ul>
+  <li><strong>Bordi.</strong> Un alone chiaro o una linea scura attorno a un elemento è un contrasto di luminanza netto, il richiamo più forte per il modello di salienza (<a href="salienza.html#modello">pagina 2</a>) e quello a cui i neuroni centro-contorno rispondono meglio.</li>
+  <li><strong>Livelli del nero e foschia.</strong> Un elemento lontano con i neri più profondi del plate alla stessa distanza contraddice la <a href="costruzione.html#profondita">prospettiva aerea</a> e tende a sembrare più vicino o appiccicato sopra.</li>
+  <li><strong>Grana e nitidezza.</strong> Una tessitura diversa da quella dell’intorno è una differenza di una sola caratteristica, del tipo che salta all’occhio nella ricerca visiva (<a href="salienza.html#popout">pagina 2</a>).</li>
+  <li><strong>Movimento.</strong> Un elemento che scivola rispetto al plate, o che si muove in modo diverso dal resto, attira lo sguardo più di qualunque altra cosa (<a href="luce-colore.html#movimento">pagina 5</a>).</li>
+  <li><strong>Cambiamenti da un fotogramma all’altro.</strong> Un bordo di roto che «balla» o una grana che sfarfalla vengono colti anche con la coda dell’occhio (<a href="occhio.html#periferia">pagina 1</a>).</li>
+  <li><strong>Colore locale.</strong> Una dominante che riguarda tutta l’immagine viene compensata da <a href="costruzione.html#costanza">adattamento e costanza del colore</a>; una differenza di colore tra un elemento e ciò che gli sta accanto no, perché il confronto locale è proprio quello che il sistema visivo esegue.</li>
+</ul>
+
+<h2 id="movimento" data-short="Movimento biologico">Il movimento biologico</h2>
+<p>Gunnar Johansson (1973) fissò piccole luci sulle articolazioni di una persona vestita di nero e la filmò al buio. Un fotogramma fermo sembra un gruppo di punti sparsi; appena i punti si muovono, si vede subito una persona che cammina. Il fenomeno si chiama <span class="t" data-t="movbiol">movimento biologico</span>, e lo stimolo usato da Johansson <span class="t" data-t="pointlight">display a punti luminosi</span>. Da pochi punti in movimento gli osservatori riconoscono anche il sesso di chi cammina (Kozlowski e Cutting, 1977) e le emozioni espresse da una danza; capovolgendo il display, il riconoscimento delle emozioni scende vicino al caso, pur restando sopra (Dittrich e colleghi, 1996) <span class="prova mis">misurato</span>.</p>
+<figure class="fig wide">
+  <div class="stage"><canvas id="pl" width="1280" height="720" aria-label="Tredici punti luminosi su fondo nero che rappresentano una persona che cammina"></canvas></div>
+  <div class="ctrls">
+    <div class="ctrl">Animazione
+      <div class="seg" role="group" aria-label="Animazione"><button class="btn" type="button" data-a="play" aria-pressed="true">In movimento</button><button class="btn" type="button" data-a="stop" aria-pressed="false">Fermo</button></div>
+    </div>
+    <div class="ctrl">Variazioni
+      <label class="chk"><input id="pl-skel" type="checkbox"> Mostra lo scheletro</label>
+      <label class="chk"><input id="pl-scr" type="checkbox"> Punti mescolati</label>
+      <label class="chk"><input id="pl-inv" type="checkbox"> Capovolto</label>
+    </div>
+  </div>
+  <figcaption>Tredici punti, come negli stimoli di Dittrich e colleghi: testa, spalle, gomiti, polsi, anche, ginocchia, caviglie. Il cammino è generato dal codice della pagina con curve semplici, non registrato da una persona. Fermando l’animazione, i punti perdono quasi ogni significato. «Punti mescolati» sposta ogni punto in una posizione a caso ma gli lascia lo stesso movimento: il moto locale resta, la struttura sparisce, e si vede uno sciame. «Capovolto» permette di provare di persona l’effetto dell’inversione.</figcaption>
+</figure>
+<div class="box lavoro"><b>Lo spettatore è un esperto di movimento umano</b>Folle digitali, controfigure digitali, creature con movimenti umani: lo spettatore valuta il loro movimento con un sistema che riconosce una persona da tredici punti. Errori di peso, di tempo o di contatto con il terreno, come piedi che scivolano, si notano anche senza dettagli e lontano dal centro dello sguardo, perché la periferia è sensibile al movimento (<a href="occhio.html#periferia">pagina 1</a>) <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="uncanny" data-short="Volti digitali">Volti digitali e uncanny valley</h2>
+<p>Nel 1970 l’ingegnere robotico Masahiro Mori ipotizzò che la simpatia per una figura artificiale cresca con la somiglianza all’essere umano, ma crolli quando la figura è quasi umana senza esserlo del tutto: è la <span class="t" data-t="uncanny">uncanny valley</span>. Una rassegna degli studi sperimentali (Kätsyri e colleghi, 2015) non ha trovato un sostegno coerente alla versione più semplice dell’ipotesi, quella in cui conta solo il grado di realismo; ha trovato invece un buon sostegno all’<span class="t" data-t="mismatch">ipotesi della discordanza percettiva</span>, secondo cui il disagio nasce quando parti diverse della stessa figura hanno livelli di realismo diversi, come una pelle realistica con occhi artificiali. Mathur e Reichling (2016), con 80 volti di robot reali, hanno invece trovato un calo di simpatia per i volti più simili a quelli umani senza esserlo del tutto <span class="prova dis">discusso</span>.</p>
+<p>A questo si somma quanto visto nella <a href="cervello.html#volti">pagina 3</a>: i volti vengono guardati molto più del resto della scena, e al loro interno soprattutto gli occhi <span class="prova mis">misurato</span>. Un volto digitale non può contare sulla periferia: è il punto che lo spettatore guarderà per primo e più a lungo.</p>
+<div class="box film"><b>Rimando: Grand Moff Tarkin in Rogue One (Gareth Edwards, 2016)</b>Il personaggio interpretato da Peter Cushing nel film del 1977 compare per gran parte del film, ricostruito in digitale da Industrial Light &amp; Magic: sul set recitava l’attore Guy Henry, il cui volto è stato poi sostituito da quello digitale. Cushing era morto nel 1994. Le reazioni della critica si divisero nettamente sull’efficacia del risultato. Il supervisore degli effetti visivi John Knoll ha ammesso: «The uncanny valley is definitely a pitfall». Secondo alcuni critici, la reazione dipendeva anche dal sapere o meno che l’attore era scomparso: un esempio di come le conoscenze dello spettatore guidino lo sguardo e il giudizio (<a href="cervello.html#compito">pagina 3</a>) <span class="prova dis">discusso</span>.</div>
+<div class="box lavoro"><b>Coerenza tra le parti</b>Se l’ipotesi della discordanza è corretta, un volto digitale va giudicato soprattutto per coerenza: pelle, occhi, denti, capelli e movimento devono stare allo stesso livello di realismo. Un dettaglio molto più realistico degli altri può peggiorare il risultato invece di migliorarlo, e gli occhi, che ricevono più sguardi di tutto il resto, meritano la massima attenzione <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="lavoro" data-short="Per i VFX">Una lista di controllo concettuale</h2>
+<div class="box lavoro"><b>1. Dove guarderà lo spettatore?</b>Salienza dal basso (<a href="salienza.html">pagina 2</a>), volti, testo e storia (<a href="cervello.html">pagina 3</a>), movimento (<a href="luce-colore.html#movimento">pagina 5</a>). Le zone che vincono almeno una di queste prove riceveranno quasi tutte le fissazioni <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>2. Per quanto tempo?</b>Durata dello shot e numero di fissazioni disponibili, circa tre al secondo. Un difetto fermo e lontano dalle zone del punto 1 ha poche occasioni di essere guardato; uno che cambia nel tempo se le crea da sé <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>3. Cosa vede in quel punto?</b>Angolo di un pixel sullo schermo di destinazione, acuità dimezzata già a 2° dal centro dello sguardo, iperacuità per tutto ciò che è un allineamento <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>4. Cosa perdona e cosa no?</b>Perdona abbastanza la direzione della luce e la forma delle ombre; perdona poco bordi, neri, grana, movimento, sfarfallii e differenze di colore locali; non perdona i volti e il movimento umano <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>5. Guidare e nascondere sono la stessa operazione al contrario</b>Per portare lo sguardo su un elemento servono gli strumenti della <a href="luce-colore.html">pagina 5</a>: più luce, più contrasto, più saturazione, più nitidezza, movimento proprio, posizione vicina al centro d’interesse. Per nasconderlo si usano gli stessi strumenti in senso opposto <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="sintesi">In sintesi</h2>
+<ul>
+  <li>Con circa tre fissazioni al secondo, uno shot di 2,5 s lascia allo spettatore 7–8 fissazioni, che finiscono quasi tutte nelle zone più salienti e più significative.</li>
+  <li>Un pixel vale meno di 1′ su molti schermi di destinazione, ma gli allineamenti si giudicano con l’iperacuità, fino a pochi secondi d’arco.</li>
+  <li>Le incoerenze nella direzione della luce e nelle ombre passano spesso inosservate; le differenze locali di contrasto, tessitura, colore e movimento no.</li>
+  <li>Il movimento umano si riconosce da pochi punti: errori di peso e di contatto si notano anche senza dettagli.</li>
+  <li>Sull’uncanny valley le prove sono contrastanti; quelle sulla discordanza tra parti di diverso realismo sono le più solide.</li>
+</ul>
+
+<h2 id="fonti">Fonti di questa pagina</h2>
+<ul class="fonti">
+  <li>Per la frequenza delle fissazioni, l’acuità e la norma ISO 8596: fonti della <a href="occhio.html#fonti">pagina 1</a>. Per la tendenza al centro e i volti: <a href="cervello.html#fonti">pagina 3</a>. Per Dorr e colleghi (2010) e Mital e colleghi (2011): <a href="luce-colore.html#fonti">pagina 5</a>. Per Kersten, Mamassian e Knill (1997): <a href="costruzione.html#fonti">pagina 4</a>.</li>
+  <li>Cutting J. E., DeLong J. E., Nothelfer C. E. (2010). Attention and the evolution of Hollywood film. Psychological Science 21: 440–447.</li>
+  <li>Cutting J. E., Brunick K. L., DeLong J. E., Iricinschi C., Candan A. (2011). <a href="https://doi.org/10.1068/i0441aap">Quicker, faster, darker: changes in Hollywood film over 75 years</a>. i-Perception 2(6): 569–576.</li>
+  <li>Sulla durata media delle inquadrature, da circa 12 s a circa 2,5 s: dichiarazione di James Cutting riportata da <a href="https://flowingdata.com/2014/09/22/evolution-of-movies/">FlowingData, Evolution of movies (2014)</a>.</li>
+  <li>Westheimer G. (1975). Visual acuity and hyperacuity. Investigative Ophthalmology 14(8): 570–572.</li>
+  <li>Westheimer G., McKee S. P. (1977). Spatial configurations for visual hyperacuity. Vision Research 17(8): 941–947.</li>
+  <li>W3C, CSS Values and Units, definizione del <a href="https://www.w3.org/TR/css-values-3/#reference-pixel">pixel di riferimento</a> (0,0213° a 28 pollici).</li>
+  <li>Ostrovsky Y., Cavanagh P., Sinha P. (2005). Perceiving illumination inconsistencies in scenes. Perception 34(11): 1301–1314.</li>
+  <li>Tan M., Lalonde J.-F., Sharan L., Rushmeier H., O’Sullivan C. (2015). <a href="https://doi.org/10.1145/2810038">The perception of lighting inconsistencies in composite outdoor scenes</a>. ACM Transactions on Applied Perception 12(4): 18.</li>
+  <li>Rensink R. A., Cavanagh P. (2004). The influence of cast shadows on visual search. Perception 33: 1339–1358.</li>
+  <li>Ehinger K. A., Allen K., Wolfe J. M. (2016). Change blindness for cast shadows in natural scenes: even informative shadow changes are missed. Attention, Perception, &amp; Psychophysics 78.</li>
+  <li>Visual attention in change blindness for objects and shadows (2022). <a href="https://doi.org/10.1177/03010066221109936">Perception 51(9)</a>.</li>
+  <li>Cavanagh P. (2005). The artist as neuroscientist. Nature 434: 301–307.</li>
+  <li>Johansson G. (1973). Visual perception of biological motion and a model for its analysis. Perception &amp; Psychophysics 14: 201–211.</li>
+  <li>Kozlowski L. T., Cutting J. E. (1977). <a href="https://doi.org/10.3758/BF03198740">Recognizing the sex of a walker from a dynamic point-light display</a>. Perception &amp; Psychophysics 21: 575–580.</li>
+  <li>Dittrich W. H., Troscianko T., Lea S. E. G., Morgan D. (1996). <a href="https://doi.org/10.1068/p250727">Perception of emotion from dynamic point-light displays represented in dance</a>. Perception 25(6): 727–738.</li>
+  <li>Mori M. (1970). Bukimi no tani (La valle del perturbante). Energy 7(4): 33–35; traduzione inglese autorizzata di K. F. MacDorman e N. Kageki, IEEE Robotics &amp; Automation Magazine 19(2), 2012.</li>
+  <li>Kätsyri J., Förger K., Mäkäräinen M., Takala T. (2015). <a href="https://doi.org/10.3389/fpsyg.2015.00390">A review of empirical evidence on different uncanny valley hypotheses: support for perceptual mismatch as one road to the valley of eeriness</a>. Frontiers in Psychology 6: 390.</li>
+  <li>Mathur M. B., Reichling D. B. (2016). Navigating a social world with robot partners: a quantitative cartography of the Uncanny Valley. Cognition 146: 22–32.</li>
+  <li>Su Rogue One: <a href="https://www.slashfilm.com/1535713/star-wars-rogue-one-visual-effects-peter-cushing-de-aging-tick">/Film, intervista a John Knoll</a>; <a href="https://qz.com/868278/rogue-one-a-star-wars-story-features-a-controversial-cg-peter-cushing">Quartz, dicembre 2016</a>; <a href="https://www.engadget.com/2016-12-27-how-rogue-one-resurrected-a-dead-actor-as-a-cgi-character.html">Engadget, dicembre 2016</a>.</li>
+</ul>
+
+<nav class="pn" aria-label="Pagine"></nav>
+</div>
+</main>
+</div>
+<script src="assets/glossario.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/salienza.js"></script>
+<script src="assets/course.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const press = (sel, attr, val) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b.getAttribute(attr) === val));
+function fitCanvas(cv, ratio, draw) {
+  const size = () => { const w = Math.min(1600, Math.round(cv.clientWidth * (window.devicePixelRatio || 1))); if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * ratio); draw(); } };
+  new ResizeObserver(size).observe(cv);
+}
+
+/* ---------- 1. spettatori simulati e difetto ---------- */
+{
+  const W = 960, H = 540, SW = 256, SH = 144, GW = 64, GH = 36, ANG = 44, FPS = 3, MAXT = 8, NV = 300;
+  const DEGX = ANG, DEGY = ANG * H / W, RHIT = 2, RIOR = 2 * GW / ANG, NIOR = 4;
+  const cv = $('sd'), ctx = cv.getContext('2d');
+  const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+  Scene.draw(bg.getContext('2d'), W, H, 'piazza', {});
+  const sm = document.createElement('canvas'); sm.width = SW; sm.height = SH;
+  const smx = sm.getContext('2d', { willReadFrequently: true }); smx.drawImage(bg, 0, 0, SW, SH);
+  const S = Salienza.compute(smx.getImageData(0, 0, SW, SH), { fissazioni: 1 }).S;
+  const G = new Float32Array(GW * GH);
+  for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) G[Math.floor(y / 4) * GW + Math.floor(x / 4)] += S[y * SW + x] / 16;
+  const PRE = { facciata: { x: 0.2, y: 0.14 }, ombrello: { x: 0.625, y: 0.575 }, angolo: { x: 0.05, y: 0.93 } };
+  let def = { ...PRE.facciata }, view = 'heat', first = null, fixAll = null, heat = null, heatN = -1;
+  const el = { dur: $('sd-dur'), flick: $('sd-flick'), centre: $('sd-centre') };
+  const maxN = MAXT * FPS;
+  const nFix = () => Math.round(+el.dur.value * FPS);
+
+  function simulate() {
+    const base = new Float64Array(GW * GH);
+    for (let cy = 0; cy < GH; cy++) for (let cx = 0; cx < GW; cx++) {
+      const i = cy * GW + cx, x = (cx + 0.5) / GW, y = (cy + 0.5) / GH;
+      let s = G[i];
+      if (el.flick.checked) { const dx = (x - def.x) * DEGX, dy = (y - def.y) * DEGY; s += Math.exp(-(dx * dx + dy * dy) / 2); }
+      let w = s ** 4;
+      if (el.centre.checked) w *= Math.exp(-((x - 0.5) ** 2 + (y - 0.5) ** 2) / (2 * 0.22 * 0.22));
+      base[i] = w + 1e-9;
+    }
+    const rnd = mulberry32(20261121), w = new Float64Array(GW * GH), R = Math.ceil(RIOR * 3);
+    first = new Int16Array(NV).fill(-1); fixAll = new Float32Array(NV * maxN * 2);
+    for (let v = 0; v < NV; v++) {
+      const past = [];
+      for (let k = 0; k < maxN; k++) {
+        let x = 0.5, y = 0.5;
+        if (k > 0) {
+          w.set(base);
+          past.forEach((p, j) => {
+            const age = past.length - j, amp = 1 - (age - 1) / NIOR, pcx = p[0] * GW, pcy = p[1] * GH;
+            for (let cy = Math.max(0, Math.floor(pcy - R)); cy < Math.min(GH, pcy + R); cy++) for (let cx = Math.max(0, Math.floor(pcx - R)); cx < Math.min(GW, pcx + R); cx++) {
+              const d2 = (cx + 0.5 - pcx) ** 2 + (cy + 0.5 - pcy) ** 2; w[cy * GW + cx] *= 1 - amp * Math.exp(-d2 / (2 * RIOR * RIOR));
+            }
+          });
+          let tot = 0; for (let i = 0; i < w.length; i++) tot += w[i];
+          let r = rnd() * tot, c = 0; for (; c < w.length - 1; c++) { r -= w[c]; if (r <= 0) break; }
+          x = (c % GW + rnd()) / GW; y = (Math.floor(c / GW) + rnd()) / GH;
+        }
+        fixAll[(v * maxN + k) * 2] = x; fixAll[(v * maxN + k) * 2 + 1] = y;
+        past.push([x, y]); if (past.length > NIOR) past.shift();
+        if (first[v] < 0 && Math.hypot((x - def.x) * DEGX, (y - def.y) * DEGY) < RHIT) first[v] = k;
+      }
+    }
+    heatN = -1; update();
+  }
+  const frac = n => { let c = 0; for (let v = 0; v < NV; v++) if (first[v] >= 0 && first[v] < n) c++; return c / NV; };
+
+  function buildHeat(n) {
+    const HW = 128, HH = 72, m = new Float32Array(HW * HH);
+    for (let v = 0; v < NV; v++) for (let k = 0; k < n; k++) { const x = fixAll[(v * maxN + k) * 2], y = fixAll[(v * maxN + k) * 2 + 1]; m[Math.min(HH - 1, Math.floor(y * HH)) * HW + Math.min(HW - 1, Math.floor(x * HW))] += 1; }
+    const b = Salienza.blur(m, HW, HH, HW / ANG); let mx = 0; for (const a of b) if (a > mx) mx = a;
+    for (let i = 0; i < b.length; i++) b[i] = mx ? Math.sqrt(b[i] / mx) : 0;
+    heat = Salienza.mapCanvas(b, HW, HH, 1); heatN = n;
+  }
+
+  function chart() {
+    const svg = $('sd-chart'), Wc = svg.clientWidth || 400, Hc = 150, l = 40, r = 12, t = 10, b = 30;
+    const X = d => l + (d - 1) / 7 * (Wc - l - r), Y = p => t + (1 - p) * (Hc - t - b);
+    let s = '';
+    [0, 0.25, 0.5, 0.75, 1].forEach(p => { s += `<line x1="${l}" x2="${Wc - r}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--grid)"/><text x="${l - 6}" y="${Y(p) + 4}" font-size="12" text-anchor="end" fill="var(--ink2)">${p * 100}</text>`; });
+    for (let d = 1; d <= 8; d++) s += `<text x="${X(d)}" y="${Hc - 10}" font-size="12" text-anchor="middle" fill="var(--ink2)">${d} s</text>`;
+    const pts = []; for (let d = 1; d <= 8; d += 0.5) pts.push(`${X(d)},${Y(frac(Math.round(d * FPS)))}`);
+    s += `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--cya)" stroke-width="2.5"/>`;
+    const d = +el.dur.value, p = frac(nFix());
+    s += `<line x1="${X(d)}" x2="${X(d)}" y1="${t}" y2="${Hc - b}" stroke="var(--vio)" stroke-dasharray="4 4"/><circle cx="${X(d)}" cy="${Y(p)}" r="5.5" fill="var(--vio)"/>`;
+    svg.innerHTML = s;
+  }
+
+  function update() {
+    const n = nFix(), p = frac(n);
+    $('sd-dur-o').textContent = fmt(+el.dur.value) + ' s · ' + n + ' fiss.';
+    $('sd-val').textContent = Math.round(p * 100) + ' su 100';
+    $('sd-note').textContent = `In uno shot di ${fmt(+el.dur.value)} s ogni spettatore simulato fa circa ${n} fissazioni. La curva mostra lo stesso conto per durate da 1 a 8 s.`;
+    if (view === 'heat' && heatN !== n) buildHeat(n);
+    chart(); draw();
+  }
+
+  let flash = 0;
+  function draw() {
+    const Wd = cv.width, Hd = cv.height, pd = Wd / ANG;
+    ctx.drawImage(bg, 0, 0, Wd, Hd);
+    const x = def.x * Wd, y = def.y * Hd;
+    // la toppa: 1° di lato, appena più chiara
+    ctx.save(); ctx.globalAlpha = el.flick.checked ? (flash ? 0.34 : 0.04) : 0.12; ctx.fillStyle = '#fff';
+    ctx.filter = `blur(${Math.max(1, pd * 0.12)}px)`; ctx.fillRect(x - pd / 2, y - pd / 2, pd, pd); ctx.restore();
+    if (view === 'heat' && heat) { ctx.fillStyle = 'rgba(10,10,22,.5)'; ctx.fillRect(0, 0, Wd, Hd); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.9; ctx.drawImage(heat, 0, 0, Wd, Hd); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    if (view === 'path' && fixAll) {
+      const n = nFix(), f = []; for (let k = 0; k < n; k++) f.push({ x: fixAll[k * 2], y: fixAll[k * 2 + 1] });
+      Salienza.drawFix(ctx, f, Wd, Hd, '#7fe3f2');
+    }
+    ctx.save(); ctx.strokeStyle = '#ffd36a'; ctx.lineWidth = Math.max(1.5, Wd * 0.002); ctx.setLineDash([Wd * 0.006, Wd * 0.005]);
+    ctx.beginPath(); ctx.arc(x, y, RHIT * pd, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  }
+
+  // sfarfallio visivo solo quando serve e quando la demo è visibile
+  let vis = false, last = 0;
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(cv);
+  const loop = ts => { if (vis && el.flick.checked && ts - last > 110) { flash ^= 1; last = ts; draw(); } requestAnimationFrame(loop); };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(loop);
+
+  let pend = false;
+  const resim = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; simulate(); }); };
+  cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(); def = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; $('sd-hint').hidden = true; resim(); });
+  document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { def = { ...PRE[b.dataset.d] }; resim(); }));
+  el.dur.addEventListener('input', update);
+  el.flick.addEventListener('change', resim); el.centre.addEventListener('change', resim);
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; press('[data-v]', 'data-v', view); update(); }));
+  fitCanvas(cv, 9 / 16, draw);
+  new ResizeObserver(() => first && chart()).observe($('sd-chart'));
+  simulate();
+}
+
+/* ---------- 2. prova di iperacuità (Vernier) ---------- */
+{
+  const svg = $('va'), bL = $('va-l'), bR = $('va-r'), res = $('va-res');
+  const ARCSEC = 0.0213 * 3600;
+  let off = 3, dir = 1, jit = 0, run = false, trial = 0, streak = 0, lastMove = 0, revs = [], showing = false;
+  function render(blank) {
+    const w = svg.clientWidth || 600, cx = Math.round(w / 2) + jit;
+    if (blank) { svg.innerHTML = ''; return; }
+    svg.innerHTML = `<rect x="${cx - 1}" y="30" width="2" height="76" fill="#22252c"/><rect x="${cx - 1 + dir * off}" y="114" width="2" height="76" fill="#22252c"/>`;
+  }
+  function next() {
+    showing = false; render(true); bL.disabled = bR.disabled = true;
+    setTimeout(() => { dir = Math.random() < 0.5 ? -1 : 1; jit = Math.round((Math.random() - 0.5) * 60); render(false); showing = true; bL.disabled = bR.disabled = false; }, 300);
+  }
+  function finish() {
+    run = false; showing = false; bL.disabled = bR.disabled = true; $('va-start').disabled = false; $('va-start').textContent = 'Rifai la prova';
+    const use = revs.slice(-6), thr = Math.exp(use.reduce((s, v) => s + Math.log(v), 0) / use.length);
+    res.innerHTML = `Soglia stimata: <b>${fmt(thr, 2)} px</b>, circa <b>${Math.round(thr * ARCSEC)}″</b> con il pixel di riferimento dei CSS. L’acuità ordinaria vale circa 60″ (1′); i migliori valori di laboratorio 2–5″.`;
+  }
+  function answer(d) {
+    if (!run || !showing) return;
+    const ok = d === dir; trial++;
+    let move = 0;
+    if (ok) { streak++; if (streak === 2) { streak = 0; move = -1; } } else { streak = 0; move = 1; }
+    if (move) { if (lastMove && move !== lastMove) revs.push(off); lastMove = move; off = move < 0 ? Math.max(0.03, off / 1.4) : Math.min(6, off * 1.4); }
+    res.textContent = `Prova ${trial} · ${ok ? 'giusto' : 'sbagliato'} · inversioni ${revs.length} di 8`;
+    if (revs.length >= 8 || trial >= 60) finish(); else next();
+  }
+  $('va-start').addEventListener('click', () => { off = 3; trial = 0; streak = 0; lastMove = 0; revs = []; run = true; $('va-start').disabled = true; res.textContent = 'Prova 1'; next(); });
+  bL.addEventListener('click', () => answer(-1)); bR.addEventListener('click', () => answer(1));
+  document.addEventListener('keydown', e => { if (!run) return; if (e.key === 'ArrowLeft') { e.preventDefault(); answer(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); answer(1); } });
+  render(false);
+  new ResizeObserver(() => { if (!run || showing) render(false); }).observe(svg);
+}
+
+/* ---------- 3. cubi illuminati in modo incoerente ---------- */
+{
+  const cv = $('cb'), ctx = cv.getContext('2d'), COLS = 6, ROWS = 4, NT = 4, PHI = 0.45;
+  const nrm = v => { const l = Math.hypot(...v); return v.map(a => a / l); };
+  const L = nrm([-0.62, 0.62, 0.48]), LO = nrm([0.62, 0.62, 0.48]);
+  let mode = 'casuali', cubes = [], odd = -1, state = 'idle', trial = 0, t0 = 0, times = [], errs = 0, mark = null, seed = 7;
+  const FACES = [];
+  for (let a = 0; a < 3; a++) for (const s of [-1, 1]) {
+    const u = (a + 1) % 3, v = (a + 2) % 3, vs = [];
+    for (const [p, q] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const P = [0, 0, 0]; P[a] = s; P[u] = p; P[v] = q; vs.push(P); }
+    const n = [0, 0, 0]; n[a] = s; FACES.push({ n, vs });
+  }
+  function rotM(ax, ay, az) {
+    const [ca, sa, cb, sb, cc, sc] = [Math.cos(ax), Math.sin(ax), Math.cos(ay), Math.sin(ay), Math.cos(az), Math.sin(az)];
+    const Rx = [[1, 0, 0], [0, ca, -sa], [0, sa, ca]], Ry = [[cb, 0, sb], [0, 1, 0], [-sb, 0, cb]], Rz = [[cc, -sc, 0], [sc, cc, 0], [0, 0, 1]];
+    const mul = (A, B) => A.map((r, i) => B[0].map((_, j) => r.reduce((s, _, k) => s + A[i][k] * B[k][j], 0)));
+    return mul(Rz, mul(Ry, Rx));
+  }
+  const ap = (M, p) => M.map(r => r[0] * p[0] + r[1] * p[1] + r[2] * p[2]);
+  function layout() {
+    const rnd = mulberry32(seed++); cubes = [];
+    for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+      const M = mode === 'casuali' ? rotM(rnd() * 6.283, rnd() * 6.283, rnd() * 6.283) : rotM(0.3, 0.62, 0.12);
+      cubes.push({ x: (i + 0.5 + (rnd() - 0.5) * 0.25) / COLS, y: (j + 0.5 + (rnd() - 0.5) * 0.25) / ROWS, s: 0.9 + rnd() * 0.2, M });
+    }
+    odd = Math.floor(rnd() * cubes.length);
+  }
+  function draw() {
+    const Wd = cv.width, Hd = cv.height;
+    ctx.fillStyle = '#3b404b'; ctx.fillRect(0, 0, Wd, Hd);
+    if (state === 'idle' && !cubes.length) return;
+    const unit = Math.min(Wd / COLS, Hd / ROWS) * 0.22;
+    cubes.forEach((c, k) => {
+      const Ls = k === odd ? LO : L, sz = unit * c.s;
+      FACES.forEach(f => {
+        const n = ap(c.M, f.n), zc = n[1] * Math.sin(PHI) + n[2] * Math.cos(PHI);
+        if (zc <= 0.01) return;
+        const sh = 0.18 + 0.82 * Math.max(0, n[0] * Ls[0] + n[1] * Ls[1] + n[2] * Ls[2]);
+        ctx.beginPath();
+        f.vs.forEach((v, i) => { const p = ap(c.M, v), y2 = p[1] * Math.cos(PHI) - p[2] * Math.sin(PHI), X = c.x * Wd + p[0] * sz, Y = c.y * Hd - y2 * sz; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+        ctx.closePath();
+        ctx.fillStyle = `rgb(${Math.round(214 * sh)},${Math.round(204 * sh)},${Math.round(190 * sh)})`; ctx.fill();
+        ctx.strokeStyle = 'rgba(20,20,26,.55)'; ctx.lineWidth = Math.max(1, Wd * 0.0012); ctx.lineJoin = 'round'; ctx.stroke();
+      });
+    });
+    if (mark) {
+      ctx.lineWidth = Math.max(2, Wd * 0.003);
+      ctx.strokeStyle = mark.ok ? '#5FD4E8' : '#ff8080';
+      ctx.beginPath(); ctx.arc(mark.x * Wd, mark.y * Hd, unit * 2.2, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  // le prove in cui si è chiesto di mostrare il cubo non entrano nella media
+  const showRes = () => {
+    const ok = times.filter(t => !isNaN(t));
+    $('cb-res').innerHTML = times.length ? times.map(t => isNaN(t) ? '<b>—</b>' : `<b>${fmt(t)} s</b>`).join(' · ') + (times.length === NT && ok.length ? ` — media <b>${fmt(ok.reduce((a, b) => a + b, 0) / ok.length)} s</b> (${mode === 'casuali' ? 'orientamenti casuali' : 'tutti uguali'}${errs ? `, ${errs} clic sbagliati` : ''})` : '') : 'Nessuna prova ancora.';
+  };
+  function start() { trial = 0; times = []; errs = 0; next(); $('cb-start').textContent = 'Ricomincia'; $('cb-give').disabled = false; $('cb-hint').hidden = true; }
+  function next() { mark = null; layout(); state = 'run'; t0 = performance.now(); draw(); showRes(); }
+  function solved(gave) {
+    const c = cubes[odd]; mark = { x: c.x, y: c.y, ok: true }; state = 'wait'; draw();
+    if (!gave) times.push((performance.now() - t0) / 1000); else times.push(NaN);
+    trial++; showRes();
+    setTimeout(() => { if (trial < NT) next(); else { state = 'done'; $('cb-give').disabled = true; mark = null; draw(); showRes(); } }, 900);
+  }
+  cv.addEventListener('click', e => {
+    if (state !== 'run') return;
+    const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    let bi = -1, bd = 1e9; cubes.forEach((c, k) => { const d = Math.hypot((c.x - x) * r.width, (c.y - y) * r.height); if (d < bd) { bd = d; bi = k; } });
+    if (bd > Math.min(r.width / COLS, r.height / ROWS) * 0.45) return;
+    if (bi === odd) solved(false); else { errs++; mark = { x: cubes[bi].x, y: cubes[bi].y, ok: false }; draw(); setTimeout(() => { if (state === 'run') { mark = null; draw(); } }, 500); }
+  });
+  $('cb-start').addEventListener('click', start);
+  $('cb-give').addEventListener('click', () => { if (state === 'run') solved(true); });
+  document.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.o; press('[data-o]', 'data-o', mode); if (state !== 'idle') start(); }));
+  layout(); state = 'idle'; draw();
+  fitCanvas(cv, 9 / 16, draw);
+}
+
+/* ---------- 4. camminatore a punti luminosi ---------- */
+{
+  const cv = $('pl'), ctx = cv.getContext('2d'), T = 1.1, D = Math.PI / 180;
+  const el = { skel: $('pl-skel'), scr: $('pl-scr'), inv: $('pl-inv') };
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, t = 0.18, lastTs = 0, vis = false;
+  press('[data-a]', 'data-a', playing ? 'play' : 'stop');
+  // proporzioni in unità di altezza del corpo
+  const LT = 0.245, LS = 0.245, LA = 0.17, LF = 0.16, HIPY = -0.53, SHY = -0.82;
+  function pose(time) {
+    const ph = 2 * Math.PI * time / T, bob = 0.012 * Math.cos(2 * ph), P = {};
+    const leg = (p, side) => {
+      const th = 24 * D * Math.sin(p), k = (5 + 50 * Math.max(0, Math.cos(p + 0.35)) ** 1.5) * D;
+      const hip = [side * 0.018, HIPY + bob], knee = [hip[0] + LT * Math.sin(th), hip[1] + LT * Math.cos(th)];
+      return [hip, knee, [knee[0] + LS * Math.sin(th - k), knee[1] + LS * Math.cos(th - k)]];
+    };
+    const arm = (p, side) => {
+      const th = -24 * D * Math.sin(p), e = (18 + 22 * Math.max(0, -Math.sin(p))) * D;
+      const sh = [side * 0.02, SHY + bob], el2 = [sh[0] + LA * Math.sin(th), sh[1] + LA * Math.cos(th)];
+      return [sh, el2, [el2[0] + LF * Math.sin(th + e), el2[1] + LF * Math.cos(th + e)]];
+    };
+    const [hR, kR, aR] = leg(ph, 1), [hL, kL, aL] = leg(ph + Math.PI, -1), [sR, eR, wR] = arm(ph, 1), [sL, eL, wL] = arm(ph + Math.PI, -1);
+    return [[0.01, SHY - 0.11 + bob], sR, sL, eR, eL, wR, wL, hR, hL, kR, kL, aR, aL];
+  }
+  const BONES = [[0, 1], [0, 2], [1, 3], [3, 5], [2, 4], [4, 6], [1, 7], [2, 8], [7, 9], [9, 11], [8, 10], [10, 12], [7, 8]];
+  const rnd = mulberry32(5), MEAN = [], OFF = [];
+  { const acc = Array.from({ length: 13 }, () => [0, 0]); for (let i = 0; i < 40; i++) pose(i * T / 40).forEach((p, j) => { acc[j][0] += p[0] / 40; acc[j][1] += p[1] / 40; }); acc.forEach((m, j) => { MEAN.push(m); OFF.push([(rnd() - 0.5) * 0.6, -0.1 - rnd() * 0.85]); }); }
+  function draw() {
+    const Wd = cv.width, Hd = cv.height, sc = Hd * 0.78, ox = Wd / 2, oy = Hd * 0.9;
+    ctx.fillStyle = '#0b0c10'; ctx.fillRect(0, 0, Wd, Hd);
+    let pts = pose(t);
+    if (el.scr.checked) pts = pts.map((p, j) => [OFF[j][0] + p[0] - MEAN[j][0], OFF[j][1] + p[1] - MEAN[j][1]]);
+    const toS = p => { let y = p[1]; if (el.inv.checked) y = -1 - y; return [ox + p[0] * sc, oy + y * sc]; };
+    const S = pts.map(toS);
+    if (el.skel.checked && !el.scr.checked) {
+      ctx.strokeStyle = 'rgba(180,156,255,.55)'; ctx.lineWidth = Math.max(1.5, Wd * 0.002);
+      BONES.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(...S[a]); ctx.lineTo(...S[b]); ctx.stroke(); });
+    }
+    ctx.fillStyle = '#f2f2ea';
+    S.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, Math.max(3, Wd * 0.0055), 0, Math.PI * 2); ctx.fill(); });
+  }
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(cv);
+  const loop = ts => { const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0; lastTs = ts; if (playing && vis) { t = (t + dt) % T; draw(); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { playing = b.dataset.a === 'play'; press('[data-a]', 'data-a', b.dataset.a); draw(); }));
+  Object.values(el).forEach(c => c.addEventListener('change', draw));
+  fitCanvas(cv, 9 / 16, draw);
+  draw();
+}
+</script>
+</body>
+</html>

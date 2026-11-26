@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guidare lo sguardo con luce e colore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 16px;background:var(--surf);border:1px solid var(--line);border-top:0}
+.meter .lab{font-size:14px;color:var(--ink2)}
+.meter .val{font:600 22px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);text-align:right;white-space:nowrap}
+.meter .track{grid-column:1/-1;height:10px;border-radius:5px;background:var(--inset);overflow:hidden}
+.meter .fill{height:100%;background:var(--cya);transition:width .2s}
+.meter .note{grid-column:1/-1;font-size:14px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.meter .fill{transition:none}}
+</style>
+</head>
+<body data-page="luce-colore.html">
+<header class="topbar"><b>Percezione visiva</b><button class="btn" type="button" aria-controls="side">Indice</button></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Indice del corso"></nav>
+<main class="main">
+
+<div class="col">
+<h1>Guidare lo sguardo con luce e colore</h1>
+<p class="lead">Direttori della fotografia, colorist e pittori usano gli stessi meccanismi delle pagine precedenti come strumenti: luce, contrasto, saturazione, fuoco e composizione decidono dove cade l’occhio. Questa pagina li mette alla prova uno per uno sulla stessa scena e li confronta con quello che dicono gli studi.</p>
+</div>
+
+<figure class="fig wide">
+  <div class="stage"><canvas id="lg" width="1280" height="720" aria-label="Piazza con una persona in primo piano; cursori per luce, saturazione, fuoco e vignettatura, con la mappa di salienza"></canvas></div>
+  <div class="meter">
+    <span class="lab">Parte della salienza che cade sul soggetto</span><span class="val" id="lg-share">0%</span>
+    <div class="track"><div class="fill" id="lg-fill" style="width:0"></div></div>
+    <span class="note" id="lg-first"></span>
+  </div>
+  <div class="ctrls" style="border-top:1px solid var(--line)">
+    <div class="ctrl">Combinazioni pronte
+      <div class="seg" id="lg-pre">
+        <button class="btn" type="button" data-p="neutro">Neutro</button>
+        <button class="btn" type="button" data-p="luce">Luce sul soggetto</button>
+        <button class="btn" type="button" data-p="spento">Sfondo spento</button>
+        <button class="btn" type="button" data-p="fuoco">Profondità di campo</button>
+        <button class="btn" type="button" data-p="tutto">Tutto insieme</button>
+      </div>
+    </div>
+    <div class="ctrl"><label for="lg-subj">Luce sul soggetto</label><div class="row"><input id="lg-subj" type="range" min="-1" max="2" step="0.1" value="0"><output id="lg-subj-o"></output></div>
+      <label for="lg-bge">Esposizione dello sfondo</label><div class="row"><input id="lg-bge" type="range" min="-2" max="0.5" step="0.1" value="0"><output id="lg-bge-o"></output></div></div>
+    <div class="ctrl"><label for="lg-sat">Saturazione dello sfondo</label><div class="row"><input id="lg-sat" type="range" min="0" max="1.5" step="0.05" value="1"><output id="lg-sat-o"></output></div>
+      <label for="lg-blur">Sfocatura dello sfondo</label><div class="row"><input id="lg-blur" type="range" min="0" max="24" step="2" value="0"><output id="lg-blur-o"></output></div></div>
+    <div class="ctrl"><label for="lg-vig">Vignettatura</label><div class="row"><input id="lg-vig" type="range" min="0" max="0.8" step="0.05" value="0"><output id="lg-vig-o"></output></div>
+      Cappotto del soggetto<div class="seg" role="group" aria-label="Cappotto del soggetto"><button class="btn" type="button" data-c="grigio" aria-pressed="true">Grigio</button><button class="btn" type="button" data-c="rosso" aria-pressed="false">Rosso</button></div></div>
+    <div class="ctrl">Vista
+      <div class="seg" role="group" aria-label="Vista"><button class="btn" type="button" data-v="img" aria-pressed="false">Immagine</button><button class="btn" type="button" data-v="map" aria-pressed="true">Con la salienza</button></div>
+      <label class="chk"><input id="lg-fix" type="checkbox" checked> Prime 5 fissazioni previste</label>
+    </div>
+  </div>
+  <figcaption>La persona in primo piano e la piazza sono due livelli separati: i cursori agiscono sull’uno o sull’altro come farebbe un grade per zone. Dopo ogni modifica la pagina ricalcola la mappa di salienza con il modello della <a href="salienza.html#modello">pagina 2</a> e misura quale parte della salienza totale cade sulla persona. Il modello vede solo i contrasti e non sa che quella è una persona con un volto: a una persona vera la figura in primo piano interesserebbe comunque (<a href="cervello.html#volti">pagina 3</a>). Le esposizioni sono in stop: +1 stop raddoppia la luce, −1 la dimezza.</figcaption>
+</figure>
+
+<div class="col">
+<div class="goal"><b>In questa pagina</b>
+<ul>
+  <li>come luminosità, contrasto, saturazione, fuoco e vignettatura spostano lo sguardo, e quanto sono solide le prove per ciascuno;</li>
+  <li>cosa fanno davvero, secondo gli studi, centro, regola dei terzi e linee guida;</li>
+  <li>perché il movimento e il montaggio dominano lo sguardo al cinema;</li>
+  <li>come pittori e direttori della fotografia hanno usato questi principi, con alcuni esempi da andare a rivedere.</li>
+</ul></div>
+
+<h2 id="gerarchia">Gerarchie di luminanza</h2>
+<p>Tra le regole di mestiere più diffuse tra direttori della fotografia e fotografi c’è che l’occhio vada per prima cosa nella zona più chiara e più contrastata dell’inquadratura <span class="prova mes">regola di mestiere</span>. La regola è coerente con quanto visto nella pagina 2: i neuroni registrano differenze, e un forte contrasto di luminosità è uno dei richiami più potenti dal basso <span class="prova mis">misurato</span>. La <span class="t" data-t="gerarchia">gerarchia di luminanza</span> di un’inquadratura, cioè l’ordine delle sue zone dalla più chiara alla più scura, è quindi in buona parte anche l’ordine in cui verranno guardate, a parità di significato.</p>
+<p>Bruce Block, nel suo manuale sulla struttura visiva di film e video, organizza questo e gli altri strumenti attorno a una coppia di concetti: contrasto e affinità. Più due elementi differiscono per luminosità, colore, dimensione o movimento, più si stacca quello diverso; più si somigliano, più si fondono (Block, <em>The Visual Story</em>).</p>
+<p>Nella demo in alto, la combinazione «Luce sul soggetto» schiarisce la persona di uno stop e scurisce lo sfondo di mezzo stop: la parte di salienza sul soggetto cresce e le fissazioni previste si spostano verso di lui.</p>
+
+<h2 id="isolamento">Isolare il soggetto con la luce</h2>
+<p>Un soggetto chiaro su un fondo scuro, o in una pozza di luce circondata dall’ombra, non ha concorrenti: tutto il resto dell’inquadratura manda poco segnale. È il principio del <span class="t" data-t="chiaroscuro">chiaroscuro</span> pittorico, ripreso dal cinema.</p>
+<div class="box film"><b>Rimando: la Vocazione di san Matteo (Caravaggio, 1599–1600)</b>Nella Cappella Contarelli di San Luigi dei Francesi, a Roma. La stanza è quasi buia; un fascio di luce entra dall’alto a destra, da una sorgente fuori dal quadro e non dalla finestra dipinta, e attraversa la scena nella direzione del gesto di Cristo fino ai personaggi seduti al tavolo. La luce fa da percorso per l’occhio, prima ancora del gesto <span class="prova mes">regola di mestiere</span>. Il dipinto si può vedere dal vivo; la scena sintetica costruita sullo stesso principio è la demo in alto con «Luce sul soggetto».</div>
+<div class="box film"><b>Rimando: l’apertura del Padrino (The Godfather, Francis Ford Coppola, 1972)</b>Il direttore della fotografia Gordon Willis illuminò Marlon Brando dall’alto, lasciandogli gli occhi in ombra. La scelta nacque da una necessità, il pesante trucco dell’attore, e Willis la estese poi a tutto il film; i dirigenti dello studio si lamentarono di non vedere gli occhi della loro star. Willis stesso ha spiegato che l’ombra sugli occhi rendeva il personaggio più misterioso e minaccioso. La pagina 3 offre una chiave per capire perché funzioni: lo sguardo dello spettatore cerca gli occhi dei volti, e qui li trova nascosti <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="colore">Saturazione e contrasto di colore</h2>
+<p>Un elemento saturo in un ambiente poco saturo salta all’occhio per lo stesso motivo del cappotto rosso di <em>Schindler’s List</em> (<a href="salienza.html#lavoro">pagina 2</a>): è l’unico elemento diverso per una caratteristica <span class="prova mis">misurato</span>. Abbassare la saturazione dello sfondo, o contrapporre al soggetto il colore complementare di quello dominante (la classica pelle calda su fondo freddo), sono applicazioni dello stesso principio <span class="prova mes">regola di mestiere</span>. Nella demo, «Sfondo spento» toglie saturazione e un po’ di luce alla piazza; il cappotto rosso fa il resto.</p>
+<p>C’è però un limite importante: il colore da solo, senza differenza di luminosità, guida male lo sguardo. La neurobiologa Margaret Livingstone descrive due sistemi visivi distinti, uno sensibile soprattutto alla luminanza, che serve a percepire forma, profondità e movimento, e uno sensibile al colore (Livingstone, <em>Vision and Art</em>, 2002). In laboratorio un cambiamento improvviso di luminosità salta all’occhio molto più di uno di solo colore (Theeuwes, 1995, <a href="salienza.html#movimento">pagina 2</a>).</p>
+<div class="box film"><b>Rimando: Impression, soleil levant (Claude Monet, 1872)</b>Al Musée Marmottan Monet di Parigi. Il sole arancione sembra brillare e quasi pulsare sul cielo grigio. Livingstone ha misurato i colori del quadro: sole e cielo hanno la stessa luminanza. Per il sistema sensibile alla luminanza il sole quasi non esiste, mentre quello sensibile al colore lo vede benissimo; secondo Livingstone il contrasto tra le due risposte produce l’effetto instabile <span class="prova mis">misurato</span>. Per chi deve far risaltare un elemento con il colore, la conseguenza pratica è che serve anche una differenza di luminanza; per chi vuole un elemento colorato che non attiri lo sguardo, conviene tenerlo alla stessa luminanza dell’intorno <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="fuoco">Profondità di campo</h2>
+<p>Con una profondità di campo ridotta, solo il piano a fuoco ha dettagli e bordi netti: il resto perde proprio i contrasti locali che attirano lo sguardo. Gli studi con eye-tracking sono pochi. In uno del 2019, con due scene e sei livelli di profondità di campo, una profondità di campo ridotta portava l’attenzione sulla zona nitida, ma variare la profondità di campo nella stessa scena non sempre cambiava la distribuzione degli sguardi (Zhang e colleghi, 2019) <span class="prova dis">discusso</span>. Nella demo, «Profondità di campo» da sola aumenta di poco la parte di salienza sul soggetto, perché non gli dà il contrasto che gli manca; toglie però allo sfondo abbastanza dettagli da far cadere sul soggetto la prima fissazione prevista. Il cambio di fuoco durante l’inquadratura, che sposta la zona nitida da un soggetto all’altro, è uno strumento classico per spostare lo sguardo <span class="prova mes">regola di mestiere</span>. Ricordare anche che la quantità di sfocatura comunica la scala della scena (<a href="costruzione.html#profondita">pagina 4</a>).</p>
+
+<h2 id="vignetta">Vignettatura</h2>
+<p>Scurire i bordi dell’inquadratura concentra lo sguardo verso il centro: è una pratica diffusa in fotografia, in grading e in compositing, e i manuali la spiegano con la preferenza dell’occhio per le zone più chiare <span class="prova mes">regola di mestiere</span>. Non risultano studi con eye-tracking che ne misurino l’effetto da sola. Il meccanismo è plausibile, perché somma due effetti misurati: la salienza della luminosità e la <a href="cervello.html#centro">tendenza al centro</a>. Nella demo la vignettatura sposta poco la salienza quando il soggetto è lontano dal centro: il modello non contiene la tendenza al centro, e scurire i bordi aiuta soprattutto un soggetto già centrale.</p>
+
+<h2 id="composizione">Composizione: centro, terzi e linee</h2>
+<ul>
+  <li><strong>Centro.</strong> La tendenza a guardare il centro è uno degli effetti più solidi (<a href="cervello.html#centro">pagina 3</a>): un soggetto vicino al centro parte avvantaggiato <span class="prova mis">misurato</span>.</li>
+  <li><strong>Regola dei terzi.</strong> La <span class="t" data-t="terzi">regola dei terzi</span> è tra le più citate, ma analizzando grandi raccolte di fotografie e dipinti di qualità, Amirshahi e colleghi (2014) hanno concluso che vi gioca un ruolo minore, se non nullo <span class="prova dis">discusso</span>.</li>
+  <li><strong>Linee guida.</strong> Strade, bordi e direzioni di sguardo che convergono verso il soggetto, le <span class="t" data-t="lineeguida">linee guida</span>, sono una regola classica; un primo studio con eye-tracking su 34 osservatori ha trovato che guidano davvero lo sguardo nelle fotografie (Journal of Eye Movement Research, 2024) <span class="prova mes">regola di mestiere</span>.</li>
+  <li><strong>Cornici nella cornice.</strong> Porte, finestre e archi che incorniciano il soggetto lo isolano con lo stesso meccanismo del contrasto: dentro la cornice c’è un’area con caratteristiche diverse dal resto <span class="prova mes">regola di mestiere</span>.</li>
+</ul>
+
+<h2 id="movimento">Il movimento nell’inquadratura</h2>
+<p>Al cinema il richiamo più forte è il movimento. Mital e colleghi (2011) hanno registrato gli sguardi su molti video: i momenti in cui tutti gli spettatori guardavano lo stesso punto erano prevedibili proprio dal movimento, e movimento e sfarfallio erano tra i predittori più forti della posizione dello sguardo <span class="prova mis">misurato</span>. Dorr e colleghi (2010), con 54 spettatori, hanno trovato che i trailer hollywoodiani producono sguardi molto più concordi dei video della vita reale, grazie a movimenti di camera, messa in scena e tagli pensati per guidare l’occhio <span class="prova mis">misurato</span>. È la «tirannia del film» citata nell’<a href="index.html#perche">introduzione</a>.</p>
+<p>Ne segue che, in un’inquadratura in movimento, il punto in cui succede qualcosa (un personaggio che entra, una mano che si muove, un elemento che compare) tende a vincere su qualunque scelta di luce o colore <span class="prova mes">regola di mestiere</span>.</p>
+
+<h2 id="montaggio" data-short="Montaggio">Tagli e montaggio, in breve</h2>
+<p>Ogni taglio cambia di colpo l’intera immagine, eppure molti tagli non si notano. Smith e Henderson (2008) hanno chiesto a degli spettatori di segnalare proprio i tagli mentre guardavano brani di film: circa un quarto dei tagli tra due punti di vista della stessa scena è passato inosservato, e i tagli costruiti con le regole del <span class="t" data-t="continuita">montaggio di continuità</span> venivano notati meno degli altri. Gli autori hanno chiamato l’effetto <span class="t" data-t="editblind">cecità al taglio</span> <span class="prova mis">misurato</span>. In uno studio successivo sul <span class="t" data-t="raccordo">raccordo sull’azione</span>, togliendo l’audio la cecità al taglio quasi spariva: il suono contribuisce molto a nascondere i tagli (Smith e Martin-Portugues Santacreu, 2017).</p>
+<p>La teoria attentiva della continuità di Tim Smith (2012) spiega queste regole così: un taglio passa inosservato quando lo sguardo dello spettatore, dopo il taglio, trova ciò che si aspettava nel punto in cui stava già guardando o in cui l’azione l’ha portato.</p>
+<p>Il montatore Walter Murch, nel libro <em>In un batter d’occhio</em> (1995), riassume i criteri per scegliere un taglio in una «regola del sei», con pesi indicativi: emozione 51%, storia 23%, ritmo 10%, <span class="t" data-t="eyetrace">eye-trace</span> 7%, piano bidimensionale dello schermo 5%, spazio tridimensionale 4%. L’eye-trace è proprio la posizione dello sguardo: dopo un taglio, il centro d’interesse dovrebbe trovarsi vicino a dove l’occhio era prima <span class="prova mes">regola di mestiere</span>.</p>
+
+<h2 id="lavoro" data-short="Per i VFX">Nei VFX</h2>
+<div class="box lavoro"><b>Ogni elemento ha un posto nella gerarchia</b>Un elemento aggiunto, un set extension, una folla digitale, un fondale, entra nella gerarchia di luminanza, saturazione e contrasto dell’inquadratura. Se deve restare sullo sfondo, deve stare più in basso del soggetto in tutte le scale: meno luminoso, meno saturo, meno contrastato e, se lontano, più sfocato e più velato dalla foschia. Basta che vinca su una sola scala per rubare lo sguardo <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Dove la gerarchia la decide il movimento</b>In uno shot in movimento, un elemento VFX che si muove in modo diverso dal resto (un uccello, una particella, un riflesso animato) attira lo sguardo più di qualunque scelta di grade. Se non deve essere notato, conviene che si muova insieme al resto o resti fermo; se deve essere notato, il movimento è lo strumento più efficace <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Controllare con la mappa di salienza</b>La demo di questa pagina e quella della pagina 2 offrono un controllo rapido: se i punti più caldi della mappa cadono lontano dal centro d’interesse della storia, c’è un richiamo involontario da indagare. Il modello non conosce volti, testo e significato, che vanno sempre considerati a parte <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="sintesi">In sintesi</h2>
+<ul>
+  <li>L’occhio va verso le zone più chiare e più contrastate: la gerarchia di luminanza è in buona parte l’ordine di lettura dell’inquadratura.</li>
+  <li>Isolare il soggetto con la luce, togliere saturazione allo sfondo e usare il colore complementare sono applicazioni del contrasto; il colore funziona meglio se accompagnato da una differenza di luminanza.</li>
+  <li>Profondità di campo e vignettatura sono strumenti diffusi, con prove dirette scarse o contrastanti.</li>
+  <li>Il centro attira lo sguardo in modo misurato; la regola dei terzi ha poche conferme.</li>
+  <li>Al cinema movimento e montaggio dominano lo sguardo; molti tagli non vengono nemmeno notati.</li>
+</ul>
+
+<h2 id="fonti">Fonti di questa pagina</h2>
+<ul class="fonti">
+  <li>Block B. The Visual Story: Creating the Visual Structure of Film, TV, and Digital Media. Routledge (3ª ed. 2020; prima edizione 2001).</li>
+  <li>Su Gordon Willis e l’illuminazione di Brando nel Padrino: intervista a Willis per Craft Truck ripresa da <a href="https://filmmakermagazine.com/?p=75536">Filmmaker Magazine</a>; <a href="https://www.cbsnews.com/pictures/cinematographer-gordon-willis-1931-2014">CBS News, Cinematographer Gordon Willis 1931–2014</a>.</li>
+  <li>Livingstone M. (2002). Vision and Art: The Biology of Seeing. New York: Harry N. Abrams. Sulla misura della luminanza in Impression, soleil levant: <a href="https://www.apa.org/monitor/2010/02/painters">American Psychological Association, Monitor on Psychology, febbraio 2010</a>.</li>
+  <li>Theeuwes J. (1995). Abrupt luminance change pops out; abrupt color change does not. Perception &amp; Psychophysics 57(5): 637–644.</li>
+  <li>Zhang T., Xia L., Liu X., Kong W., Wu X. (2019). <a href="https://doi.org/10.1049/joe.2018.9207">Effects of depth of field on eye movement</a>. The Journal of Engineering 2019(23).</li>
+  <li>Amirshahi S. A., Hayn-Leichsenring G. U., Denzler J., Redies C. (2014). Evaluating the rule of thirds in photographs and paintings. Art &amp; Perception 2: 163–182.</li>
+  <li>Impact of leading line composition on visual cognition: an eye-tracking study (2024). <a href="https://doi.org/10.16910/jemr.17.5.2">Journal of Eye Movement Research 17(5)</a>.</li>
+  <li>Mital P. K., Smith T. J., Hill R. L., Henderson J. M. (2011). Clustering of gaze during dynamic scene viewing is predicted by motion. Cognitive Computation 3(1): 5–24.</li>
+  <li>Dorr M., Martinetz T., Gegenfurtner K. R., Barth E. (2010). <a href="https://doi.org/10.1167/10.10.28">Variability of eye movements when viewing dynamic natural scenes</a>. Journal of Vision 10(10): 28.</li>
+  <li>Smith T. J., Henderson J. M. (2008). <a href="https://doi.org/10.16910/jemr.2.2.6">Edit blindness: the relationship between attention and global change blindness in dynamic scenes</a>. Journal of Eye Movement Research 2(2): 6.</li>
+  <li>Smith T. J., Martin-Portugues Santacreu J. Y. (2017). Match-action: the role of motion and audio in creating global change blindness in film. Media Psychology 20(2).</li>
+  <li>Smith T. J. (2012). The attentional theory of cinematic continuity. Projections 6(1): 1–27.</li>
+  <li>Murch W. (1995). In the Blink of an Eye: A Perspective on Film Editing. Silman-James Press (2ª ed. 2001); edizione italiana In un batter d’occhio, Lindau.</li>
+</ul>
+
+<nav class="pn" aria-label="Pagine"></nav>
+</div>
+</main>
+</div>
+<script src="assets/glossario.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/salienza.js"></script>
+<script src="assets/course.js"></script>
+<script>
+{
+  const W = 960, H = 540, SW = 256, SH = 144;
+  const cv = document.getElementById('lg'), ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const el = { subj: $('lg-subj'), bge: $('lg-bge'), sat: $('lg-sat'), blur: $('lg-blur'), vig: $('lg-vig'), fix: $('lg-fix') };
+  let coat = 'grigio', view = 'map', res = null;
+
+  const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+  const bgC = mk(), bgX = bgC.getContext('2d', { willReadFrequently: true });
+  Scene.draw(bgX, W, H, 'piazza', { senzaFigura: true });
+  const bgData = bgX.getImageData(0, 0, W, H).data;
+  const subj = {};
+  ['grigio', 'rosso'].forEach(c => {
+    const s = mk(), sx = s.getContext('2d', { willReadFrequently: true });
+    Scene.soggetto(sx, W, H, { cappotto: c });
+    const d = sx.getImageData(0, 0, W, H).data;
+    const m = document.createElement('canvas'); m.width = SW; m.height = SH;
+    const mx = m.getContext('2d', { willReadFrequently: true }); mx.drawImage(s, 0, 0, SW, SH);
+    const md = mx.getImageData(0, 0, SW, SH).data, mask = new Float32Array(SW * SH);
+    for (let i = 0; i < mask.length; i++) mask[i] = md[i * 4 + 3] / 255;
+    subj[c] = { d, mask };
+  });
+  const blurCache = {};
+  function blurred(px) {
+    if (!px) return bgData;
+    if (blurCache[px]) return blurCache[px];
+    const out = new Uint8ClampedArray(bgData.length), ch = new Float32Array(W * H);
+    for (let c = 0; c < 3; c++) {
+      for (let i = 0; i < W * H; i++) ch[i] = bgData[i * 4 + c];
+      const b = Salienza.blur(ch, W, H, px);
+      for (let i = 0; i < W * H; i++) out[i * 4 + c] = b[i];
+    }
+    for (let i = 0; i < W * H; i++) out[i * 4 + 3] = 255;
+    return blurCache[px] = out;
+  }
+  const comp = mk(), cx = comp.getContext('2d', { willReadFrequently: true }), img = cx.createImageData(W, H);
+  const small = document.createElement('canvas'); small.width = SW; small.height = SH;
+  const smx = small.getContext('2d', { willReadFrequently: true });
+  const vign = new Float32Array(W * H);
+  { const hd = Math.hypot(W / 2, H / 2); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const r = Math.hypot(x - W / 2, y - H / 2) / hd, t = Math.max(0, Math.min(1, (r - 0.4) / 0.6)); vign[y * W + x] = t * t * (3 - 2 * t); } }
+
+  function compute() {
+    const B = blurred(+el.blur.value), S = subj[coat].d, od = img.data;
+    const gs = 2 ** +el.subj.value, gb = 2 ** +el.bge.value, sat = +el.sat.value, vg = +el.vig.value;
+    for (let i = 0, p = 0; i < W * H; i++, p += 4) {
+      let r = B[p] * gb, g = B[p + 1] * gb, b = B[p + 2] * gb;
+      const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      r = l + (r - l) * sat; g = l + (g - l) * sat; b = l + (b - l) * sat;
+      const a = S[p + 3] / 255;
+      r = r * (1 - a) + S[p] * gs * a; g = g * (1 - a) + S[p + 1] * gs * a; b = b * (1 - a) + S[p + 2] * gs * a;
+      const v = 1 - vg * vign[i];
+      od[p] = r * v; od[p + 1] = g * v; od[p + 2] = b * v; od[p + 3] = 255;
+    }
+    cx.putImageData(img, 0, 0);
+    smx.drawImage(comp, 0, 0, SW, SH);
+    res = Salienza.compute(smx.getImageData(0, 0, SW, SH), { fissazioni: 5 });
+    res.map = Salienza.mapCanvas(res.S, SW, SH);
+    const mask = subj[coat].mask; let on = 0, tot = 0;
+    for (let i = 0; i < res.S.length; i++) { tot += res.S[i]; on += res.S[i] * mask[i]; }
+    const share = tot ? on / tot : 0;
+    let first = -1;
+    res.fix.forEach((f, k) => { if (first < 0 && mask[Math.min(SH - 1, Math.floor(f.y * SH)) * SW + Math.min(SW - 1, Math.floor(f.x * SW))] > 0.5) first = k; });
+    $('lg-share').textContent = Math.round(share * 100) + '%';
+    $('lg-fill').style.width = Math.min(100, share * 100) + '%';
+    $('lg-first').textContent = first < 0 ? 'Nessuna delle prime 5 fissazioni previste cade sul soggetto.' : first === 0 ? 'La prima fissazione prevista cade sul soggetto.' : `Il soggetto riceve la ${first + 1}ª fissazione prevista.`;
+    const fmtS = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1).replace('.', ',') + ' stop';
+    $('lg-subj-o').textContent = fmtS(+el.subj.value); $('lg-bge-o').textContent = fmtS(+el.bge.value);
+    $('lg-sat-o').textContent = Math.round(sat * 100) + '%'; $('lg-blur-o').textContent = el.blur.value + ' px'; $('lg-vig-o').textContent = Math.round(vg * 100) + '%';
+    draw();
+  }
+  function draw() {
+    if (!res) return;
+    const Wd = cv.width, Hd = cv.height;
+    ctx.drawImage(comp, 0, 0, Wd, Hd);
+    if (view === 'map') { ctx.fillStyle = 'rgba(10,10,22,.45)'; ctx.fillRect(0, 0, Wd, Hd); ctx.globalAlpha = 0.85; ctx.globalCompositeOperation = 'screen'; ctx.drawImage(res.map, 0, 0, Wd, Hd); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
+    if (el.fix.checked) Salienza.drawFix(ctx, res.fix, Wd, Hd, '#7fe3f2');
+  }
+  let pend = false; const req = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; compute(); }); } };
+  ['subj', 'bge', 'sat', 'blur', 'vig'].forEach(k => el[k].addEventListener('input', req));
+  el.fix.addEventListener('change', draw);
+  const press = (sel, attr, val) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b.getAttribute(attr) === val));
+  document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { coat = b.dataset.c; press('[data-c]', 'data-c', coat); req(); }));
+  document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; press('[data-v]', 'data-v', view); draw(); }));
+  const PRE = {
+    neutro: { subj: 0, bge: 0, sat: 1, blur: 0, vig: 0, coat: 'grigio' },
+    luce: { subj: 1, bge: -0.5, sat: 1, blur: 0, vig: 0, coat: 'grigio' },
+    spento: { subj: 0, bge: -0.7, sat: 0.35, blur: 0, vig: 0, coat: 'rosso' },
+    fuoco: { subj: 0, bge: 0, sat: 1, blur: 16, vig: 0, coat: 'grigio' },
+    tutto: { subj: 0.8, bge: -0.8, sat: 0.4, blur: 12, vig: 0.5, coat: 'rosso' }
+  };
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => {
+    const p = PRE[b.dataset.p]; ['subj', 'bge', 'sat', 'blur', 'vig'].forEach(k => el[k].value = p[k]);
+    coat = p.coat; press('[data-c]', 'data-c', coat); req();
+  }));
+  function size() {
+    const w = Math.min(1600, Math.round(cv.clientWidth * (window.devicePixelRatio || 1)));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * 9 / 16); draw(); }
+  }
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  compute();
+}
+</script>
+</body>
+</html>

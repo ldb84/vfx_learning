@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percezione visiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="index.html">
+<header class="topbar"><b>Percezione visiva</b><button class="btn" type="button" aria-controls="side">Indice</button></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Indice del corso"></nav>
+<main class="main">
+
+<div class="col">
+<h1>Percezione visiva per chi fa immagini</h1>
+<p class="lead">Come il sistema visivo sceglie, tra migliaia di dettagli, i pochi da guardare davvero. E come cinema, VFX e pittura sfruttano questi meccanismi per portare lo sguardo dove serve e per suscitare un’emozione invece di un’altra.</p>
+</div>
+
+<figure class="fig wide">
+  <div class="stage"><canvas id="hero" width="1280" height="720" aria-label="Scena sintetica di una piazza al tramonto con le prime cinque fissazioni previste dal modello di salienza"></canvas></div>
+  <div class="ctrls">
+    <div class="ctrl">Ombrello della figura in primo piano
+      <div class="seg" role="group" aria-label="Colore dell'ombrello">
+        <button class="btn" id="u-rosso" type="button" aria-pressed="true">Rosso</button>
+        <button class="btn" id="u-grigio" type="button" aria-pressed="false">Grigio</button>
+      </div>
+    </div>
+    <div class="ctrl">Percorso previsto
+      <div class="seg"><button class="btn" id="replay" type="button">Rivedi il percorso</button></div>
+    </div>
+  </div>
+  <figcaption>Una scena sintetica e le prime cinque <span class="t" data-t="fissazione">fissazioni</span> previste dal modello di <span class="t" data-t="salienza">salienza</span> descritto nella <a href="salienza.html">pagina 2</a>, una ogni 330 ms (circa tre al secondo, il ritmo medio misurato guardando una scena: <a href="occhio.html#saccadi">pagina 1</a>). È una previsione calcolata dai soli contrasti dell’immagine, non una registrazione di occhi veri. Cambiando il colore dell’ombrello cambia anche il percorso: un solo elemento di colore diverso basta a spostare lo sguardo.</figcaption>
+</figure>
+
+<div class="col">
+<h2 id="perche">Perché serve a chi fa compositing</h2>
+<p>Un’inquadratura contiene molta più informazione di quella che uno spettatore riesce a guardare nel tempo in cui resta sullo schermo. L’occhio vede nitido solo in una zona minuscola e deve saltare da un punto all’altro: in pochi secondi di shot si fanno una decina di <span class="t" data-t="fissazione">fissazioni</span>, e tutto il resto arriva solo come un’impressione sfocata.</p>
+<p>Chi sceglie quei punti? In parte l’immagine, in parte la mente di chi guarda. Gli studi che registrano i movimenti degli occhi degli spettatori con l’<span class="t" data-t="eyetracking">eye-tracking</span> mostrano che, nei film narrativi di stampo hollywoodiano, la maggior parte delle persone guarda gli stessi punti negli stessi momenti <span class="prova mis">misurato</span>. Il fenomeno si chiama <span class="t" data-t="sincronia">sincronia attentiva</span>. Un esperimento del 2015 ha fatto vedere la stessa scena a due gruppi, uno con il contesto della storia e uno senza: gli sguardi sono rimasti molto simili, al punto che gli autori parlano di «tirannia del film» sullo sguardo (Loschky e colleghi, 2015).</p>
+<p>Per il lavoro questo ha tre conseguenze, che il corso sviluppa pagina per pagina:</p>
+<ul>
+  <li><strong>Lo sguardo è in buona parte prevedibile.</strong> Luce, colore, contrasto, movimento, volti e montaggio lo portano in punti precisi; conoscere i meccanismi permette di prevedere dove andrà.</li>
+  <li><strong>Lo sguardo si può guidare</strong>, ma anche perdere: un bordo troppo luminoso, uno sfarfallio o un elemento che si muove nel punto sbagliato tirano l’occhio fuori dalla storia.</li>
+  <li><strong>Chi fa compositing non guarda lo shot come lo spettatore.</strong> Lo vede in loop, ingrandito, cercando i difetti in ogni angolo. Lo spettatore lo vede una volta, alla velocità del film, con lo sguardo guidato. Le due visioni notano cose diverse, e conviene saper passare dall’una all’altra.</li>
+</ul>
+<p>Gli stessi meccanismi spiegano perché un direttore della fotografia isola il soggetto con la luce, perché un colorist abbassa la saturazione dello sfondo e perché un pittore del Seicento lasciava al buio metà della tela.</p>
+
+<h2 id="mappa" data-short="Come è organizzato">Come è organizzato il corso</h2>
+<p>Il percorso va dalla biologia all’uso: ogni pagina usa solo concetti già spiegati in quelle precedenti.</p>
+<ol class="chapters">
+  <li><span class="num">1</span><div><a href="occhio.html">Come vede l’occhio</a><p>Fovea e periferia, gradi di angolo visivo, fissazioni e saccadi; perché l’immagine nitida e completa che si «vede» è una ricostruzione del cervello.</p></div></li>
+  <li><span class="num">2</span><div><a href="salienza.html">Cosa attira lo sguardo da sé</a><p>Contrasto di luminosità, colore, orientamento e movimento; pop-out e ricerca visiva; il modello di salienza di Itti e Koch, provabile anche su un fotogramma proprio.</p></div></li>
+  <li><span class="num">3</span><div><a href="cervello.html">Cosa sceglie il cervello</a><p>Scopi e aspettative, volti, occhi e testo, la direzione dello sguardo altrui; cecità da disattenzione e cecità al cambiamento.</p></div></li>
+  <li><span class="num">4</span><div><a href="costruzione.html">Come il cervello costruisce l’immagine</a><p>Luminosità relativa e contrasto simultaneo, adattamento e costanza del colore, Gestalt, indizi di profondità.</p></div></li>
+  <li><span class="num">5</span><div><a href="luce-colore.html">Guidare lo sguardo con luce e colore</a><p>Gerarchie di luminanza, isolamento, saturazione, profondità di campo, vignettatura e composizione; gli studi con eye-tracking sui film; cenni a montaggio e pittura.</p></div></li>
+  <li><span class="num">6</span><div><a href="vfx.html">Nei VFX: guidare e nascondere</a><p>Quante fissazioni ha lo spettatore in uno shot; quanto vale un pixel e perché gli allineamenti si vedono anche sotto il pixel; quali incoerenze passano inosservate e quali tradiscono un’integrazione; movimento biologico e uncanny valley.</p></div></li>
+  <li><span class="num">7</span><div><a href="emozioni.html">Dalla percezione all’emozione</a><p>Valenza e attivazione; luminosità, saturazione e tinte, con ciò che è misurato e ciò che è discusso; chiave alta e bassa, forme, scala, angolazione della camera ed effetto Kuleshov.</p></div></li>
+  <li><span class="num">8</span><div><a href="glossario.html">Glossario e fonti</a><p>Tutti i termini del corso con una ricerca, la bibliografia completa pagina per pagina e alcune letture consigliate.</p></div></li>
+</ol>
+
+<h2 id="prove">Livelli di prova</h2>
+<p>Non tutto ciò che si dice sulla percezione ha la stessa solidità. Per questo ogni principio del corso porta un’etichetta:</p>
+<dl class="nom">
+  <dt><span class="prova mis">misurato</span></dt><dd>Risultato sperimentale replicato da più gruppi di ricerca, per esempio la diversa nitidezza tra centro e periferia del campo visivo.</dd>
+  <dt><span class="prova dis">discusso</span></dt><dd>Esistono esperimenti, ma i risultati sono contrastanti o dipendono molto dalle condizioni. Esempio: l’effetto Kuleshov, che alcune repliche trovano e altre no (pagina 7).</dd>
+  <dt><span class="prova mes">regola di mestiere</span></dt><dd>Pratica condivisa da direttori della fotografia, pittori o compositor, coerente con i meccanismi della percezione ma non verificata direttamente in laboratorio. Non significa che sia falsa: significa che regge sull’esperienza più che su una misura.</dd>
+</dl>
+
+<h2 id="immagini">Immagini, film e scene sintetiche</h2>
+<p>Le pagine non contengono fotogrammi di film né riproduzioni di quadri, per rispetto dei diritti d’autore. Ogni principio ha invece due cose:</p>
+<ul>
+  <li>un <strong>rimando scritto a una scena reale</strong>, con titolo, anno e momento, per andarla a rivedere;</li>
+  <li>una <strong>scena sintetica originale</strong> costruita sullo stesso principio e disegnata dal codice della pagina, spesso con cursori che permettono di cambiare un solo fattore alla volta e vederne l’effetto.</li>
+</ul>
+<p>La demo della pagina 2 accetta anche un’immagine caricata dal proprio computer, per esempio un fotogramma di un film o di uno shot di lavoro. L’immagine viene elaborata solo nel browser: non viene inviata a nessun server né salvata, e non entra nella pagina.</p>
+
+<h2 id="nomi">Nomi usati nel corso</h2>
+<p>I termini sottolineati a puntini si possono cliccare per leggerne la definizione. La terminologia del compositing (luminanza, grade, defocus, matte e simili) si dà per conosciuta; quella della percezione no. Alcuni nomi tornano in ogni pagina e hanno sempre lo stesso significato:</p>
+<dl class="nom">
+  <dt>Sguardo</dt><dd>Il punto su cui è puntato il centro dell’occhio in un dato momento. Coincide con l’<span class="t" data-t="palese">attenzione palese</span>.</dd>
+  <dt>Attenzione</dt><dd>La selezione di ciò che il cervello elabora a fondo. Di solito va insieme allo sguardo, ma può spostarsi anche senza muovere gli occhi: è l’<span class="t" data-t="nascosta">attenzione nascosta</span>, quella che «tiene d’occhio» qualcosa con la coda dell’occhio.</dd>
+  <dt>Fissazione, saccade</dt><dd>I momenti in cui l’occhio è fermo su un punto e i salti tra un punto e l’altro (pagina 1).</dd>
+  <dt>Salienza</dt><dd>Quanto un punto dell’immagine spicca da solo per i suoi contrasti, indipendentemente da cosa rappresenta (pagina 2).</dd>
+  <dt>Gradi (°)</dt><dd>Sempre gradi di angolo visivo: la grandezza di un oggetto vista dall’occhio, che dipende da dimensione e distanza (pagina 1).</dd>
+  <dt>Spettatore</dt><dd>Chi guarda un’immagine in condizioni normali: una volta sola, alla velocità del film. Non chi la controlla in loop.</dd>
+  <dt>Scena sintetica</dt><dd>Un’immagine disegnata dal codice della pagina per una demo; non riproduce scene di film.</dd>
+</dl>
+
+<h2 id="fonti">Fonti di questa pagina</h2>
+<ul class="fonti">
+  <li>Loschky L. C., Larson A. M., Magliano J. P., Smith T. J. (2015). <a href="https://doi.org/10.1371/journal.pone.0142474">What Would Jaws Do? The Tyranny of Film and the Relationship between Gaze and Higher-Level Narrative Film Comprehension</a>. PLoS ONE 10(11): e0142474.</li>
+  <li>Itti L., Koch C., Niebur E. (1998). A Model of Saliency-Based Visual Attention for Rapid Scene Analysis. IEEE Transactions on Pattern Analysis and Machine Intelligence 20(11): 1254–1259. Base del modello usato nella figura in alto.</li>
+</ul>
+
+<nav class="pn" aria-label="Pagine"></nav>
+</div>
+</main>
+</div>
+<script src="assets/glossario.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/salienza.js"></script>
+<script src="assets/course.js"></script>
+<script>
+{
+  const cv = document.getElementById('hero'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cache = {};
+  let ombrello = 'rosso', shown = 0, timer = null;
+  const work = document.createElement('canvas'); work.width = 960; work.height = 540;
+  const small = document.createElement('canvas'); small.width = 256; small.height = 144;
+  function result() {
+    if (cache[ombrello]) return cache[ombrello];
+    Scene.draw(work.getContext('2d'), 960, 540, 'piazza', { ombrello });
+    const sx = small.getContext('2d', { willReadFrequently: true });
+    sx.drawImage(work, 0, 0, 256, 144);
+    return cache[ombrello] = Salienza.compute(sx.getImageData(0, 0, 256, 144), { fissazioni: 5 });
+  }
+  function draw() {
+    const W = cv.width, H = cv.height;
+    Scene.draw(ctx, W, H, 'piazza', { ombrello });
+    const r = result();
+    Salienza.drawFix(ctx, r.fix.slice(0, shown), W, H, '#7fe3f2');
+  }
+  function play() {
+    clearInterval(timer);
+    const n = result().fix.length;
+    if (reduce) { shown = n; draw(); return; }
+    shown = 0; draw();
+    timer = setInterval(() => { shown++; draw(); if (shown >= n) clearInterval(timer); }, 330);
+  }
+  function size() {
+    const w = Math.min(1600, Math.round(cv.clientWidth * (window.devicePixelRatio || 1)));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * 9 / 16); draw(); }
+  }
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  const set = u => { ombrello = u; document.getElementById('u-rosso').setAttribute('aria-pressed', u === 'rosso'); document.getElementById('u-grigio').setAttribute('aria-pressed', u === 'grigio'); play(); };
+  document.getElementById('u-rosso').addEventListener('click', () => set('rosso'));
+  document.getElementById('u-grigio').addEventListener('click', () => set('grigio'));
+  document.getElementById('replay').addEventListener('click', play);
+  size(); play();
+}
+</script>
+</body>
+</html>

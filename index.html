@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corsi VFX</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14161c">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#14161c;color:#ece9e2}
+  header{padding:28px 20px 8px}
+  h1{margin:0;font-size:1.6rem}
+  p.sub{margin:6px 0 0;color:#a9a59c}
+  main{padding:12px 16px 40px;display:grid;gap:14px;max-width:720px;margin:0 auto}
+  a.card{display:block;text-decoration:none;color:inherit;background:#1e2129;border:1px solid #2c303a;border-radius:14px;padding:18px}
+  a.card:active{background:#262a34}
+  .t{font-weight:700;font-size:1.1rem}
+  .d{color:#a9a59c;margin-top:6px;font-size:.95rem}
+  .tag{display:inline-block;margin-top:10px;font-size:.8rem;color:#e8b04a}
+  #stato{font-size:.85rem;color:#a9a59c;padding:0 20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Corsi VFX</h1>
+  <p class="sub">La tua libreria di corsi, consultabile anche offline.</p>
+</header>
+<p id="stato"></p>
+<main>
+  <!-- Per aggiungere un corso: copia il suo file in corsi/<nome>/index.html,
+       aggiungi qui una scheda e aggiungi il percorso in sw.js (lista FILES). -->
+  <a class="card" href="corsi/ai-ml-nuke/index.html">
+    <div class="t">AI &amp; Machine Learning per Nuke Compositors</div>
+    <div class="d">25 moduli in 4 parti: fondamenti, modelli generativi, ComfyUI e video, produzione.</div>
+  </a>
+  <a class="card" href="corsi/python-nuke/index.html">
+    <div class="t">Python per Nuke</div>
+    <div class="d">11 moduli dalle basi alla pipeline: Python da zero, poi nodi, knob, menu, callback, interfacce Qt e gizmo.</div>
+  </a>
+  <a class="card" href="corsi/color-correction/index.html">
+    <div class="t">Color Correction &amp; Color Grading</div>
+    <div class="d">Correzione e grading del colore per il compositing.</div>
+  </a>
+  <a class="card" href="corsi/percezione/index.html">
+    <div class="t">Percezione visiva</div>
+    <div class="d">Come occhio e cervello scelgono cosa guardare: luce, colore, salienza, emozioni e applicazioni al VFX.</div>
+  </a>
+  <a class="card" href="corsi/prospettiva/index.html">
+    <div class="t">Prospettiva per VFX</div>
+    <div class="d">Orizzonte, punti di fuga, camera dai punti di fuga, misure in profondità, grandangolo e inserimento nel plate.</div>
+  </a>
+  <a class="card" href="corsi/matematica/index.html">
+    <div class="t">Matematica per VFX e ML</div>
+    <div class="d">La matematica che serve a compositing e machine learning.</div>
+  </a>
+  <a class="card" href="corsi/formulario-espressioni/index.html">
+    <div class="t">Formulario Espressioni Nuke</div>
+    <div class="d">Raccolta di espressioni Nuke pronte da consultare.</div>
+  </a>
+</main>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => {
+      document.getElementById('stato').textContent = navigator.onLine
+        ? 'Pronto: i corsi restano disponibili anche senza connessione.'
+        : 'Modalità offline.';
+    }).catch(() => {});
+  }
+</script>
+</body>
+</html>

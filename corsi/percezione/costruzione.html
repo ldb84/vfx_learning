@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come il cervello costruisce l’immagine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.demo{background:var(--surf);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0 8px}
+.demo svg,.demo canvas{display:block;width:100%;height:auto}
+.demo .ctrls{border:0;border-top:1px solid var(--line);border-radius:0}
+.readout{font-variant-numeric:tabular-nums;color:var(--ink);font-size:14.5px}
+.cnt{position:absolute;right:12px;top:10px;font:600 15px Inter,sans-serif;color:#fff;background:rgba(15,15,25,.6);padding:4px 10px;border-radius:6px}
+.cnt[hidden]{display:none}
+</style>
+</head>
+<body data-page="costruzione.html">
+<header class="topbar"><b>Percezione visiva</b><button class="btn" type="button" aria-controls="side">Indice</button></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Indice del corso"></nav>
+<main class="main">
+
+<div class="col">
+<h1>Come il cervello costruisce l’immagine</h1>
+<p class="lead">Il cervello non misura la luce: la interpreta. Stima quanta luce cade su una superficie, di che colore è l’illuminazione, quali elementi stanno insieme e quanto sono lontani, e quello che si «vede» è il risultato di queste stime. Quando gli indizi non vanno d’accordo, l’immagine sembra sbagliata anche se nessuno sa dire perché.</p>
+</div>
+
+<figure class="fig wide">
+  <div class="stage"><canvas id="lc" width="1280" height="720" aria-label="Parete di piastrelle chiare e scure attraversata da un'ombra; due piastrelle marcate A e B"></canvas></div>
+  <div class="ctrls">
+    <div class="ctrl">Verifica
+      <label class="chk"><input id="lc-iso" type="checkbox"> Isola i riquadri A e B</label>
+      <label class="chk"><input id="lc-bar" type="checkbox"> Collega A e B con una striscia</label>
+    </div>
+    <div class="ctrl"><label for="lc-k">Profondità dell’ombra</label><div class="row"><input id="lc-k" type="range" min="0.35" max="0.9" step="0.01" value="0.55"><output id="lc-k-o">55%</output></div><span class="readout" id="lc-val"></span></div>
+  </div>
+  <figcaption>La piastrella A è una piastrella scura in piena luce, la B una piastrella chiara in ombra. Sullo schermo hanno esattamente lo stesso valore: lo si vede isolandole o collegandole con una striscia dello stesso grigio. Il cursore cambia la profondità dell’ombra (la percentuale di luce che resta nella zona d’ombra) e ricalcola le piastrelle in modo che A e B restino sempre identiche. È un’immagine originale costruita sullo stesso principio dell’illusione della scacchiera con l’ombra di Edward Adelson (1995).</figcaption>
+</figure>
+
+<div class="col">
+<div class="goal"><b>In questa pagina</b>
+<ul>
+  <li>perché la luminosità e il colore che si vedono dipendono dal contesto e non dai valori assoluti;</li>
+  <li>come il sistema visivo si adatta alla luce dominante, e cosa comporta per chi giudica immagini a lungo;</li>
+  <li>come i bordi vengono esagerati (bande di Mach);</li>
+  <li>come gli elementi vengono raggruppati in oggetti (Gestalt);</li>
+  <li>quali indizi danno la profondità, e cosa succede quando non sono d’accordo tra loro.</li>
+</ul></div>
+
+<h2 id="relativa">La luminosità è relativa <span class="prova mis">misurato</span></h2>
+<p>La luce che arriva all’occhio da una superficie dipende da due cose: quanta luce la colpisce e quanta ne riflette. Il sistema visivo cerca di separarle, perché per orientarsi conta il colore proprio delle superfici, non l’illuminazione del momento. Per farlo usa il contesto: se una zona sembra in ombra, ne «schiarisce» le superfici. È la <span class="t" data-t="costanzal">costanza della luminosità</span>, e la parete in alto la mostra all’opera.</p>
+<p>Anche senza ombre il contesto conta. Lo stesso grigio sembra più chiaro su uno sfondo scuro e più scuro su uno sfondo chiaro: è il <span class="t" data-t="simultaneo">contrasto simultaneo</span>, una conseguenza diretta dei campi recettivi centro-contorno della <a href="salienza.html#centro">pagina 2</a>.</p>
+<div class="demo">
+  <svg id="sc" viewBox="0 0 600 220" role="img" aria-label="Due quadrati grigi identici su uno sfondo scuro e su uno sfondo chiaro"></svg>
+  <div class="ctrls">
+    <div class="ctrl"><label for="sc-s">Differenza tra i due sfondi</label><div class="row"><input id="sc-s" type="range" min="0" max="1" step="0.01" value="0.85"><output id="sc-s-o">85%</output></div></div>
+    <div class="ctrl">Verifica<label class="chk"><input id="sc-bar" type="checkbox"> Unisci i due quadrati</label></div>
+  </div>
+</div>
+<p class="cap">I due quadrati hanno sempre lo stesso valore (128 su 255). Con gli sfondi uguali sembrano identici; allargando la differenza tra gli sfondi sembrano sempre più diversi.</p>
+
+<h2 id="costanza">Costanza del colore e adattamento</h2>
+<p>Lo stesso vale per il colore. Un foglio bianco sembra bianco sotto la luce calda di una lampada e sotto quella fredda di una giornata nuvolosa, anche se la luce che riflette è molto diversa: è la <span class="t" data-t="costanzac">costanza del colore</span> <span class="prova mis">misurato</span>. Per ottenerla il cervello stima la tinta della luce dall’insieme della scena e la «toglie» da ogni superficie. Se la stima sbaglia, sbaglia anche il colore percepito.</p>
+<div class="demo">
+  <svg id="cc" viewBox="0 0 600 260" role="img" aria-label="Lo stesso riquadro grigio al centro di una scena con luce calda e di una con luce fredda"></svg>
+  <div class="ctrls">
+    <div class="ctrl"><label for="cc-t">Dominante della luce</label><div class="row"><input id="cc-t" type="range" min="0" max="1" step="0.01" value="0.8"><output id="cc-t-o">80%</output></div><span class="readout">Riquadro centrale in entrambe: RGB 140, 140, 140</span></div>
+  </div>
+</div>
+<p class="cap">Il riquadro centrale è lo stesso grigio neutro nelle due scene. In quella con luce calda tende a sembrare azzurrino, in quella con luce fredda giallastro: il cervello lo interpreta come una superficie colpita dalla stessa luce del resto e ne compensa la dominante.</p>
+<div class="box film"><b>Rimando: il vestito del 2015</b>Nel febbraio 2015 la fotografia di un vestito divise il web tra chi lo vedeva blu e nero e chi bianco e oro. Su 1.401 persone intervistate da Lafer-Sousa, Hermann e Conway (2015) le risposte si dividevano in gruppi netti, e studi successivi hanno collegato la differenza alle diverse ipotesi che ognuno fa, senza accorgersene, sulla luce che illuminava il vestito: luce calda e diretta oppure ombra fredda (Witzel e colleghi, 2017) <span class="prova mis">misurato</span>.</div>
+<p>Accanto alla costanza c’è l’<span class="t" data-t="adattamento">adattamento cromatico</span>: guardando a lungo una luce o un colore, la sensibilità dei coni si ricalibra e quella luce comincia a sembrare neutra <span class="prova mis">misurato</span>. Il segno più evidente è l’<span class="t" data-t="residua">immagine residua</span>, che la prova seguente sfrutta per far vedere a colori un’immagine in bianco e nero.</p>
+<div class="demo" style="position:relative">
+  <canvas id="ai" width="960" height="540" aria-label="Prova dell'immagine residua"></canvas><span class="cnt" id="ai-cnt" hidden></span>
+  <div class="ctrls"><div class="ctrl">Fissare la croce al centro per tutta la durata<div class="seg"><button class="btn pri" id="ai-go" type="button">Inizia (20 secondi)</button></div></div></div>
+</div>
+<p class="cap">Per 20 secondi (durata scelta per la demo, sufficiente perché l’adattamento sia evidente) compare la campagna con i colori invertiti; poi l’immagine passa in bianco e nero. Tenendo lo sguardo sulla croce, per qualche secondo il bianco e nero appare colorato: i coni adattati ai colori invertiti producono i colori opposti, cioè quelli originali.</p>
+
+<h2 id="mach">Bordi esagerati: le bande di Mach <span class="prova mis">misurato</span></h2>
+<p>Nel 1865 il fisico Ernst Mach descrisse un effetto che chiunque abbia lavorato con i gradienti ha visto: al confine tra due zone uniformi di luminosità diversa, la zona chiara sembra ancora più chiara vicino al bordo e quella scura ancora più scura. Queste strisce, le <span class="t" data-t="mach">bande di Mach</span>, non esistono nell’immagine: le aggiunge il sistema visivo, con lo stesso meccanismo centro-contorno che esalta le differenze.</p>
+<div class="demo">
+  <svg id="mb" viewBox="0 0 600 200" role="img" aria-label="Otto gradini di grigio uniformi che sembrano sfumati ai bordi"></svg>
+  <div class="ctrls"><div class="ctrl">Verifica<label class="chk"><input id="mb-p" type="checkbox"> Mostra il profilo reale dei valori</label></div></div>
+</div>
+<p class="cap">Ogni gradino è perfettamente uniforme, come mostra il profilo dei valori; eppure ciascuno sembra più chiaro vicino al gradino più scuro e più scuro vicino a quello più chiaro.</p>
+
+<h2 id="gestalt">Raggruppare: i principi della Gestalt <span class="prova mis">misurato</span></h2>
+<p>Davanti a una scena il cervello deve decidere quali parti appartengono allo stesso oggetto. All’inizio del Novecento gli psicologi della <span class="t" data-t="gestalt">Gestalt</span>, a partire da Max Wertheimer, descrissero le regole con cui la percezione raggruppa gli elementi; una rassegna del 2012 ne ha fatto il punto dopo un secolo di ricerche (Wagemans e colleghi, 2012). Le principali:</p>
+<ul>
+  <li><strong>Vicinanza:</strong> elementi vicini vengono visti come un gruppo.</li>
+  <li><strong>Somiglianza:</strong> elementi simili per colore, forma o grandezza vengono raggruppati.</li>
+  <li><strong>Continuità:</strong> linee e bordi vengono visti come proseguimenti l’uno dell’altro se l’andamento è regolare.</li>
+  <li><strong>Chiusura:</strong> figure incomplete vengono completate.</li>
+  <li><strong><span class="t" data-t="destino">Destino comune</span>:</strong> elementi che si muovono insieme vengono visti come un unico oggetto.</li>
+  <li><strong><span class="t" data-t="figurasfondo">Figura e sfondo</span>:</strong> ogni bordo viene attribuito a uno dei due lati, che diventa la figura; l’altro diventa lo sfondo.</li>
+</ul>
+<div class="demo">
+  <svg id="gs" viewBox="0 0 600 300" role="img" aria-label="Griglia di punti che si raggruppano in righe o colonne a seconda di spaziatura, colore e movimento"></svg>
+  <div class="ctrls">
+    <div class="ctrl"><label for="gs-r">Vicinanza: rapporto tra spaziatura orizzontale e verticale</label><div class="row"><input id="gs-r" type="range" min="0.5" max="2" step="0.05" value="1"><output id="gs-r-o">1,00</output></div></div>
+    <div class="ctrl">Somiglianza e destino comune
+      <label class="chk"><input id="gs-c" type="checkbox"> Colora le colonne a due a due</label>
+      <label class="chk"><input id="gs-m" type="checkbox"> Fai muovere insieme una riga sì e una no</label>
+    </div>
+    <div class="ctrl">Cosa si vede<span class="readout" id="gs-o">Righe e colonne con lo stesso peso</span></div>
+  </div>
+</div>
+<p class="cap">Con spaziatura uguale non prevale nulla. Avvicinando i punti in orizzontale si vedono righe, in verticale colonne. Il colore può contrastare la vicinanza, e il movimento comune vince su entrambi. La frase «Cosa si vede» descrive la previsione dei principi, non una misura.</p>
+
+<h2 id="profondita">Gli indizi di profondità</h2>
+<p>L’immagine sulla retina è piatta: la terza dimensione va ricostruita. Il cervello usa molti <span class="t" data-t="indizi">indizi di profondità</span> diversi, ciascuno con i suoi limiti.</p>
+<div class="scroll"><table>
+  <thead><tr><th>Indizio</th><th>Come funziona</th></tr></thead>
+  <tbody>
+    <tr><td>Occlusione</td><td>Ciò che copre sta davanti a ciò che è coperto.</td></tr>
+    <tr><td>Dimensioni</td><td>A parità di grandezza reale, ciò che appare più piccolo è più lontano; per oggetti noti (persone, auto, porte) la grandezza familiare dà la distanza.</td></tr>
+    <tr><td>Altezza nel campo e prospettiva</td><td>Sotto l’orizzonte, ciò che è più in alto nell’immagine è più lontano; le linee parallele convergono (pagina «Prospettiva per VFX» del progetto).</td></tr>
+    <tr><td>Gradiente di tessitura</td><td>Una tessitura regolare diventa più fitta e più piccola con la distanza.</td></tr>
+    <tr><td><span class="t" data-t="aerea">Prospettiva aerea</span></td><td>Ciò che è lontano ha meno contrasto, meno saturazione e una tinta più fredda.</td></tr>
+    <tr><td>Sfocatura</td><td>La quantità di sfocatura rispetto al punto a fuoco suggerisce la distanza, e anche la scala della scena.</td></tr>
+    <tr><td>Ombreggiatura</td><td>Le variazioni di luce su una superficie danno la forma, interpretate con un’<span class="t" data-t="prior">assunzione a priori</span> sulla direzione della luce.</td></tr>
+    <tr><td><span class="t" data-t="portata">Ombre portate</span></td><td>La posizione dell’ombra dice dove si trova l’oggetto rispetto alle superfici.</td></tr>
+    <tr><td><span class="t" data-t="parallasse">Parallasse di movimento</span></td><td>Con la camera in movimento, ciò che è vicino scorre più in fretta di ciò che è lontano.</td></tr>
+    <tr><td>Visione binoculare</td><td>I due occhi vedono da punti diversi; la differenza tra le due immagini dà la distanza. Conta soprattutto da vicino, e al cinema solo nella stereoscopia.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Luce dall’alto <span class="prova mis">misurato</span></h3>
+<p>Un cerchio sfumato da chiaro a scuro può essere una cupola illuminata da una parte o una cavità illuminata dalla parte opposta. Per decidere, il sistema visivo assume che la luce venga dall’alto (Ramachandran, 1988), e più precisamente dall’alto e un po’ da sinistra: in una ricerca visiva tra sfere sporgenti e incavate, le risposte erano più rapide quando il punto più chiaro era circa 30° a sinistra della verticale (Sun e Perona, 1998). L’assunzione cede quando la scena offre altri indizi sulla luce, come ombre o riflessi.</p>
+<div class="demo">
+  <svg id="lf" viewBox="0 0 600 240" role="img" aria-label="Due file di dischi sfumati che sembrano sporgenti o incavati a seconda della direzione della luce"></svg>
+  <div class="ctrls"><div class="ctrl"><label for="lf-a">Direzione del lato chiaro nella fila in alto (0° = dall’alto)</label><div class="row"><input id="lf-a" type="range" min="0" max="360" step="1" value="0"><output id="lf-a-o">0°</output></div></div></div>
+</div>
+<p class="cap">Le due file sono identiche ma sfumate in direzioni opposte. Con il lato chiaro in alto, la fila superiore sembra fatta di bolle sporgenti e quella inferiore di incavi. Ruotando la luce oltre i 90° l’interpretazione si inverte.</p>
+
+<h3>Prospettiva aerea <span class="prova mis">misurato</span></h3>
+<p>Leonardo da Vinci aveva già descritto come l’aria renda più chiari, meno contrastati e più azzurri gli oggetti lontani. La ricerca ha confermato che il solo contrasto basta come indizio: tra due zone, quella meno contrastata rispetto allo sfondo sembra più lontana (O’Shea, Blackburn e Ono, 1994).</p>
+<div class="demo">
+  <canvas id="hz" width="960" height="400" aria-label="Cinque file di colline che acquistano profondità aumentando la foschia"></canvas>
+  <div class="ctrls"><div class="ctrl"><label for="hz-k">Foschia</label><div class="row"><input id="hz-k" type="range" min="0" max="1.6" step="0.02" value="0.6"><output id="hz-k-o">0,00</output></div></div></div>
+</div>
+<p class="cap">Le cinque file di colline hanno lo stesso colore e la stessa forma; cambia solo quanto la foschia le avvicina al colore del cielo con la distanza. Senza foschia sembrano sagome ritagliate e appoggiate una sull’altra; con un po’ di foschia si allontanano.</p>
+
+<h3>Ombre portate <span class="prova mis">misurato</span></h3>
+<p>Kersten, Mamassian e Knill (1997) mostrarono una palla che si muove dentro una scatola sempre lungo lo stesso percorso sullo schermo. Cambiando soltanto il percorso dell’ombra, la palla sembrava scivolare sul fondo della scatola oppure sollevarsi in aria. Le ombre in movimento risultano tra gli indizi più forti per capire dove si trova un oggetto rispetto alle superfici.</p>
+<div class="demo">
+  <canvas id="sb" width="960" height="460" aria-label="Palla che si muove in una stanza con due diversi percorsi dell'ombra"></canvas>
+  <div class="ctrls">
+    <div class="ctrl">Percorso dell’ombra
+      <div class="seg" role="group" aria-label="Percorso dell'ombra">
+        <button class="btn" type="button" data-sh="floor" aria-pressed="true">Sale in diagonale con la palla</button>
+        <button class="btn" type="button" data-sh="air" aria-pressed="false">Resta orizzontale</button>
+      </div>
+    </div>
+    <div class="ctrl">Animazione<div class="seg"><button class="btn" id="sb-play" type="button">Pausa</button></div></div>
+  </div>
+</div>
+<p class="cap">La palla percorre sempre la stessa diagonale sullo schermo. Se l’ombra la segue in diagonale, la palla sembra allontanarsi rotolando sul pavimento; se l’ombra resta sulla stessa linea orizzontale, la palla sembra alzarsi in volo. È un’animazione originale costruita sul principio dell’esperimento di Kersten e colleghi.</p>
+
+<h3>Sfocatura e scala <span class="prova mis">misurato</span></h3>
+<p>La quantità di sfocatura dice anche quanto è grande la scena. Un obiettivo a fuoco su un oggetto vicino sfoca molto ciò che sta davanti e dietro; uno a fuoco su un paesaggio lontano quasi per niente. Held e colleghi (2010) hanno mostrato che aggiungere a una veduta di città una sfocatura forte sopra e sotto la fa sembrare un plastico: è l’effetto tilt-shift. Il direttore della fotografia che riprende un modellino fa l’opposto, e chiude il diaframma per ridurre la sfocatura e farlo sembrare a grandezza reale.</p>
+
+<h2 id="conflitto">Quando gli indizi non vanno d’accordo</h2>
+<p>Gli indizi di solito concordano. Quando danno informazioni diverse, il cervello li combina dando più peso a quelli più affidabili in quel momento. Ernst e Banks (2002) hanno dimostrato che questa <span class="t" data-t="integrazione">integrazione degli indizi</span> segue quasi esattamente la regola statisticamente migliore, che pesa ogni indizio in proporzione alla sua precisione <span class="prova mis">misurato</span>. Il loro esperimento combinava vista e tatto, ma lo stesso schema descrive bene la combinazione degli indizi di profondità (Landy e colleghi, 1995).</p>
+<div class="formula">
+  <div class="f"><i>Ŝ</i> = <i>w</i><sub>1</sub><i>S</i><sub>1</sub> + <i>w</i><sub>2</sub><i>S</i><sub>2</sub>, &nbsp;&nbsp; <i>w<sub>i</sub></i> = <span class="frac"><span>1 / <i>σ<sub>i</sub></i><sup>2</sup></span><span>1 / <i>σ</i><sub>1</sub><sup>2</sup> + 1 / <i>σ</i><sub>2</sub><sup>2</sup></span></span></div>
+  <p class="legge"><b>Si legge:</b> esse cappuccio è uguale a vu uno per esse uno più vu due per esse due; il peso vu i è uguale a uno fratto sigma i al quadrato, diviso la somma di uno fratto sigma uno al quadrato e uno fratto sigma due al quadrato.</p>
+  <dl>
+    <dt>Ŝ</dt><dd>la stima finale della proprietà (per esempio la distanza di un oggetto); il cappuccio indica che è una stima</dd>
+    <dt>S₁, S₂</dt><dd>le stime date da due indizi diversi, per esempio la sfocatura e la prospettiva aerea</dd>
+    <dt>w₁, w₂</dt><dd>i pesi dei due indizi, che sommati danno 1</dd>
+    <dt>σᵢ</dt><dd>deviazione standard dell’indizio i: quanto le sue stime sono disperse, cioè quanto è impreciso; σ² è la varianza</dd>
+  </dl>
+</div>
+<p>In parole: è una media pesata, e il peso di ogni indizio è tanto più grande quanto più l’indizio è preciso. Se la sfocatura è quattro volte più precisa della foschia, cioè ha un quarto della varianza, conta quattro volte di più nella stima della distanza.</p>
+<p>Finché i disaccordi sono piccoli, la media pesata li nasconde e la scena appare coerente. Quando sono grandi, la stima diventa instabile o contraddittoria: l’oggetto sembra a una distanza secondo un indizio e a un’altra secondo un altro. È la sensazione di «qualcosa non torna» davanti a un’integrazione sbagliata, spesso prima di riuscire a dire che cosa.</p>
+
+<h2 id="lavoro" data-short="Per cinema e VFX">Nel cinema e nei VFX</h2>
+<div class="box lavoro"><b>Il contagocce non mente, l’occhio sì</b>La costanza della luminosità e il contrasto simultaneo fanno sembrare diversi valori uguali e uguali valori diversi, a seconda del contesto. Per confrontare neri, ombre e alte luci di un elemento con quelli del plate, i valori misurati sono più affidabili dell’occhio <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Adattamento durante le sessioni lunghe</b>Dopo molto tempo sullo stesso shot l’occhio si adatta alla sua dominante, che comincia a sembrare neutra. Un ambiente e un contorno dello schermo neutri, pause e il confronto frequente con un riferimento aiutano a non scivolare <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Banding più visibile del previsto</b>Le bande di Mach esagerano ogni gradino: in un cielo o in una sfumatura lenta, un passo di quantizzazione piccolo nei numeri diventa una striscia ben visibile. La grana o un leggero rumore spezzano i bordi dei gradini e li rendono meno evidenti <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Destino comune e scivolamento</b>Il sistema visivo raggruppa ciò che si muove insieme. Un elemento integrato che non condivide esattamente il movimento del plate viene visto come un oggetto a parte che scivola sopra la scena, anche quando l’errore di track è piccolo <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Gli indizi da far concordare in un’integrazione</b>Ogni voce è un indizio di profondità o di scala che deve dare la stessa risposta degli altri <span class="prova mes">regola di mestiere</span>:
+<ul>
+  <li>neri, contrasto e saturazione coerenti con la distanza (prospettiva aerea);</li>
+  <li>sfocatura coerente con la distanza dal piano di fuoco e con la scala della scena;</li>
+  <li>direzione e durezza della luce coerenti con il plate;</li>
+  <li>ombre portate e di contatto che ancorano l’elemento alle superfici;</li>
+  <li>dimensioni coerenti con gli oggetti noti vicini;</li>
+  <li>parallasse e motion blur coerenti con il movimento della camera;</li>
+  <li>grana e rumore uguali a quelli del plate.</li>
+</ul></div>
+
+<h2 id="sintesi">In sintesi</h2>
+<ul>
+  <li>Luminosità e colore percepiti dipendono dal contesto: il cervello stima l’illuminazione e la toglie.</li>
+  <li>L’adattamento ricalibra la sensibilità alla luce dominante; l’immagine residua ne è il segno visibile.</li>
+  <li>I bordi tra zone uniformi vengono esagerati (bande di Mach).</li>
+  <li>Vicinanza, somiglianza, continuità, chiusura e movimento comune decidono cosa appartiene allo stesso oggetto.</li>
+  <li>La profondità viene ricostruita da molti indizi, ciascuno pesato in base alla sua affidabilità.</li>
+  <li>Quando gli indizi sono in forte disaccordo, la scena appare sbagliata.</li>
+</ul>
+
+<h2 id="fonti">Fonti di questa pagina</h2>
+<ul class="fonti">
+  <li>Adelson E. H. (2000). Lightness perception and lightness illusions. In M. Gazzaniga (a cura di), The New Cognitive Neurosciences, 2ª ed., MIT Press, 339–351. L’illusione della scacchiera con l’ombra è del 1995.</li>
+  <li>Lafer-Sousa R., Hermann K. L., Conway B. R. (2015). Striking individual differences in color perception uncovered by ‘the dress’ photograph. Current Biology 25(13): R545–R546.</li>
+  <li>Witzel C., Racey C., O’Regan J. K. (2017). The most reasonable explanation of “the dress”: implicit assumptions about illumination. Journal of Vision 17(2): 1.</li>
+  <li>Mach E. (1865). Über die Wirkung der räumlichen Vertheilung des Lichtreizes auf die Netzhaut. Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften, Wien, 52: 303–322.</li>
+  <li>Wertheimer M. (1923). Untersuchungen zur Lehre von der Gestalt II. Psychologische Forschung 4: 301–350.</li>
+  <li>Wagemans J. e colleghi (2012). <a href="https://doi.org/10.1037/a0029333">A century of Gestalt psychology in visual perception: I. Perceptual grouping and figure-ground organization</a>. Psychological Bulletin 138(6): 1172–1217.</li>
+  <li>Ramachandran V. S. (1988). Perception of shape from shading. Nature 331: 163–166.</li>
+  <li>Sun J., Perona P. (1998). Where is the sun? Nature Neuroscience 1(3): 183–184.</li>
+  <li>O’Shea R. P., Blackburn S. G., Ono H. (1994). Contrast as a depth cue. Vision Research 34(12): 1595–1604.</li>
+  <li>Kersten D., Mamassian P., Knill D. C. (1997). <a href="https://doi.org/10.1068/p260171">Moving cast shadows induce apparent motion in depth</a>. Perception 26(2): 171–192.</li>
+  <li>Held R. T., Cooper E. A., O’Brien J. F., Banks M. S. (2010). <a href="https://doi.org/10.1145/1731047.1731057">Using blur to affect perceived distance and size</a>. ACM Transactions on Graphics 29(2): 19.</li>
+  <li>Ernst M. O., Banks M. S. (2002). Humans integrate visual and haptic information in a statistically optimal fashion. Nature 415: 429–433.</li>
+  <li>Landy M. S., Maloney L. T., Johnston E. B., Young M. (1995). Measurement and modeling of depth cue combination: in defense of weak fusion. Vision Research 35(3): 389–412.</li>
+</ul>
+
+<nav class="pn" aria-label="Pagine"></nav>
+</div>
+</main>
+</div>
+<script src="assets/glossario.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/course.js"></script>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const g = v => Math.round(v);
+  const rgb = (r, gg, b) => `rgb(${g(r)},${g(gg)},${g(b)})`;
+
+  /* ---------- parete con l'ombra: costanza della luminosità ---------- */
+  const lc = document.getElementById('lc'), lx = lc.getContext('2d');
+  const iso = document.getElementById('lc-iso'), bar = document.getElementById('lc-bar'), kEl = document.getElementById('lc-k');
+  const COLS = 8, ROWS = 5, TARGET = 108;
+  function drawWall() {
+    const W = lc.width, H = lc.height, k = +kEl.value;
+    const light = Math.min(250, TARGET / k), dark = TARGET; // A = scura in luce, B = chiara in ombra: chiara × k = scura
+    const tw = W / COLS, th = H / ROWS, gap = Math.max(2, W * 0.004);
+    const ang = -0.38, nx = Math.cos(ang), ny = Math.sin(ang);
+    const bx = 5, by = 2, ax = 2, ay = 2;
+    const corners = [[bx * tw, by * th], [(bx + 1) * tw, by * th], [bx * tw, (by + 1) * th], [(bx + 1) * tw, (by + 1) * th]].map(([x, y]) => x * nx + y * ny);
+    const soft = tw * 0.45, u0 = Math.min(...corners) - tw * 0.9;
+    const ss = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+    const img = lx.createImageData(W, H), d = img.data;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const c = Math.floor(x / tw), r = Math.floor(y / th);
+      const inGap = (x % tw) < gap || (y % th) < gap;
+      let v = inGap ? 70 : ((c + r) % 2 ? light : dark);
+      const u = x * nx + y * ny, S = ss(u0 - soft, u0 + soft, u);
+      v *= 1 - (1 - k) * S;
+      const p = (y * W + x) * 4; d[p] = v * 1.0; d[p + 1] = v * 0.985; d[p + 2] = v * 0.96; d[p + 3] = 255;
+    }
+    // le due piastrelle marcate hanno esattamente lo stesso valore neutro
+    const fill = (c, r) => { for (let y = Math.ceil(r * th + gap); y < (r + 1) * th; y++) for (let x = Math.ceil(c * tw + gap); x < (c + 1) * tw; x++) { const p = (y * W + x) * 4; d[p] = d[p + 1] = d[p + 2] = TARGET; } };
+    fill(ax, ay); fill(bx, by);
+    lx.putImageData(img, 0, 0);
+    if (iso.checked) {
+      lx.save(); lx.fillStyle = '#5a5a5a'; lx.beginPath(); lx.rect(0, 0, W, H);
+      lx.rect(ax * tw + gap + tw * 0.25, ay * th + gap + th * 0.25, tw * 0.5, th * 0.5);
+      lx.rect(bx * tw + gap + tw * 0.25, by * th + gap + th * 0.25, tw * 0.5, th * 0.5);
+      lx.fill('evenodd'); lx.restore();
+    }
+    if (bar.checked) { lx.fillStyle = rgb(TARGET, TARGET, TARGET); lx.fillRect((ax + 0.5) * tw, (ay + 0.42) * th, (bx - ax) * tw, th * 0.16); }
+    const lab = (c, r, t) => { const x = (c + 0.5) * tw, y = (r + 0.5) * th, rr = Math.max(14, W * 0.017); lx.fillStyle = 'rgba(255,255,255,.92)'; lx.beginPath(); lx.arc(x, y, rr, 0, Math.PI * 2); lx.fill(); lx.fillStyle = '#1b1d24'; lx.font = `700 ${Math.round(rr * 1.2)}px Inter, sans-serif`; lx.textAlign = 'center'; lx.textBaseline = 'middle'; lx.fillText(t, x, y + 1); };
+    lab(ax, ay, 'A'); lab(bx, by, 'B');
+    document.getElementById('lc-k-o').textContent = Math.round(k * 100) + '%';
+    document.getElementById('lc-val').textContent = `A e B: ${TARGET}, ${TARGET}, ${TARGET} · piastrelle chiare in luce: ${g(light)}`;
+  }
+  let lcPend = false; const lcReq = () => { if (!lcPend) { lcPend = true; requestAnimationFrame(() => { lcPend = false; drawWall(); }); } };
+  [iso, bar, kEl].forEach(e => e.addEventListener('input', lcReq));
+  const lcSize = () => { const w = Math.min(1280, Math.round(lc.clientWidth * (window.devicePixelRatio || 1))); if (w > 0 && w !== lc.width) { lc.width = w; lc.height = Math.round(w * 9 / 16); drawWall(); } };
+  const roL = new ResizeObserver(lcSize); roL.observe(lc); drawWall();
+
+  /* ---------- contrasto simultaneo ---------- */
+  const sc = document.getElementById('sc'), scS = document.getElementById('sc-s'), scB = document.getElementById('sc-bar');
+  const drawSC = () => {
+    const s = +scS.value, a = 128 - 112 * s, b = 128 + 112 * s;
+    sc.innerHTML = `<rect width="300" height="220" fill="${rgb(a, a, a)}"/><rect x="300" width="300" height="220" fill="${rgb(b, b, b)}"/>
+      ${scB.checked ? `<rect x="120" y="100" width="360" height="20" fill="rgb(128,128,128)"/>` : ''}
+      <rect x="110" y="70" width="80" height="80" fill="rgb(128,128,128)"/><rect x="410" y="70" width="80" height="80" fill="rgb(128,128,128)"/>`;
+    document.getElementById('sc-s-o').textContent = Math.round(s * 100) + '%';
+  };
+  [scS, scB].forEach(e => e.addEventListener('input', drawSC)); drawSC();
+
+  /* ---------- costanza del colore ---------- */
+  const cc = document.getElementById('cc'), ccT = document.getElementById('cc-t');
+  const PAL = [[200, 60, 50], [60, 140, 70], [230, 200, 80], [70, 100, 190], [190, 120, 170], [90, 170, 180], [220, 140, 60], [150, 150, 150], [110, 80, 60], [240, 240, 235]];
+  const drawCC = () => {
+    const t = +ccT.value, warm = [1, 0.78, 0.5], cool = [0.55, 0.76, 1];
+    const ill = (L, c) => c.map((v, i) => v * (1 - t + t * L[i]));
+    let s = '';
+    [[0, warm], [300, cool]].forEach(([ox, L]) => {
+      let q = 3 + ox;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
+        const x = ox + 10 + c * 56, y = 10 + r * 60;
+        if (r >= 1 && r <= 2 && c >= 1 && c <= 3) continue;
+        q = (q * 7 + 3) % PAL.length; const col = ill(L, PAL[q]);
+        s += `<rect x="${x}" y="${y}" width="52" height="56" rx="4" fill="${rgb(...col)}"/>`;
+      }
+      const bgc = ill(L, [205, 200, 190]);
+      s += `<rect x="${ox + 66}" y="70" width="164" height="116" rx="4" fill="${rgb(...bgc)}"/><rect x="${ox + 113}" y="98" width="70" height="60" rx="4" fill="rgb(140,140,140)"/>`;
+    });
+    cc.innerHTML = s;
+    document.getElementById('cc-t-o').textContent = Math.round(t * 100) + '%';
+  };
+  ccT.addEventListener('input', drawCC); drawCC();
+
+  /* ---------- immagine residua ---------- */
+  const ai = document.getElementById('ai'), ax2 = ai.getContext('2d'), aiGo = document.getElementById('ai-go'), aiCnt = document.getElementById('ai-cnt');
+  const base = document.createElement('canvas'); base.width = 960; base.height = 540;
+  const bx2 = base.getContext('2d', { willReadFrequently: true }); Scene.draw(bx2, 960, 540, 'campo');
+  const src = bx2.getImageData(0, 0, 960, 540);
+  const inv = new ImageData(960, 540), grey = new ImageData(960, 540);
+  for (let i = 0; i < src.data.length; i += 4) {
+    const r = src.data[i], gg = src.data[i + 1], b = src.data[i + 2], l = 0.2126 * r + 0.7152 * gg + 0.0722 * b;
+    const ir = 255 - r, ig = 255 - gg, ib = 255 - b, il = 0.2126 * ir + 0.7152 * ig + 0.0722 * ib;
+    // colori invertiti a luminanza costante: cambia solo la tinta, così l'immagine residua è di colore
+    inv.data[i] = Math.max(0, Math.min(255, ir - il + l)); inv.data[i + 1] = Math.max(0, Math.min(255, ig - il + l)); inv.data[i + 2] = Math.max(0, Math.min(255, ib - il + l)); inv.data[i + 3] = 255;
+    grey.data[i] = grey.data[i + 1] = grey.data[i + 2] = l; grey.data[i + 3] = 255;
+  }
+  const cross = () => { ax2.strokeStyle = '#000'; ax2.lineWidth = 4; ax2.beginPath(); ax2.moveTo(468, 270); ax2.lineTo(492, 270); ax2.moveTo(480, 258); ax2.lineTo(480, 282); ax2.stroke(); ax2.strokeStyle = '#fff'; ax2.lineWidth = 2; ax2.stroke(); };
+  const showAI = which => { ax2.putImageData(which, 0, 0); cross(); };
+  showAI(grey);
+  let aiT = null;
+  aiGo.addEventListener('click', () => {
+    clearInterval(aiT); let left = 20; showAI(inv); aiCnt.hidden = false; aiCnt.textContent = left + ' s'; aiGo.textContent = 'Ricomincia';
+    aiT = setInterval(() => { left--; aiCnt.textContent = left + ' s'; if (left <= 0) { clearInterval(aiT); aiCnt.textContent = 'Ora: bianco e nero'; showAI(grey); setTimeout(() => { aiCnt.hidden = true; }, 6000); } }, 1000);
+  });
+
+  /* ---------- bande di Mach ---------- */
+  const mb = document.getElementById('mb'), mbP = document.getElementById('mb-p');
+  const drawMB = () => {
+    const n = 8, w = 600 / n; let s = '';
+    for (let i = 0; i < n; i++) { const v = 40 + i * 25; s += `<rect x="${i * w}" y="0" width="${w + 0.5}" height="${mbP.checked ? 120 : 200}" fill="${rgb(v, v, v)}"/>`; }
+    if (mbP.checked) {
+      s += `<rect y="120" width="600" height="80" fill="var(--surf)"/>`;
+      let d = ''; for (let i = 0; i < n; i++) { const y = 190 - (i * 25) * 0.33; d += `${i ? 'L' : 'M'}${i * w},${y} L${(i + 1) * w},${y} `; }
+      s += `<path d="${d}" fill="none" stroke="var(--cya)" stroke-width="3"/><text x="8" y="140" font-size="13" fill="var(--ink2)">valore reale: gradini piatti</text>`;
+    }
+    mb.innerHTML = s;
+  };
+  mbP.addEventListener('input', drawMB); drawMB();
+
+  /* ---------- Gestalt ---------- */
+  const gs = document.getElementById('gs'), gsR = document.getElementById('gs-r'), gsC = document.getElementById('gs-c'), gsM = document.getElementById('gs-m'), gsO = document.getElementById('gs-o');
+  let gsT = 0, gsAnim = null;
+  const drawGS = () => {
+    const r = +gsR.value, cols = 10, rows = 6, base = 34;
+    const dx = base * Math.sqrt(r), dy = base / Math.sqrt(r);
+    const ox = 300 - dx * (cols - 1) / 2, oy = 150 - dy * (rows - 1) / 2;
+    let s = '';
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const moving = gsM.checked && j % 2 === 0, off = moving ? Math.sin(gsT) * 10 : 0;
+      const col = gsC.checked && Math.floor(i / 2) % 2 ? 'var(--vio)' : 'var(--ink2)';
+      s += `<circle cx="${ox + i * dx + off}" cy="${oy + j * dy}" r="7" fill="${col}"/>`;
+    }
+    gs.innerHTML = s;
+    document.getElementById('gs-r-o').textContent = r.toFixed(2).replace('.', ',');
+    gsO.textContent = gsM.checked ? 'Righe: il movimento comune prevale' : gsC.checked && r <= 1.15 ? 'Colonne a coppie: prevale la somiglianza' : r > 1.15 ? 'Colonne: i punti sono più vicini in verticale' : r < 0.87 ? 'Righe: i punti sono più vicini in orizzontale' : 'Righe e colonne con lo stesso peso';
+  };
+  const loopGS = () => { gsT += 0.06; drawGS(); gsAnim = requestAnimationFrame(loopGS); };
+  gsM.addEventListener('change', () => { cancelAnimationFrame(gsAnim); if (gsM.checked && !reduce) loopGS(); else drawGS(); });
+  [gsR, gsC].forEach(e => e.addEventListener('input', drawGS)); drawGS();
+
+  /* ---------- luce dall'alto ---------- */
+  const lf = document.getElementById('lf'), lfA = document.getElementById('lf-a');
+  const drawLF = () => {
+    const a = +lfA.value; let s = '<defs>';
+    s += `<linearGradient id="gU" gradientTransform="rotate(${a} .5 .5)" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ebf0"/><stop offset="1" stop-color="#4a4f5c"/></linearGradient>`;
+    s += `<linearGradient id="gD" gradientTransform="rotate(${a + 180} .5 .5)" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ebf0"/><stop offset="1" stop-color="#4a4f5c"/></linearGradient></defs>`;
+    s += '<rect width="600" height="240" fill="#9a9ea8"/>';
+    for (let i = 0; i < 6; i++) { s += `<circle cx="${60 + i * 96}" cy="65" r="34" fill="url(#gU)"/><circle cx="${60 + i * 96}" cy="175" r="34" fill="url(#gD)"/>`; }
+    lf.innerHTML = s; document.getElementById('lf-a-o').textContent = a + '°';
+  };
+  lfA.addEventListener('input', drawLF); drawLF();
+
+  /* ---------- prospettiva aerea ---------- */
+  const hz = document.getElementById('hz'), hx = hz.getContext('2d'), hzK = document.getElementById('hz-k');
+  const drawHZ = () => {
+    const W = 960, H = 400, k = +hzK.value, sky = [206, 222, 236], ground = [72, 104, 78];
+    const sg = hx.createLinearGradient(0, 0, 0, H); sg.addColorStop(0, 'rgb(150,180,215)'); sg.addColorStop(1, rgb(...sky));
+    hx.fillStyle = sg; hx.fillRect(0, 0, W, H);
+    for (let L = 4; L >= 0; L--) {
+      const dist = L + 1, f = 1 - Math.exp(-k * dist * 0.6);
+      const c = ground.map((v, i) => v + (sky[i] - v) * f);
+      const y0 = 170 + (4 - L) * 45;
+      hx.fillStyle = rgb(...c); hx.beginPath(); hx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 12) hx.lineTo(x, y0 - 40 * (0.5 + 0.5 * Math.sin(x / W * (5 + L) + L * 1.7)) - 14 * Math.sin(x / W * 17 + L));
+      hx.lineTo(W, H); hx.fill();
+    }
+    document.getElementById('hz-k-o').textContent = k.toFixed(2).replace('.', ',');
+  };
+  hzK.addEventListener('input', drawHZ); drawHZ();
+
+  /* ---------- ombre portate: palla nella stanza ---------- */
+  const sb = document.getElementById('sb'), sx = sb.getContext('2d'), play = document.getElementById('sb-play');
+  let mode = 'floor', t = 0, run = !reduce, raf = null;
+  const drawRoom = () => {
+    const W = 960, H = 460;
+    sx.fillStyle = '#d9d4c8'; sx.fillRect(0, 0, W, H);
+    sx.fillStyle = '#c4beb0'; sx.beginPath(); sx.moveTo(0, H); sx.lineTo(240, 170); sx.lineTo(720, 170); sx.lineTo(W, H); sx.fill();
+    sx.fillStyle = '#e6e1d6'; sx.fillRect(240, 20, 480, 150);
+    sx.strokeStyle = '#a9a294'; sx.lineWidth = 2; sx.beginPath(); sx.moveTo(240, 20); sx.lineTo(240, 170); sx.lineTo(720, 170); sx.lineTo(720, 20); sx.moveTo(0, 0); sx.lineTo(240, 20); sx.moveTo(W, 0); sx.lineTo(720, 20); sx.moveTo(0, H); sx.lineTo(240, 170); sx.moveTo(W, H); sx.lineTo(720, 170); sx.stroke();
+    // percorso della palla sullo schermo: diagonale dal basso a sinistra verso l'alto a destra
+    const p = (Math.sin(t) + 1) / 2, bxp = 300 + p * 330, byp = 380 - p * 230;
+    const shx = bxp, shy = mode === 'floor' ? byp + 26 : 406, sr = 24;
+    sx.fillStyle = 'rgba(40,35,30,.35)'; sx.beginPath(); sx.ellipse(shx, shy, sr * 1.1, sr * 0.35, 0, 0, Math.PI * 2); sx.fill();
+    const br = 24, gr = sx.createRadialGradient(bxp - br * 0.35, byp - br * 0.4, br * 0.1, bxp, byp, br);
+    gr.addColorStop(0, '#ff9a7a'); gr.addColorStop(1, '#b3302a'); sx.fillStyle = gr; sx.beginPath(); sx.arc(bxp, byp, br, 0, Math.PI * 2); sx.fill();
+  };
+  const loop = () => { t += 0.025; drawRoom(); raf = requestAnimationFrame(loop); };
+  const setRun = v => { run = v; play.textContent = run ? 'Pausa' : 'Riproduci'; cancelAnimationFrame(raf); if (run) loop(); else drawRoom(); };
+  play.addEventListener('click', () => setRun(!run));
+  document.querySelectorAll('[data-sh]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.sh; document.querySelectorAll('[data-sh]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (!run) drawRoom(); }));
+  setRun(run);
+}
+</script>
+</body>
+</html>

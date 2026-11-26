@@ -1,0 +1,1760 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Formulario Espressioni Nuke</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Palette neutra comune ai documenti del progetto (claude/palette-documenti.md); accenti propri: arancio e assi RGB.
+   Layout: sidebar sticky con ricerca e indice + colonna di schede; identità "curve editor" (assi x/y/z rosso, verde, blu, accento arancio) */
+:root{
+  --bg:#EEF0F4; --panel:#FAFBFC; --panel2:#E4E8EF; --ink:#2A3142; --muted:#5A6378; --line:#CCD3E0; --grid:#E2E7EF;
+  --accent:#BF560B; --accent-soft:#F7E5D6; --code-bg:#E6EBF3; --cx:#C4352B; --cy:#1F8049; --cz:#2D5FC2; --ghost:#98A0AC;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#20252F; --panel:#272D39; --panel2:#2D3441; --ink:#CBD0D9; --muted:#9AA2B1; --line:#3A4252; --grid:#2B3240;
+  --accent:#F29A44; --accent-soft:#3D3226; --code-bg:#2A303C; --cx:#EE6A5F; --cy:#5DC987; --cz:#729DF2; --ghost:#7A8291; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#20252F; --panel:#272D39; --panel2:#2D3441; --ink:#CBD0D9; --muted:#9AA2B1; --line:#3A4252; --grid:#2B3240;
+  --accent:#F29A44; --accent-soft:#3D3226; --code-bg:#2A303C; --cx:#EE6A5F; --cy:#5DC987; --cz:#729DF2; --ghost:#7A8291; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+code,pre,output{font-family:var(--f-mono)}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 64px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end;padding-block:36px 26px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:700;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:60ch;margin:12px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{font:12px var(--f-mono);border:1px solid var(--line);background:var(--panel);padding:3px 9px;border-radius:999px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.herofig{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px 8px}
+#herocv{width:100%;display:block}
+.herofig figcaption{display:flex;gap:14px;font:11px var(--f-mono);color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.herofig i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+
+/* intro */
+.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-block:22px}
+.ib{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.ib h4{font-size:15px;margin-bottom:6px}
+.ib p{margin:0;color:var(--muted);font-size:14px}
+.ib kbd{font:12px var(--f-mono);background:var(--code-bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--ink)}
+.conv{background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;margin-bottom:8px}
+.conv h4{font-size:15px;margin-bottom:6px}
+.conv ul{margin:0;padding-left:18px;font-size:14px}
+.conv li{margin:3px 0}
+
+/* layout principale */
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start;padding-top:18px}
+.side{position:sticky;top:env(safe-area-inset-top, 0px);max-height:100vh;overflow:auto;padding-block:16px 24px;scrollbar-width:thin}
+.search{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.search label{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.search input,.mob input,.mob select{width:100%;font:14px var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.search small{color:var(--muted);font-size:12px}
+#navlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#navlist .ns{display:flex;align-items:baseline;gap:8px;text-decoration:none;font-weight:600;font-size:14px}
+#navlist .ns span{font:600 12px var(--f-mono);color:var(--accent)}
+#navlist .ns em{margin-left:auto;font:12px var(--f-mono);color:var(--muted);font-style:normal}
+#navlist ol{list-style:none;margin:4px 0 0;padding:0 0 0 2px;border-left:1px solid var(--line)}
+#navlist ol a{display:flex;gap:8px;text-decoration:none;font-size:13px;color:var(--muted);padding:2px 0 2px 10px;line-height:1.35}
+#navlist ol a:hover{color:var(--ink)}
+#navlist ol a span{font:11px var(--f-mono);min-width:26px;color:var(--ghost)}
+.mob{display:none}
+.sidehead{display:none}
+.navbtn{flex:none;padding:8px 14px;font-size:13px}
+#navscrim{display:none}
+
+/* sezioni e schede */
+.sec{display:flex;flex-direction:column;gap:18px;padding-bottom:28px}
+.sh{display:flex;gap:16px;align-items:flex-start;padding:22px 0 6px;border-top:2px solid var(--ink)}
+.sh .code{font:700 34px/1 var(--f-display);color:var(--accent);min-width:34px}
+.sh h2{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.sh p{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px;min-width:0}
+.ch{display:flex;align-items:baseline;gap:12px}
+.fid{font:600 13px var(--f-mono);color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:5px;flex:none}
+.ch h3{font-size:20px;font-weight:700}
+.blk h4,.rh{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.blk p{margin:0;max-width:72ch}
+.tk-fn{color:var(--cz)}
+.tk-nv{color:var(--cz);font-style:italic}
+.tk-user{color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px}
+.tk-val{color:var(--accent);font-weight:600;background:var(--accent-soft);border-radius:3px;padding:0 2px}
+.tk-rep{color:var(--cx);font-weight:600}
+code.tk-user,code.tk-rep{font-size:13px}
+.vals dl{margin:0;display:flex;flex-direction:column;gap:6px}
+.vals dl div{display:grid;grid-template-columns:minmax(80px,140px) minmax(0,1fr);gap:12px;align-items:baseline}
+.vals dd{margin:0;font-size:14px;max-width:72ch}
+.vals .vx{color:var(--muted)}
+.vals .vx b{font-family:var(--f-mono);font-size:13px}
+.vals .cap{margin-top:6px}
+.step2{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column;gap:8px}
+.step2[open]{padding-bottom:12px}
+.step2 summary{cursor:pointer;font:600 13px var(--f-body);color:var(--cz)}
+.step2 .cap{margin:0}
+.legend-box{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px;font-size:14px}
+.legend-box span code{font-size:13px}
+@media (max-width:560px){ .vals dl div{grid-template-columns:minmax(0,1fr);gap:0} }
+.steps{margin:0;padding-left:22px;max-width:72ch}
+.steps li{margin:3px 0;padding-left:2px}
+.steps li::marker{font:600 13px var(--f-mono);color:var(--accent)}
+.lvl{margin-left:auto;flex:none;font:600 11px var(--f-mono);letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.lv-base{color:var(--cy);border-color:var(--cy)}
+.lv-passo{color:var(--cz);border-color:var(--cz)}
+.lv-appro{color:var(--accent);border-color:var(--accent)}
+#navlist .nl{font:600 10px var(--f-mono);color:var(--cz);margin-left:4px}
+.nomen{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:16px 20px}
+.nomen h4{font-size:16px;margin-bottom:10px}
+.nomen dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.nomen dl div{display:grid;grid-template-columns:minmax(150px,260px) minmax(0,1fr);gap:14px;align-items:baseline}
+.nomen dt code{font-size:13px;color:var(--accent);overflow-wrap:anywhere}
+.nomen dd{margin:0;font-size:14px}
+@media (max-width:560px){ .nomen dl div{grid-template-columns:minmax(0,1fr);gap:2px} .ch{flex-wrap:wrap} .lvl{margin-left:0} }
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px 8px 8px 12px}
+.knob{font:12px var(--f-mono);color:var(--muted);line-height:1.35}
+.expr{font-size:13.5px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;padding:2px 0;min-width:0}
+.btn{font:600 12px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.nk{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.btn.nk:hover{filter:brightness(1.08);color:var(--panel)}
+.btn.ghost{align-self:flex-start}
+.nkbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.nkd{flex:1 1 220px;min-width:0}
+.nkd summary{cursor:pointer;color:var(--muted);font-size:13px;padding:6px 0}
+.nkd pre{margin:6px 0 0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;overflow:auto;max-height:280px}
+.viz{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:14px}
+canvas.plot,canvas.stage,canvas.pix{width:100%;display:block;background:var(--panel2);border-radius:8px;touch-action:none}
+canvas.drag{cursor:grab}
+.readout{font:12.5px var(--f-mono);color:var(--muted);min-height:1.5em;overflow-wrap:anywhere}
+.readout b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:12px var(--f-mono);color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.cap{font-size:12px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 18px}
+.fld{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.fl output{color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.chk{display:flex;align-items:center;gap:8px;font:13px var(--f-mono)}
+.chk input{accent-color:var(--accent);width:16px;height:16px}
+.swatches{display:flex;flex-wrap:wrap;gap:16px}
+.swatches figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:110px}
+.sw{width:110px;height:64px;border-radius:8px;border:1px solid var(--line)}
+.swatches figcaption{font-size:12px;color:var(--muted)}
+.swatches b{font:12px var(--f-mono);color:var(--ink);font-weight:400}
+.truth{display:flex;flex-direction:column;gap:6px}
+.tv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;background:var(--panel2);border-radius:8px;padding:8px 12px}
+.tv code{font-size:13px;overflow-wrap:anywhere}
+.tv small{color:var(--muted);font-size:12.5px}
+.pill{font:600 13px var(--f-mono);min-width:34px;text-align:center;border-radius:999px;padding:2px 10px;background:var(--grid);color:var(--ink)}
+.pill.v1{background:var(--cy);color:var(--panel)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:flex-start}
+.segb{font:600 13px var(--f-body);background:var(--panel);color:var(--muted);border:0;padding:7px 14px;cursor:pointer}
+.segb[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.tclin{display:flex;flex-direction:column;gap:8px}
+.tclin .fld>span{font-size:12.5px;color:var(--muted)}
+.tclin input[type=text]{font:13px var(--f-mono);color:var(--ink);background:var(--code-bg);border:1px solid var(--line);border-radius:7px;padding:7px 10px;width:100%}
+.tclout{display:flex;flex-direction:column;gap:3px;background:var(--panel2);border-radius:8px;padding:10px 12px}
+.tclout span{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tclout code{font-size:14px;color:var(--accent);overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto}
+table.ex{border-collapse:collapse;width:100%;font-size:13.5px}
+table.ex th{text-align:left;font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line)}
+table.ex td{padding:7px 10px;border-bottom:1px solid var(--grid)}
+table.ex td code{color:var(--accent)}
+.sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 22px;margin:0;font-size:13.5px}
+.sym div{min-width:0}
+.sym dt code{font-size:12.5px;background:var(--code-bg);border:1px solid var(--line);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+.sym dd{margin:3px 0 0;color:var(--muted)}
+.note{margin:0;font-size:13.5px;padding:9px 12px;border-left:3px solid var(--cz);background:var(--panel2);border-radius:0 8px 8px 0;max-width:80ch}
+#empty{color:var(--muted);padding:30px 0}
+
+/* glossario e fonti */
+.end{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;border-top:2px solid var(--ink);padding-top:22px;margin-top:10px}
+.end h2{font-size:22px;margin-bottom:10px}
+#gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 20px;margin:0;font-size:13.5px}
+#gloss dd{margin:2px 0 0;color:var(--muted)}
+#gloss dt code{font-size:12.5px;color:var(--accent)}
+.src ul{margin:0;padding-left:18px;font-size:13.5px}
+.src li{margin:5px 0}
+.src p{font-size:13px;color:var(--muted)}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom, 0px));background:var(--ink);color:var(--panel);font:600 13px var(--f-body);padding:9px 16px;border-radius:999px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#clip{position:fixed;left:-9999px;top:0}
+
+@media (max-width: 900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{display:none;position:fixed;inset:0 auto 0 0;z-index:30;width:min(340px, 88vw);max-height:none;background:var(--panel);border-right:1px solid var(--line);
+    padding-top:calc(14px + env(safe-area-inset-top, 0px));padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:16px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .side.open{display:block}
+  .sidehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-family:var(--f-display);font-size:18px}
+  #navscrim.open{display:block;position:fixed;inset:0;z-index:29;background:rgba(0,0,0,.35)}
+  .mob{display:flex;gap:8px;position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+  .mob input{flex:1 1 auto;min-width:0}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+  .hero,.intro,.end{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 560px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .knob{grid-column:1 / -1}
+  .card{padding:16px}
+  .ch h3{font-size:18px}
+  .tv{grid-template-columns:minmax(0,1fr) auto}
+  .tv small{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Formulario <span>espressioni</span> Nuke</h1>
+      <p>Espressioni pronte per il compositing, divise per argomento. Ognuna ha il testo da incollare nel knob, un nodo .nk d'esempio da incollare nel Node Graph, la spiegazione di come si legge e un grafico da muovere con gli slider.</p>
+      <div class="meta"><span><b id="count">0</b> formule</span><span><b>7</b> sezioni</span><span>Nuke 16 e 17 · espressioni e TCL</span><span>documentazione Foundry consultata il 10 nov 2026</span></div>
+    </div>
+    <figure class="herofig" aria-hidden="true">
+      <canvas id="herocv"></canvas>
+      <figcaption><span><i style="background:var(--cx)"></i>sin</span><span><i style="background:var(--cy)"></i>dente di sega</span><span><i style="background:var(--cz)"></i>fBm</span></figcaption>
+    </figure>
+  </header>
+
+  <section class="intro" aria-label="Come usare la pagina">
+    <div class="ib"><h4>Incollare un'espressione</h4><p>Sul knob premi <kbd>=</kbd> (oppure tasto destro › Add expression…), incolla e conferma. Su un knob XY scegli il campo x o y, o incolla nella riga giusta della finestra.</p></div>
+    <div class="ib"><h4>Incollare un nodo .nk</h4><p>"Copia nodo .nk" mette negli appunti un nodo già pronto, con i parametri come knob. Nel Node Graph premi <kbd>Ctrl</kbd>+<kbd>V</kbd>. I knob d'uscita si chiamano out1, out2…</p></div>
+    <div class="ib"><h4>Rinominare i riferimenti</h4><p>I nomi in MAIUSCOLO (TRACK_MASTER, SOURCE_NODE, SOURCE_READ, INPUT) sono segnaposto: sostituiscili con il nome del tuo nodo o con il tuo valore, altrimenti l'espressione va in errore.</p></div>
+  </section>
+  <aside class="conv">
+    <h4>Convenzioni della pagina</h4>
+    <p class="legend-box"><span><code class="tk-fn">lerp</code> <code class="tk-nv">frame</code> funzioni e variabili di Nuke</span><span><code class="tk-val">1050</code> numero da regolare (spiegato in "Valori in gioco")</span><span><code class="tk-user">minVal</code> knob utente da creare (passo successivo)</span><span><code class="tk-rep">INPUT</code> in MAIUSCOLO: da sostituire con un tuo nodo o valore</span></p>
+    <ul>
+      <li>Ogni espressione di base si incolla e funziona subito: i valori sono già numeri. La versione con i nomi (knob utente) è un passo successivo, in un riquadro a parte. Passando il mouse su un elemento colorato compare cosa rappresenta.</li>
+      <li>Gli esempi partono dal frame 1001, la convenzione di produzione che lascia spazio alle maniglie prima dell'inizio della shot.</li>
+      <li>Nessun operatore ternario <code>?:</code>: le condizioni sono scritte con confronti moltiplicati (F4), più sicuri da incorporare in stringhe e codice generato.</li>
+      <li>Ogni scheda dice prima lo scopo e come funziona, poi dà l'espressione. Quando Nuke ha già uno strumento per farlo, la scheda dà la procedura invece della formula.</li>
+      <li><code>curve</code> sono le chiavi del knob in cui si scrive l'espressione. Nei nodi .nk d'esempio delle sezioni B–G le chiavi di prova stanno in un knob <code>anim</code>, quindi lì al posto di <code>curve</code> c'è <code>anim</code>.</li>
+      <li>Le anteprime calcolano random e noise nel browser: la forma è fedele, i numeri esatti in Nuke sono diversi. Le funzioni e la sintassi sono verificate sulla documentazione Foundry e sul Nuke TCL reference; le espressioni non sono state eseguite dentro Nuke, quindi provale su un nodo prima di usarle in produzione.</li>
+    </ul>
+  </aside>
+
+  <div class="mob">
+    <button id="navbtn" class="btn navbtn" type="button" aria-controls="sidenav" aria-expanded="false">Indice</button>
+    <input id="q2" type="search" placeholder="Cerca" aria-label="Cerca formule">
+  </div>
+
+  <div class="layout">
+    <nav class="side" id="sidenav" aria-label="Indice">
+      <div class="sidehead"><b>Indice</b><button id="navclose" class="btn" type="button">Chiudi</button></div>
+      <div class="search">
+        <label for="q">Cerca</label>
+        <input id="q" type="search" placeholder="ref, loop, noise, despill…" autocomplete="off">
+        <small>cerca in titoli, usi ed espressioni</small>
+      </div>
+      <ol id="navlist"></ol>
+    </nav>
+    <main id="formule">
+      <p id="empty" hidden>Nessuna formula trovata: prova un'altra parola (per esempio "track", "onda", "random", "TCL").</p>
+    </main>
+  </div>
+
+  <footer class="end">
+    <div>
+      <h2>Funzioni usate</h2>
+      <dl id="gloss"></dl>
+    </div>
+    <div class="src">
+      <h2>Fonti</h2>
+      <ul>
+        <li><a href="https://learn.foundry.com/nuke/Content/comp_environment/expressions/expressions.html" target="_blank" rel="noopener">Foundry · Expressions (guida utente)</a></li>
+        <li><a href="https://learn.foundry.com/nuke/content/comp_environment/expressions/converting_expressions.html" target="_blank" rel="noopener">Foundry · Conversione tra espressioni, TCL e Python</a></li>
+        <li><a href="https://www.nukepedia.com/reference/Tcl/group__tcl__expressions.html" target="_blank" rel="noopener">Nuke TCL reference · funzioni delle espressioni</a></li>
+        <li><a href="https://learn.foundry.com/nuke/current/content/comp_environment/effects/entering_text.html" target="_blank" rel="noopener">Foundry · TCL nel nodo Text (date, metadata, frame)</a></li>
+        <li><a href="https://learn.foundry.com/nuke/Content/reference_guide/color_nodes/expression.html" target="_blank" rel="noopener">Foundry · nodo Expression</a></li>
+        <li><a href="https://gist.github.com/jedypod/759871a41a35482704af" target="_blank" rel="noopener">Jed Smith · link_transform (Tracker → Transform con reference frame)</a></li>
+        <li><a href="https://www.cameroncarson.com/nuke-wave-expressions" target="_blank" rel="noopener">Cameron Carson · Nuke Wave Expressions</a></li>
+        <li><a href="https://www.lucamignardi.com/nuke-tcl-snippets/" target="_blank" rel="noopener">Luca Mignardi · Nuke TCL Snippets</a></li>
+        <li><a href="https://backlight.co/blog/five-scripts-to-work-more-efficiently-with-nuke" target="_blank" rel="noopener">Josh Parks · uso di $gui</a></li>
+        <li><a href="https://learn.foundry.com/nuke/content/reference_guide/transform_nodes/tracker.html" target="_blank" rel="noopener">Foundry · nodo Tracker (tab Transform, reference frame)</a></li>
+        <li><a href="https://learn.foundry.com/NUKE/CONTENT/reference_guide/transform_nodes/cornerpin2d.html" target="_blank" rel="noopener">Foundry · nodo CornerPin2D (Copy 'to')</a></li>
+        <li><a href="https://www.nukepedia.com/tools/python/misc/mo_cornerpintools" target="_blank" rel="noopener">Mo_CornerpinTools · cambio ref frame del CornerPin</a></li>
+      </ul>
+      <p>Coefficienti di luminanza: ITU-R BT.709 e matrice AP1 → XYZ di ACES.</p>
+    </div>
+  </footer>
+</div>
+
+<div id="navscrim"></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<textarea id="clip" hidden aria-hidden="true"></textarea>
+<script>
+/* ================= A · TRACKING ================= */
+const TM = 'TRACK_MASTER';
+const T1X = TM + '.tracks.1.track_x', T1Y = TM + '.tracks.1.track_y', T2X = TM + '.tracks.2.track_x', T2Y = TM + '.tracks.2.track_y';
+const FR_NOTE = ['1050', 'frame scelto come esempio per il nuovo reference frame: sostituiscilo con il frame che ti serve'];
+const A_CARDS = [
+{ id: 'A1', s: 'track', lvl: 'base', t: 'Collegare un nodo a un track',
+  use: `TRACK_EDIT deve seguire esattamente il movimento di TRACK_MASTER, con lo stesso reference frame.`,
+  read: `Ogni knob di TRACK_EDIT legge il knob con lo stesso nome in TRACK_MASTER. Il risultato è identico all'originale: serve come punto di partenza per tutte le operazioni successive.`,
+  ex: [{ k: 'translate.x', c: TM + '.translate.x' }, { k: 'translate.y', c: TM + '.translate.y' }, { k: 'rotate', c: TM + '.rotate' }, { k: 'scale', c: TM + '.scale' }, { k: 'center.x', c: TM + '.center.x' }, { k: 'center.y', c: TM + '.center.y' }],
+  sym: [['TRACK_MASTER.translate.x', 'il knob translate di TRACK_MASTER, componente x, al frame corrente']],
+  nk: { name: 'TRACK_EDIT', knobs: [['translate', [TM + '.translate.x', TM + '.translate.y']], ['rotate', [TM + '.rotate']], ['scale', [TM + '.scale']], ['center', [TM + '.center.x', TM + '.center.y']]] },
+  note: `Trascinare un knob su un altro tenendo premuto Ctrl crea lo stesso collegamento senza scriverlo. Se serve solo la posizione, bastano le due righe di translate.` },
+
+{ id: 'A2', s: 'track', lvl: 'base', t: 'Cambiare il reference frame di un Transform',
+  use: `TRACK_MASTER è un Transform con il movimento bakato (esportato da un Tracker o arrivato da un altro software) e deve non spostare niente al frame 1050.`,
+  read: `Translate e rotate: si sottrae il valore che TRACK_MASTER ha al frame 1050. Al frame 1050 il valore viene sottratto a sé stesso e il risultato è 0, quindi il nodo non sposta niente; negli altri frame resta solo lo spostamento rispetto al frame 1050. Scale: si divide invece di sottrarre, perché la scala è un moltiplicatore e "nessun cambiamento" vale 1 (un valore diviso per sé stesso dà 1). Center: va spostato nel punto dove si trovava la feature al frame 1050, cioè il center originale più lo spostamento a 1050; rotazione e scala avvengono attorno al center, e se resta nel punto vecchio la patch scivola via dalla feature quando l'oggetto ruota o scala.`,
+  ex: [{ k: 'translate.x', c: TM + '.translate.x - ' + TM + '.translate.x(1050)' }, { k: 'translate.y', c: TM + '.translate.y - ' + TM + '.translate.y(1050)' }, { k: 'rotate', c: TM + '.rotate - ' + TM + '.rotate(1050)' }, { k: 'scale', c: TM + '.scale / ' + TM + '.scale(1050)' }, { k: 'center.x', c: TM + '.center.x + ' + TM + '.translate.x(1050)' }, { k: 'center.y', c: TM + '.center.y + ' + TM + '.translate.y(1050)' }],
+  sym: [['TRACK_MASTER.translate.x(1050)', 'il valore di translate.x di TRACK_MASTER al frame 1050: un numero fisso, uguale in tutti i frame'], ['/', 'diviso: per la scala si divide invece di sottrarre'], FR_NOTE],
+  nk: { name: 'TRACK_EDIT', label: 'ref 1050', knobs: [['translate', [TM + '.translate.x - ' + TM + '.translate.x(1050)', TM + '.translate.y - ' + TM + '.translate.y(1050)']], ['rotate', [TM + '.rotate - ' + TM + '.rotate(1050)']], ['scale', [TM + '.scale / ' + TM + '.scale(1050)']], ['center', [TM + '.center.x + ' + TM + '.translate.x(1050)', TM + '.center.y + ' + TM + '.translate.y(1050)']]] },
+  note: `Se TRACK_MASTER ha solo translate animato, bastano le prime due righe. Le formule funzionano con scala uniforme, center non animato e senza skew; altrimenti usa il metodo a due nodi (A12).` },
+
+{ id: 'A3', s: 'track', lvl: 'base', t: 'CornerPin: cambiare il reference frame senza espressioni',
+  use: `TRACK_MASTER è un CornerPin2D con i 4 angoli tracciati nei knob to e deve non deformare niente al frame 1050.`,
+  read: `Il CornerPin non deforma niente quando i from sono uguali ai to. Basta quindi copiare nei from i valori che i to hanno al frame 1050, e togliere l'animazione ai from così restano fermi su quel frame.`,
+  steps: [`Vai al frame 1050.`, `Tab From, premi Copy 'to'.`, `Su ciascun knob from1, from2, from3, from4: tasto destro, No animation. Il knob tiene il valore del frame corrente, per questo il passo va fatto stando sul frame 1050.`],
+  ex: [], nk: null,
+  sym: [['to1 … to4', 'i quattro angoli di destinazione, animati dal track'], ['from1 … from4', 'i quattro angoli di partenza (tab From)'], ["Copy 'to'", 'pulsante del tab From che copia i valori to1–4 nei from1–4 (documentazione Foundry)']],
+  note: `La documentazione Foundry descrive Copy 'to' come copia dei valori; nell'uso pratico i from ricevono anche le chiavi (lo descrive il tool Mo_CornerpinTools su Nukepedia), ed è per questo che serve il passo 3. Se poi il frame di riferimento cambia, la procedura va ripetuta: per cambiarlo spesso vedi A5.` },
+
+{ id: 'A4', s: 'track', uk: ['ref'], lvl: 'passo', t: 'Un knob ref per cambiare il frame in un punto solo',
+  use: `Il reference frame va cambiato spesso, oppure è scritto in molti knob: con il numero fisso ogni cambio va ripetuto in 6 espressioni.`,
+  read: `Si aggiunge a TRACK_EDIT un knob numerico chiamato ref e nelle espressioni si scrive ref al posto di 1050. Le espressioni sono le stesse di A2; per cambiare frame si cambia solo il valore di ref.`,
+  steps: [`Nel pannello di TRACK_EDIT: tasto destro, Manage User Knobs, Add, Integer Knob. Name: ref, valore: 1050.`, `In ogni espressione sostituisci 1050 con ref (o incolla le righe qui sotto).`, `Facoltativo: scrivi nella label del nodo ref [value ref], così il frame si legge nel Node Graph.`],
+  ex: [{ k: 'translate.x', c: TM + '.translate.x - ' + TM + '.translate.x(ref)' }, { k: 'translate.y', c: TM + '.translate.y - ' + TM + '.translate.y(ref)' }, { k: 'rotate', c: TM + '.rotate - ' + TM + '.rotate(ref)' }, { k: 'scale', c: TM + '.scale / ' + TM + '.scale(ref)' }, { k: 'center.x', c: TM + '.center.x + ' + TM + '.translate.x(ref)' }, { k: 'center.y', c: TM + '.center.y + ' + TM + '.translate.y(ref)' }],
+  sym: [['ref', 'il knob utente appena creato: dentro le parentesi conta come un numero di frame'], ['Integer Knob', 'knob che accetta solo numeri interi, adatto a un numero di frame']],
+  nk: { name: 'TRACK_EDIT', label: 'ref [value ref]', ref: 1050, knobs: [['translate', [TM + '.translate.x - ' + TM + '.translate.x(ref)', TM + '.translate.y - ' + TM + '.translate.y(ref)']], ['rotate', [TM + '.rotate - ' + TM + '.rotate(ref)']], ['scale', [TM + '.scale / ' + TM + '.scale(ref)']], ['center', [TM + '.center.x + ' + TM + '.translate.x(ref)', TM + '.center.y + ' + TM + '.translate.y(ref)']]] },
+  note: `Il nodo .nk ha già il knob ref (nel tab Ref). Se TRACK_MASTER è un Tracker e TRACK_EDIT deve usare il suo stesso frame, scrivi nel knob ref l'espressione TRACK_MASTER.reference_frame.` },
+
+{ id: 'A5', s: 'track', uk: ['ref'], lvl: 'passo', t: 'CornerPin con knob ref',
+  use: `Come A3, ma il reference frame del CornerPin cambia spesso e la procedura manuale andrebbe ripetuta ogni volta.`,
+  read: `Ogni from legge il proprio to al frame ref. Qui le espressioni stanno nello stesso CornerPin che contiene il track, quindi non serve il nome del nodo: to1.x è il knob to1 del nodo stesso.`,
+  steps: [`Aggiungi al CornerPin un Integer Knob chiamato ref, come in A4.`, `Incolla le 8 espressioni nei knob from (tab From).`],
+  ex: [{ k: 'from1.x', c: 'to1.x(ref)' }, { k: 'from1.y', c: 'to1.y(ref)' }, { k: 'from2.x', c: 'to2.x(ref)' }, { k: 'from2.y', c: 'to2.y(ref)' }, { k: 'from3.x', c: 'to3.x(ref)' }, { k: 'from3.y', c: 'to3.y(ref)' }, { k: 'from4.x', c: 'to4.x(ref)' }, { k: 'from4.y', c: 'to4.y(ref)' }],
+  sym: [['to1.x(ref)', `la x dell'angolo 1 al frame ref, letta nello stesso nodo`]], nk: null },
+
+{ id: 'A6', s: 'track', uk: ['ang'], lvl: 'appro', t: 'Rotazione da due track',
+  use: `TRACK_MASTER è un Tracker con due track sullo stesso oggetto e serve la rotazione, senza un track di rotazione.`,
+  read: `La linea che unisce i due punti gira insieme all'oggetto. atan2 calcola l'angolo di quella linea dalle due differenze (quanto il punto 2 sta più in alto e più a destra del punto 1); degrees lo porta in gradi. L'angolo va salvato in un knob utente (ang) perché poi serve leggerlo anche al frame 1050: rotate è l'angolo adesso meno l'angolo al frame 1050, come in A2.`,
+  ex: [{ k: 'ang (knob utente)', c: 'degrees(atan2(' + T2Y + ' - ' + T1Y + ', ' + T2X + ' - ' + T1X + '))' }, { k: 'rotate', c: 'ang - ang(1050)' }],
+  sym: [['tracks.1.track_x', 'posizione x del track 1 nella tabella del Tracker (i track si contano da 1)'], ['atan2(dy, dx)', `angolo di un vettore in radianti. La documentazione Foundry chiama gli argomenti "x, y", ma come nella funzione C il primo è la componente verticale: per verificarlo, due punti alla stessa altezza devono dare 0`], ['degrees', 'converte da radianti a gradi (× 180 / π)']],
+  nk: 'TWO', note: `Se la linea tra i punti punta verso sinistra, l'angolo salta da +180 a −180 e il rotate fa un salto di 360°: si risolve scambiando i due track. Il nodo .nk è un rig completo a due punti (A6, A7, A8 insieme).` },
+
+{ id: 'A7', s: 'track', uk: ['dist'], lvl: 'appro', t: 'Scala da due track',
+  use: `L'oggetto si avvicina o si allontana e i due punti si allargano o si stringono: ne serve la scala.`,
+  read: `hypot calcola la distanza tra i due punti (teorema di Pitagora). La scala è la distanza adesso divisa per la distanza al frame 1050: se i punti si sono allontanati del 20%, la scala vale 1.2. Anche qui la distanza va in un knob utente (dist) per poterla leggere al frame 1050.`,
+  ex: [{ k: 'dist (knob utente)', c: 'hypot(' + T2X + ' - ' + T1X + ', ' + T2Y + ' - ' + T1Y + ')' }, { k: 'scale', c: 'dist / dist(1050)' }],
+  sym: [['hypot(dx, dy)', 'radice di (dx² + dy²): la lunghezza del segmento tra i due punti']],
+  nk: 'TWO', note: `Due punti danno solo scala uniforme. Per la prospettiva serve un CornerPin (A3).` },
+
+{ id: 'A8', s: 'track', uk: ['midx', 'midy'], lvl: 'appro', t: 'Posizione e center dal punto medio di due track',
+  use: `Completa A6 e A7: la posizione e il center vanno presi a metà tra i due punti, così l'oggetto ruota e scala attorno al proprio centro.`,
+  read: `Il punto medio è la media delle coordinate dei due punti. Translate è il punto medio adesso meno il punto medio al frame 1050 (come A2); il center è il punto medio al frame 1050, cioè il punto che deve restare fermo mentre l'oggetto ruota e scala.`,
+  ex: [{ k: 'midx (knob utente)', c: '(' + T1X + ' + ' + T2X + ') / 2' }, { k: 'midy (knob utente)', c: '(' + T1Y + ' + ' + T2Y + ') / 2' }, { k: 'translate.x', c: 'midx - midx(1050)' }, { k: 'translate.y', c: 'midy - midy(1050)' }, { k: 'center.x', c: 'midx(1050)' }, { k: 'center.y', c: 'midy(1050)' }],
+  sym: [['( a + b ) / 2', 'media di due valori: il punto a metà strada']], nk: 'TWO' },
+
+{ id: 'A9', s: 'track', lvl: 'appro', t: 'Smussare un track che trema',
+  use: `Il track ha un tremolio di qualche decimo di pixel (grana, compressione) che non è movimento reale.`,
+  read: `Si fa la media della posizione in 3 frame consecutivi: il precedente, il corrente e il successivo. Il tremolio va un po' su e un po' giù e nella media si riduce; il movimento lento resta.`,
+  ex: [{ k: 'translate.x', c: '(' + TM + '.translate.x(frame - 1) + ' + TM + '.translate.x + ' + TM + '.translate.x(frame + 1)) / 3' }, { k: 'translate.y', c: '(' + TM + '.translate.y(frame - 1) + ' + TM + '.translate.y + ' + TM + '.translate.y(frame + 1)) / 3' }],
+  sym: [['frame', 'il frame corrente'], ['(frame - 1)', 'il frame precedente: tra parentesi si può scrivere anche un calcolo, non solo un numero'], ['/ 3', 'si divide per il numero di valori sommati']],
+  nk: { name: 'TRACK_EDIT', label: 'smooth 3 frame', knobs: [['translate', ['(' + TM + '.translate.x(frame - 1) + ' + TM + '.translate.x + ' + TM + '.translate.x(frame + 1)) / 3', '(' + TM + '.translate.y(frame - 1) + ' + TM + '.translate.y + ' + TM + '.translate.y(frame + 1)) / 3']]] },
+  note: `Per smussare di più si possono aggiungere frame - 2 e frame + 2 e dividere per 5, ma la media arrotonda anche i cambi di direzione veloci e la patch può scivolare.` },
+
+{ id: 'A10', s: 'track', lvl: 'appro', t: 'Attenuare un track (parallasse)',
+  use: `Un elemento più lontano della feature tracciata deve muoversi meno, per esempio della metà.`,
+  read: `Si prende lo spostamento rispetto al frame 1050 (come A2) e lo si moltiplica per la frazione di movimento da tenere. 0.5 è un valore d'esempio: con 1 il movimento è intero, con 0 l'elemento è fermo.`,
+  ex: [{ k: 'translate.x', c: '(' + TM + '.translate.x - ' + TM + '.translate.x(1050)) * 0.5' }, { k: 'translate.y', c: '(' + TM + '.translate.y - ' + TM + '.translate.y(1050)) * 0.5' }],
+  sym: [['* 0.5', 'moltiplicato per 0.5: metà del movimento (valore d\'esempio)'], FR_NOTE],
+  nk: { name: 'TRACK_EDIT', label: 'parallasse 0.5', knobs: [['translate', ['(' + TM + '.translate.x - ' + TM + '.translate.x(1050)) * 0.5', '(' + TM + '.translate.y - ' + TM + '.translate.y(1050)) * 0.5']]] },
+  note: `È una parallasse approssimata: funziona finché il movimento di camera è soprattutto una traslazione. Con rotazioni forti serve un track 3D.` },
+
+{ id: 'A11', s: 'track', lvl: 'appro', t: 'Velocità di un track (per il motion blur)',
+  use: `Pilotare lunghezza e direzione di un blur direzionale con la velocità reale dell'elemento tracciato.`,
+  read: `Posizione al frame successivo meno posizione al frame precedente, divisa per 2: quanti pixel percorre l'elemento in un frame. hypot combina x e y nella velocità totale, atan2 ne ricava la direzione in gradi.`,
+  ex: [{ k: 'lunghezza (px per frame)', c: 'hypot(' + TM + '.translate.x(frame + 1) - ' + TM + '.translate.x(frame - 1), ' + TM + '.translate.y(frame + 1) - ' + TM + '.translate.y(frame - 1)) / 2' }, { k: 'angolo (gradi)', c: 'degrees(atan2(' + TM + '.translate.y(frame + 1) - ' + TM + '.translate.y(frame - 1), ' + TM + '.translate.x(frame + 1) - ' + TM + '.translate.x(frame - 1)))' }],
+  sym: [['/ 2', 'tra il frame precedente e il successivo ci sono 2 frame'], ['hypot, atan2', 'lunghezza e angolo di un vettore (vedi A6 e A7)']],
+  nk: { cls: 'NoOp', name: 'TRACK_SPEED', user: [['speed', 'lunghezza (px/frame)', 'hypot(' + TM + '.translate.x(frame + 1) - ' + TM + '.translate.x(frame - 1), ' + TM + '.translate.y(frame + 1) - ' + TM + '.translate.y(frame - 1)) / 2'], ['angle', 'angolo (gradi)', 'degrees(atan2(' + TM + '.translate.y(frame + 1) - ' + TM + '.translate.y(frame - 1), ' + TM + '.translate.x(frame + 1) - ' + TM + '.translate.x(frame - 1)))']] },
+  note: `Il blur reale di una camera dipende dallo shutter: con shutter a 180° (convenzione del cinema, esposizione per mezzo frame) la lunghezza va moltiplicata per 0.5. Il nodo .nk è un NoOp con i due valori: collega a questi il knob del nodo di blur che usi.` },
+
+{ id: 'A12', s: 'track', lvl: 'appro', t: 'Reference frame di un Transform completo: metodo a due nodi',
+  use: `TRACK_MASTER ha anche skew, scala diversa in larghezza e altezza o center animato, e la scheda A2 non basta.`,
+  read: `Un secondo Transform, TRACK_REF, copia TRACK_MASTER bloccato al frame 1050 ed è invertito. Messo prima di TRACK_MASTER, annulla la posa del frame 1050; poi TRACK_MASTER applica la posa del frame corrente. Al frame 1050 i due si annullano esattamente, qualunque cosa sia animata.`,
+  steps: [`Crea TRACK_REF (o incolla il nodo .nk) con le espressioni qui sotto e la casella invert attiva.`, `Ordine dei nodi: sorgente → TRACK_REF → TRACK_MASTER (o una sua copia).`],
+  ex: [{ k: 'translate.x', c: TM + '.translate.x(1050)' }, { k: 'translate.y', c: TM + '.translate.y(1050)' }, { k: 'rotate', c: TM + '.rotate(1050)' }, { k: 'scale.w', c: TM + '.scale.w(1050)' }, { k: 'scale.h', c: TM + '.scale.h(1050)' }, { k: 'skewX', c: TM + '.skewX(1050)' }, { k: 'skewY', c: TM + '.skewY(1050)' }, { k: 'center.x', c: TM + '.center.x(1050)' }, { k: 'center.y', c: TM + '.center.y(1050)' }],
+  sym: [['TRACK_REF', 'il Transform "bloccato" al frame 1050 e invertito: nome usato solo in questa scheda'], ['scale.w / scale.h', 'larghezza e altezza della scala'], FR_NOTE],
+  nk: { name: 'TRACK_REF', label: 'ref 1050 (inverso)', invert: 1, knobs: [['translate', [TM + '.translate.x(1050)', TM + '.translate.y(1050)']], ['rotate', [TM + '.rotate(1050)']], ['scale', [TM + '.scale.w(1050)', TM + '.scale.h(1050)']], ['skewX', [TM + '.skewX(1050)']], ['skewY', [TM + '.skewY(1050)']], ['center', [TM + '.center.x(1050)', TM + '.center.y(1050)']]] },
+  note: `Nuke concatena i Transform consecutivi, quindi il filtro viene applicato una volta sola e l'immagine non perde nitidezza.` }
+];
+
+/* ===== Dati: sezioni e formule ===== */
+const P = (n, l, min, max, st, v, o) => Object.assign({ n, l, min, max, st, v }, o || {});
+const MM = (a, b) => [P('minVal', 'minVal · valore minimo', -10, 10, 0.1, a === undefined ? 0 : a), P('maxVal', 'maxVal · valore massimo', -10, 10, 0.1, b === undefined ? 1 : b)];
+const WAVE = (period) => [P('period', 'period · frame per ciclo', 2, 100, 1, period || 24, { int: 1 }), P('offset', 'offset · frame di partenza', 980, 1040, 1, 1001, { int: 1 })];
+const SEED = (v) => P('seed', 'seed · numero della sequenza', 0, 100, 1, v === undefined ? 1 : v, { int: 1 });
+
+const SECTIONS = [
+  { id: 'track', code: 'A', t: 'Tracking e reference frame',
+    intro: `Il reference frame è il frame in cui un nodo di tracking non sposta niente (translate 0, rotate 0, scale 1). Le schede vanno in ordine: prima le operazioni di base, poi un passo successivo per chi cambia spesso il frame (nell'indice ha la sigla P), infine gli approfondimenti (sigla A+). Ogni scheda riporta il livello accanto al titolo.`,
+    nomen: [
+      ['TRACK_MASTER', `il nodo con il movimento originale, che non si modifica. Può essere un Tracker (tab Transform) o un Transform con le chiavi bakate: i knob hanno gli stessi nomi (translate, rotate, scale, center), quindi le espressioni sono le stesse.`],
+      ['TRACK_EDIT', `il nodo nuovo, di solito un Transform, in cui si scrivono le espressioni. Il suo nome non compare mai nelle espressioni: si scrive direttamente nei suoi knob.`],
+      ['Rinominare', `per usare le espressioni così come sono, rinomina il nodo di partenza in TRACK_MASTER (seleziona il nodo e premi N), oppure sostituisci TRACK_MASTER con il suo nome attuale.`],
+      ['TRACK_MASTER.translate.x', `il valore di translate.x di TRACK_MASTER al frame corrente.`],
+      ['TRACK_MASTER.translate.x(1050)', `lo stesso knob letto al frame 1050. Il numero tra parentesi è un frame: è l'unica notazione nuova di questa sezione.`],
+      ['1050', `frame scelto come esempio per il nuovo reference frame in tutte le schede: sostituiscilo con il frame che ti serve.`]
+    ] },
+  { id: 'range', code: 'B', t: 'Range, mappature e transizioni',
+    intro: `I mattoni di base: portare un valore dentro un intervallo, rimappare un range su un altro, passare da un valore all'altro tra due frame senza mettere chiavi. Quasi tutte le altre sezioni li riusano.` },
+  { id: 'onde', code: 'C', t: 'Onde periodiche',
+    intro: `Ogni onda si costruisce dalla fase: (frame - offset) / period. La fase cresce di 1 a ogni ciclo; tenendone solo la parte decimale si ottiene un valore da 0 a 1 che riparte a ogni periodo. Poi lerp porta il risultato tra minVal e maxVal.` },
+  { id: 'random', code: 'D', t: 'Random e noise',
+    intro: `random dà un valore nuovo a ogni frame (scattoso), noise dà un valore che cambia in modo continuo (morbido). Entrambe sono deterministiche: con gli stessi argomenti restituiscono sempre lo stesso numero, quindi il render è ripetibile. Il seed serve solo a scegliere un'altra sequenza.` },
+  { id: 'tempo', code: 'E', t: 'Tempo e loop',
+    intro: `Qui si cambia il frame a cui si legge un'animazione invece del suo valore: curve(qualcosa) legge le chiavi a un frame calcolato. Così si ritarda, si rallenta, si mette in loop o in ping-pong senza duplicare chiavi.` },
+  { id: 'logica', code: 'F', t: 'Link, condizioni e TCL',
+    intro: `Collegare knob tra nodi, accendere e spegnere in base al frame o al render, e usare il TCL nei campi di testo (label, Text, Write) per nomi file, versioni, metadata. Il TCL va sempre tra parentesi quadre.` },
+  { id: 'pixel', code: 'G', t: 'Expression node (per pixel)',
+    intro: `Nel nodo Expression l'espressione viene calcolata per ogni pixel. x e y sono le coordinate del pixel (0,0 è l'angolo in basso a sinistra in Nuke), r g b a sono i valori del pixel in ingresso, width e height le dimensioni del formato.` }
+];
+
+const BASES = {
+  track: { keys: [[1001, 700], [1030, 1180], [1060, 820], [1100, 1250]], label: 'chiavi demo (translate.x)' },
+  anim: { keys: [[1001, 0], [1024, 100]], label: 'chiavi demo (0 → 100 in 24 frame)' },
+  jitter: { gen: 'jitter', label: 'track con tremolio (chiave a ogni frame)' }
+};
+
+const FORMULAS = [
+...A_CARDS,
+
+/* ================= B · RANGE ================= */
+{ id: 'B1', s: 'range', t: 'Portare un valore 0–1 tra un minimo e un massimo',
+  use: `Hai un segnale che va da 0 a 1 (un noise, un random, uno slider) e ti serve tra due valori precisi, per esempio un blur tra 2 e 8.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, INPUT)' }],
+  read: `"Parti da minVal e percorri la frazione INPUT della strada verso maxVal." INPUT 0 dà minVal, 1 dà maxVal, 0.5 dà il valore a metà. È la stessa cosa di minVal + (maxVal - minVal) * INPUT (definizione nella documentazione Foundry).`,
+  sym: [['lerp(a, b, t)', 'interpolazione lineare tra a e b (lerp = linear interpolation); mix è un sinonimo']],
+  params: MM(2, 8),
+  viz: { type: 'plot', axis: { v: 'INPUT', from: -0.25, to: 1.25 } }, nk: 'auto',
+  note: `lerp non limita il risultato: con INPUT fuori da 0–1 esce dal range (lo vedi ai bordi del grafico). Se ti serve un limite, avvolgi INPUT in clamp.` },
+
+{ id: 'B2', s: 'range', t: 'Rimappare un range su un altro',
+  use: `Converti una grandezza in un'altra: la profondità in dimensione del defocus, la velocità di un track in lunghezza del blur, la luminanza in intensità di un glow.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(inMin, outMin, inMax, outMax, INPUT)' }, { k: 'versione con limiti', c: 'lerp(inMin, outMin, inMax, outMax, clamp(INPUT, inMin, inMax))' }],
+  read: `"Quando INPUT vale inMin il risultato è outMin, quando vale inMax è outMax, e in mezzo procede in linea retta." È la versione a 5 argomenti di lerp, descritta nel Nuke TCL reference come la retta che passa per i punti (inMin, outMin) e (inMax, outMax). La seconda riga blocca INPUT dentro il range di ingresso, così il risultato non esce mai da outMin–outMax.`,
+  sym: [['inMin, inMax', 'il range di partenza'], ['outMin, outMax', 'il range di arrivo']],
+  params: [P('inMin', 'inMin', -1, 1, 0.05, 0), P('inMax', 'inMax', 0, 2, 0.05, 1), P('outMin', 'outMin', -20, 60, 1, 10), P('outMax', 'outMax', -20, 60, 1, 50)],
+  viz: { type: 'plot', axis: { v: 'INPUT', from: -0.5, to: 1.5 }, plotAll: 1 }, nk: 'auto',
+  note: `Puoi anche invertire il range (outMin più grande di outMax): più INPUT sale, più il risultato scende. La stessa retta scritta per esteso, senza lerp: outMin + (outMax - outMin) * (INPUT - inMin) / (inMax - inMin).` },
+
+{ id: 'B3', s: 'range', t: 'Limitare un valore (clamp)',
+  use: `Un valore calcolato può uscire dal range sensato (un blur negativo, un mix oltre 1) e vuoi tagliarlo.`,
+  ex: [{ k: 'qualsiasi knob', c: 'clamp(INPUT, minVal, maxVal)' }, { k: 'tra 0 e 1', c: 'clamp(INPUT)' }],
+  read: `"Se INPUT è sotto minVal restituisci minVal, se è sopra maxVal restituisci maxVal, altrimenti INPUT invariato." Con un solo argomento limita tra 0 e 1.`,
+  sym: [['clamp(x, min, max)', 'limita x tra min e max (documentazione Foundry)'], ['clamp(x)', 'limita x tra 0 e 1']],
+  params: MM(-0.5, 0.8),
+  viz: { type: 'plot', axis: { v: 'INPUT', from: -2, to: 2 }, plotAll: 1 }, nk: 'auto' },
+
+{ id: 'B4', s: 'range', t: 'Transizione lineare tra due frame',
+  use: `Un valore deve passare da v0 a v1 tra il frame f0 e il frame f1, senza mettere chiavi (così basta cambiare un numero per spostare la transizione).`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(f0, v0, f1, v1, clamp(frame, f0, f1))' }],
+  read: `"Al frame f0 vale v0, al frame f1 vale v1, in mezzo procede in linea retta." Il clamp sul frame fa sì che prima di f0 resti fermo a v0 e dopo f1 resti fermo a v1.`,
+  sym: [['frame', 'il frame corrente'], ['f0, f1', 'inizio e fine della transizione'], ['v0, v1', 'valore iniziale e finale']],
+  params: [P('f0', 'f0 · frame di inizio', 1001, 1100, 1, 1020, { int: 1 }), P('f1', 'f1 · frame di fine', 1001, 1100, 1, 1060, { int: 1 }), P('v0', 'v0', -10, 10, 0.1, 0), P('v1', 'v1', -10, 10, 0.1, 1)],
+  viz: { type: 'plot', marks: ['f0', 'f1'] }, nk: 'auto' },
+
+{ id: 'B5', s: 'range', t: 'Transizione morbida (ease in e out)',
+  use: `Come B4, ma con partenza e arrivo dolci, come una chiave con tangenti piatte: per fade, aperture, movimenti di camera simulati.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(v0, v1, smoothstep(f0, f1, frame))' }],
+  read: `smoothstep restituisce 0 prima di f0, 1 dopo f1 e in mezzo una curva a S. lerp trasforma quello 0–1 in un valore tra v0 e v1.`,
+  sym: [['smoothstep(a, b, x)', `0 se x < a, 1 se x ≥ b, in mezzo la cubica 3t² − 2t³ con t = (x − a)/(b − a): parte e arriva con pendenza zero (documentazione Foundry, uguale agli shading language)`]],
+  params: [P('f0', 'f0 · frame di inizio', 1001, 1100, 1, 1020, { int: 1 }), P('f1', 'f1 · frame di fine', 1001, 1100, 1, 1060, { int: 1 }), P('v0', 'v0', -10, 10, 0.1, 0), P('v1', 'v1', -10, 10, 0.1, 1)],
+  viz: { type: 'plot', marks: ['f0', 'f1'] }, nk: 'auto' },
+
+{ id: 'B6', s: 'range', t: 'Ease asimmetrico (solo in o solo out)',
+  use: `Un movimento deve partire piano e finire di colpo (o il contrario), per esempio un oggetto che accelera cadendo.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(v0, v1, pow(clamp((frame - f0) / (f1 - f0)), curv))' }],
+  read: `Prima si calcola a che punto siamo della transizione, da 0 a 1 (frame meno inizio, diviso la durata), limitato con clamp. Poi lo si eleva alla potenza curv: con curv maggiore di 1 la curva parte piano e accelera (ease in), con curv minore di 1 parte veloce e frena (ease out), con 1 è lineare.`,
+  sym: [['pow(x, e)', 'x elevato alla e'], ['curv', 'forma della curva: 1 lineare, 2 ease in moderato, 0.5 ease out']],
+  params: [P('f0', 'f0 · frame di inizio', 1001, 1100, 1, 1020, { int: 1 }), P('f1', 'f1 · frame di fine', 1001, 1100, 1, 1070, { int: 1 }), P('v0', 'v0', -10, 10, 0.1, 0), P('v1', 'v1', -10, 10, 0.1, 1), P('curv', 'curv · forma', 0.2, 5, 0.1, 2)],
+  viz: { type: 'plot', marks: ['f0', 'f1'] }, nk: 'auto' },
+
+{ id: 'B7', s: 'range', t: 'Interruttore a un frame o in una finestra',
+  use: `Accendere un effetto da un certo frame in poi, oppure solo dentro un intervallo (un disable, un mix, uno switch).`,
+  ex: [{ k: 'da f0 in poi', c: 'step(f0, frame)' }, { k: 'solo tra a e b', c: 'inrange(frame, a, b)' }],
+  read: `step vale 0 prima di f0 e 1 da f0 in poi. inrange vale 1 se il frame è tra a e b (estremi compresi), altrimenti 0.`,
+  sym: [['step(a, x)', '0 se x < a, altrimenti 1'], ['inrange(x, a, b)', '1 se a ≤ x ≤ b; si possono aggiungere altre coppie di estremi per più finestre']],
+  params: [P('f0', 'f0 · accensione', 1001, 1100, 1, 1040, { int: 1 }), P('a', 'a · inizio finestra', 1001, 1100, 1, 1060, { int: 1 }), P('b', 'b · fine finestra', 1001, 1100, 1, 1080, { int: 1 })],
+  viz: { type: 'plot', plotAll: 1 }, nk: 'auto',
+  note: `Sul knob disable: 1 = nodo spento. Per accenderlo solo nella finestra usa 1 - inrange(frame, a, b).` },
+
+{ id: 'B8', s: 'range', t: 'Fade in e fade out (trapezio)',
+  use: `Un elemento entra con una dissolvenza, resta, ed esce con un'altra dissolvenza: un solo knob mix o opacity, nessuna chiave.`,
+  ex: [{ k: 'mix · opacity', c: 'smoothstep(f0, f1, frame) * (1 - smoothstep(f2, f3, frame))' }],
+  read: `Il primo smoothstep sale da 0 a 1 tra f0 e f1 (entrata). 1 - smoothstep scende da 1 a 0 tra f2 e f3 (uscita). Moltiplicati, il risultato è 1 solo dove entrambi valgono 1.`,
+  sym: [['1 - x', 'inverte un valore 0–1'], ['a * b', 'con valori 0–1, la moltiplicazione funziona come un "e" (vedi F6)']],
+  params: [P('f0', 'f0', 1001, 1100, 1, 1010, { int: 1 }), P('f1', 'f1', 1001, 1100, 1, 1025, { int: 1 }), P('f2', 'f2', 1001, 1100, 1, 1070, { int: 1 }), P('f3', 'f3', 1001, 1100, 1, 1090, { int: 1 })],
+  viz: { type: 'plot', marks: ['f0', 'f1', 'f2', 'f3'] }, nk: 'auto' },
+
+{ id: 'B9', s: 'range', t: 'Arrotondare a un passo (quantizzare)',
+  use: `Forzare una traslazione su pixel interi (nessun filtraggio), oppure far procedere un valore a scatti regolari.`,
+  ex: [{ k: 'qualsiasi knob', c: 'rint(INPUT / q) * q' }, { k: 'pixel interi', c: 'rint(curve)' }],
+  read: `"Dividi per il passo, arrotonda all'intero più vicino, rimoltiplica per il passo." Con q = 1 arrotonda all'intero, con q = 0.5 al mezzo più vicino, con q = 10 alla decina.`,
+  sym: [['rint(x)', `arrotonda all'intero più vicino`], ['floor / ceil', 'arrotondano sempre per difetto / per eccesso'], ['q', 'il passo']],
+  params: [P('q', 'q · passo', 0.25, 5, 0.25, 1)],
+  viz: { type: 'plot', axis: { v: 'INPUT', from: 0, to: 10 } }, nk: 'auto' },
+
+{ id: 'B10', s: 'range', t: 'Parte decimale (base di tutte le onde)',
+  use: `Ti serve un valore che va da 0 a 1 e poi riparte da 0, anche quando il numero di partenza è negativo. È il mattone delle onde (sezione C) e dei loop (sezione E).`,
+  ex: [{ k: 'sempre tra 0 e 1', c: 'INPUT - floor(INPUT)' }, { k: 'attenzione ai negativi', c: 'fmod(INPUT, 1)' }],
+  read: `"INPUT meno INPUT arrotondato per difetto" lascia solo la parte dopo la virgola, sempre positiva. fmod invece arrotonda verso lo zero (documentazione Foundry): per INPUT negativo dà valori tra −1 e 0, e la curva si specchia. Nel grafico lo vedi a sinistra dello zero.`,
+  sym: [['floor(INPUT)', `l'intero più grande che non supera INPUT (per −0.3 è −1)`], ['fmod(x, y)', `resto della divisione x / y, con il segno di x`]],
+  viz: { type: 'plot', axis: { v: 'INPUT', from: -2, to: 2 }, plotAll: 1 }, nk: 'auto',
+  note: `In tutte le formule periodiche di questa pagina si usa la versione con floor, così l'onda resta corretta anche prima del frame di offset.` },
+
+/* ================= C · ONDE ================= */
+{ id: 'C1', s: 'onde', t: 'Onda sinusoidale',
+  use: `Oscillazioni morbide: una luce che pulsa, una boa che ondeggia, un'insegna che respira.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, 0.5 + 0.5 * sin(2 * pi * (frame - offset) / period))' }],
+  read: `(frame − offset) / period conta i cicli. Moltiplicato per 2π diventa un angolo che fa un giro completo a ogni ciclo. sin oscilla tra −1 e 1; 0.5 + 0.5 × sin lo porta tra 0 e 1; lerp lo porta tra minVal e maxVal.`,
+  sym: [['2 * pi', `un giro completo in radianti (360°): per questo un ciclo dura esattamente period frame`], ['0.5 + 0.5 * sin(…)', 'trasforma il range −1…1 in 0…1'], ['period', 'durata di un ciclo in frame; 24 è un valore d\'esempio: a 24 fps è un ciclo al secondo']],
+  params: [...MM(), ...WAVE()], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'C2', s: 'onde', t: 'Dente di sega',
+  use: `Un valore che sale e poi riparte di colpo: rotazioni continue di una ventola (moltiplicato per 360), scanline, contatori ciclici.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, (frame - offset) / period - floor((frame - offset) / period))' }],
+  read: `La fase meno la fase arrotondata per difetto lascia solo la parte decimale (B10): sale da 0 a 1 in period frame e poi torna a 0. lerp la porta tra minVal e maxVal.`,
+  sym: [['(frame - offset) / period', 'la fase: quanti cicli sono passati'], ['- floor(…)', 'toglie i cicli interi, resta solo la posizione dentro il ciclo']],
+  params: [...MM(), ...WAVE()], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'C3', s: 'onde', t: 'Dente di sega inverso',
+  use: `Scende piano e risale di colpo: una carica che si scarica, un fade che si ripete.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(maxVal, minVal, (frame - offset) / period - floor((frame - offset) / period))' }],
+  read: `Uguale a C2 con minVal e maxVal scambiati dentro lerp: a inizio ciclo vale maxVal e scende fino a minVal.`,
+  sym: [['lerp(maxVal, minVal, …)', `invertire l'ordine degli estremi inverte la direzione`]],
+  params: [...MM(), ...WAVE()], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'C4', s: 'onde', t: 'Onda triangolare',
+  use: `Avanti e indietro a velocità costante: un pendolo meccanico, uno scanner, un cartello che scorre e torna.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, 1 - abs(2 * ((frame - offset) / period - floor((frame - offset) / period)) - 1))' }],
+  read: `Dalla parte decimale (0→1) si ottiene 2 × parte − 1, che va da −1 a 1. abs ne toglie il segno: va da 1 a 0 e torna a 1. 1 − quel valore va da 0 a 1 e torna a 0: un triangolo che parte dal minimo.`,
+  sym: [['abs', 'valore assoluto'], ['2 * x - 1', 'porta un valore 0…1 nel range −1…1']],
+  params: [...MM(), ...WAVE()], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'C5', s: 'onde', t: 'Onda quadra (con duty cycle)',
+  use: `Lampeggi netti: una spia, un semaforo, una luce stroboscopica, un on/off ritmico.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, 1 - step(duty, (frame - offset) / period - floor((frame - offset) / period)))' }],
+  read: `La parte decimale va da 0 a 1 in ogni ciclo. step(duty, …) vale 0 finché la parte decimale è sotto duty e 1 dopo; 1 − step inverte: il segnale è alto per la prima frazione duty del ciclo e basso per il resto.`,
+  sym: [['duty', 'frazione del periodo in cui il segnale è alto: 0.5 = metà acceso e metà spento']],
+  params: [...MM(), ...WAVE(), P('duty', 'duty · frazione accesa', 0.05, 0.95, 0.05, 0.5)], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'C6', s: 'onde', t: 'Lampo ogni N frame (blip)',
+  use: `Un flash che dura pochi frame e si ripete: luce di posizione di un aereo, LED di una telecamera, cursore.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, (frame - offset - period * floor((frame - offset) / period)) < blipLen)' }],
+  read: `frame − offset − period × floor(…) è quanti frame sono passati dall'inizio del ciclo corrente (da 0 a period). Il confronto "< blipLen" vale 1 nei primi blipLen frame del ciclo e 0 negli altri.`,
+  sym: [['<', 'confronto: in un\'espressione Nuke vale 1 se vero, 0 se falso'], ['blipLen', 'durata del lampo in frame']],
+  params: [...MM(), ...WAVE(), P('blipLen', 'blipLen · durata lampo', 1, 10, 1, 2, { int: 1 })], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'C7', s: 'onde', t: 'Rimbalzo',
+  use: `Una palla che rimbalza, un oggetto che saltella: il valore tocca il minimo con uno spigolo e arrotonda in alto.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, abs(sin(pi * (frame - offset) / period)))' }],
+  read: `Qui l'angolo cresce di π (mezzo giro) per ciclo. sin di mezzo giro fa un arco da 0 a 1 e di nuovo a 0; abs ribalta in positivo l'arco successivo, che sarebbe negativo. Ne esce una serie di archi che toccano 0 a ogni period frame.`,
+  sym: [['pi', 'mezzo giro in radianti (180°): un arco di seno da 0 a 0']],
+  params: [...MM(), ...WAVE()], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'C8', s: 'onde', t: 'Pulsazione (battito)',
+  use: `Pulsazioni brevi e morbide con pausa tra l'una e l'altra: un cuore, un glow che respira, un'interfaccia sci-fi.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, pow(0.5 + 0.5 * sin(2 * pi * (frame - offset) / period), sharp))' }],
+  read: `Parte dalla sinusoide 0–1 di C1 e la eleva alla potenza sharp: i valori vicino a 1 restano alti, quelli più bassi scendono quasi a 0. Più sharp è grande, più il picco è stretto e la pausa lunga.`,
+  sym: [['sharp', 'quanto è stretto il picco: 1 = sinusoide normale']],
+  params: [...MM(), ...WAVE(), P('sharp', 'sharp · strettezza picco', 1, 12, 0.5, 4)], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'C9', s: 'onde', t: 'Flash con decadimento',
+  use: `Un lampo che si accende di colpo e si spegne gradualmente, ripetuto: muzzle flash, fulmini, scintille.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, exp(-decay * (frame - offset - period * floor((frame - offset) / period))))' }],
+  read: `Come in C6 si calcolano i frame passati dall'inizio del ciclo. exp(−decay × frame passati) vale 1 all'inizio e scende verso 0: la luce si spegne in modo esponenziale, come una luce reale che si raffredda.`,
+  sym: [['exp(x)', 'e (circa 2.718) elevato alla x; con x negativo scende verso 0 senza mai arrivarci'], ['decay', 'velocità di spegnimento: più alto, più veloce']],
+  params: [...MM(), ...WAVE(), P('decay', 'decay · velocità di spegnimento', 0.05, 1.5, 0.05, 0.3)], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'C10', s: 'onde', t: 'Oscillazione smorzata (molla)',
+  use: `Dopo un urto qualcosa vibra e si ferma: camera bump, insegna che dondola dopo un colpo, assestamento di un oggetto atterrato.`,
+  ex: [{ k: 'qualsiasi knob', c: 'amp * exp(-decay * (frame - start)) * sin(2 * pi * (frame - start) / period) * step(start, frame)' }],
+  read: `Una sinusoide che parte al frame start, moltiplicata per exp(−decay × tempo trascorso) che la fa diminuire nel tempo. step(start, frame) la tiene a 0 prima dell'urto.`,
+  sym: [['amp', 'ampiezza iniziale'], ['start', 'frame dell\'urto'], ['exp(-decay * …)', 'inviluppo che decresce: decay più alto = si ferma prima']],
+  params: [P('amp', 'amp · ampiezza', 0, 50, 1, 20), P('decay', 'decay · smorzamento', 0.01, 0.3, 0.01, 0.06), P('period', 'period · frame per oscillazione', 2, 40, 1, 10, { int: 1 }), P('start', 'start · frame dell\'urto', 1001, 1060, 1, 1010, { int: 1 })],
+  viz: { type: 'plot', marks: ['start'] }, nk: 'auto',
+  note: `Sommala a una traslazione esistente: curve + amp * …` },
+
+{ id: 'C11', s: 'onde', t: 'Scalini (gradini regolari)',
+  use: `Un valore che sale a scatti: un contatore, una barra di caricamento, un'animazione che avanza a gradini.`,
+  ex: [{ k: 'qualsiasi knob', c: 'floor((frame - start) / hold) * stepSize * step(start, frame)' }],
+  read: `(frame − start) / hold conta quanti blocchi da hold frame sono passati; floor lo rende intero, quindi cambia solo ogni hold frame. Moltiplicato per stepSize dà l'altezza del gradino. step lo tiene a 0 prima di start.`,
+  sym: [['hold', 'quanti frame dura ogni gradino'], ['stepSize', 'di quanto sale a ogni gradino']],
+  params: [P('hold', 'hold · frame per gradino', 1, 20, 1, 8, { int: 1 }), P('stepSize', 'stepSize · altezza gradino', 0.1, 5, 0.1, 1), P('start', 'start', 1001, 1060, 1, 1010, { int: 1 })],
+  viz: { type: 'plot', marks: ['start'] }, nk: 'auto' },
+
+{ id: 'C12', s: 'onde', t: 'Galleggiamento (somma di due onde)',
+  use: `Un movimento periodico che non sembri meccanico: una barca, un oggetto sospeso, un drone fermo.`,
+  ex: [{ k: 'translate.y · rotate', c: 'amp * (sin(2 * pi * (frame - offset) / p1) + 0.5 * sin(2 * pi * (frame - offset) / p2 + 1.3))' }],
+  read: `Somma di due sinusoidi con periodi diversi. La seconda pesa la metà (0.5) ed è sfasata (1.3 radianti) per non partire insieme alla prima. Se p1 e p2 non sono uno multiplo dell'altro, la forma complessiva si ripete molto raramente e l'occhio non coglie lo schema.`,
+  sym: [['0.5', 'peso della seconda onda: valore scelto come esempio'], ['+ 1.3', 'sfasamento della seconda onda in radianti: valore scelto come esempio'], ['p1, p2', 'periodi delle due onde in frame']],
+  params: [P('amp', 'amp · ampiezza', 0, 30, 1, 10), P('p1', 'p1 · periodo onda 1', 4, 100, 1, 48, { int: 1 }), P('p2', 'p2 · periodo onda 2', 4, 100, 1, 17, { int: 1 }), P('offset', 'offset', 980, 1040, 1, 1001, { int: 1 })],
+  viz: { type: 'plot' }, nk: 'auto' },
+
+/* ================= D · RANDOM ================= */
+{ id: 'D1', s: 'random', t: 'random() senza argomenti: da evitare',
+  use: `Da conoscere per non usarla: sembra il modo più semplice per avere un valore casuale, ma rende il render non ripetibile.`,
+  ex: [{ k: 'non usare', c: 'random()' }],
+  read: `Senza argomenti random restituisce un valore diverso a ogni valutazione (documentazione Foundry). Lo stesso frame può dare numeri diversi tra viewer e farm, o tra due render. Premi "Ricalcola" e il grafico cambia ogni volta: in Nuke succede lo stesso.`,
+  sym: [['random()', 'nessun argomento = nessuna garanzia di ripetibilità']],
+  viz: { type: 'plot', reroll: 1 }, nk: null,
+  note: `Usa sempre random(seed, frame) come in D2: stesso frame, stesso numero.` },
+
+{ id: 'D2', s: 'random', t: 'Valore casuale a ogni frame tra due limiti',
+  use: `Variazioni nervose frame per frame: flicker di una vecchia pellicola, sfarfallio di un monitor, intensità di scintille.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, random(seed, frame))' }],
+  read: `random(seed, frame) restituisce un numero tra 0 e 1 che dipende solo da seed e frame: stesso frame, stesso numero. lerp lo porta tra minVal e maxVal.`,
+  sym: [['random(x, y, z)', 'valore pseudo-casuale tra 0 e 1; stessi argomenti = stesso valore (y e z opzionali)'], ['seed', 'cambialo per ottenere un\'altra sequenza, per esempio su due elementi che non devono sfarfallare uguali']],
+  params: [...MM(), SEED()], viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'D3', s: 'random', t: 'Valore casuale tenuto per N frame',
+  use: `Il valore cambia a caso ma resta fermo qualche frame: insegne guaste, interferenze, salti di posizione di un glitch.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, random(seed, floor((frame - offset) / hold)))' }],
+  read: `floor((frame − offset) / hold) resta uguale per hold frame consecutivi, quindi random riceve lo stesso argomento e restituisce lo stesso valore. Ogni hold frame il numero cambia e random dà un valore nuovo.`,
+  sym: [['hold', 'per quanti frame tenere ogni valore']],
+  params: [...MM(), SEED(), P('hold', 'hold · frame di tenuta', 1, 20, 1, 6, { int: 1 }), P('offset', 'offset', 980, 1040, 1, 1001, { int: 1 })],
+  viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'D4', s: 'random', t: 'Intero casuale (scegliere un input dello Switch)',
+  use: `Pescare a caso uno tra N elementi: quale variante di un asset mostrare, quale input di uno Switch, quale frame di una libreria di flash.`,
+  ex: [{ k: 'Switch › which', c: 'min(floor(random(seed, floor((frame - offset) / hold)) * count), count - 1)' }],
+  read: `random × count va da 0 a poco meno di count; floor lo rende intero: 0, 1, … count − 1. Il min con count − 1 è una sicurezza nel caso random restituisca esattamente 1. Il floor interno, come in D3, tiene la scelta per hold frame.`,
+  sym: [['count', 'quanti input o varianti ci sono'], ['min(a, b)', 'il più piccolo dei due valori']],
+  params: [SEED(), P('count', 'count · numero di input', 2, 8, 1, 4, { int: 1 }), P('hold', 'hold · frame di tenuta', 1, 20, 1, 4, { int: 1 }), P('offset', 'offset', 980, 1040, 1, 1001, { int: 1 })],
+  viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'D5', s: 'random', t: 'Noise morbido tra due limiti',
+  use: `Variazioni continue e organiche: deriva lenta di una luce, respiro di un elemento, intensità del vento.`,
+  ex: [{ k: 'qualsiasi knob', c: 'lerp(minVal, maxVal, 0.5 + 0.5 * noise((frame - offset) / period, seed + 0.37))' }],
+  read: `noise è un rumore di Perlin: cambia in modo continuo, senza scatti. (frame − offset) / period decide la velocità: in period frame percorre circa un "dente" del rumore. Restituisce valori centrati su 0; 0.5 + 0.5 × noise lo centra su 0.5 e lerp lo porta tra minVal e maxVal.`,
+  sym: [['noise(x, y, z)', 'rumore continuo centrato su 0, massimo teorico tra −1 e 1 (documentazione Foundry)'], ['seed + 0.37', `la documentazione avverte che noise vale 0 su tutte le coordinate intere. Con seed intero e frame / period intero la curva passerebbe per 0 a intervalli regolari: 0.37 è un decimale qualsiasi scelto per evitarlo`]],
+  params: [...MM(), ...WAVE(30), SEED()], viz: { type: 'plot' }, nk: 'auto',
+  note: `In pratica noise resta quasi sempre lontano da ±1, quindi la curva tocca raramente minVal e maxVal. Se ti serve tutto il range, aumenta il secondo 0.5 (es. 0.8) e chiudi con clamp.` },
+
+{ id: 'D6', s: 'random', t: 'Camera shake organico (fBm)',
+  use: `Tremolio di camera a mano, vibrazione di un veicolo, impatto: più naturale di un noise semplice perché mescola movimenti lenti e veloci.`,
+  ex: [{ k: 'translate.x', c: 'amp * fBm((frame - offset) / period, seed + 0.37, 0, octaves, 2, 0.5)' }],
+  read: `fBm somma più noise (le "ottave"): ogni ottava ha frequenza doppia della precedente (lacunarity 2) e ampiezza dimezzata (gain 0.5). La prima ottava dà la deriva lenta, le successive aggiungono tremolio sempre più fine e più debole. amp regola i pixel di spostamento.`,
+  sym: [['fBm(x, y, z, octaves, lacunarity, gain)', 'Fractional Brownian Motion: somma di octaves chiamate a noise (documentazione Foundry)'], ['2 e 0.5', `lacunarity e gain: valori convenzionali dell'fBm (raddoppio di frequenza, dimezzamento di ampiezza). Foundry indica solo lacunarity > 1 e gain < 1`], ['octaves', 'quante ottave: 1 = noise semplice, 4–6 = shake ricco']],
+  params: [P('amp', 'amp · ampiezza (px)', 0, 50, 1, 10), P('period', 'period · frame per oscillazione lenta', 4, 60, 1, 20, { int: 1 }), P('octaves', 'octaves', 1, 8, 1, 4, { int: 1 }), SEED(), P('offset', 'offset', 980, 1040, 1, 1001, { int: 1 })],
+  viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'D7', s: 'random', t: 'Camera shake 2D completo (x, y e rotazione)',
+  use: `Uno shake da mettere su un Transform: x e y devono muoversi in modo indipendente, altrimenti la camera trema in diagonale.`,
+  ex: [
+    { k: 'translate.x', c: 'amp * fBm((frame - offset) / period, seed + 0.37, 0, octaves, 2, 0.5)' },
+    { k: 'translate.y', c: 'amp * fBm((frame - offset) / period, seed + 10.37, 0, octaves, 2, 0.5)' },
+    { k: 'rotate', c: 'amp * 0.05 * fBm((frame - offset) / period, seed + 20.37, 0, octaves, 2, 0.5)' }],
+  read: `Le tre righe sono la stessa formula con un seed diverso (+0, +10, +20): leggono punti lontani del rumore e quindi si muovono in modo indipendente. La rotazione usa una frazione dell'ampiezza (0.05) perché pochi gradi di rotazione si notano già molto.`,
+  sym: [['+ 10.37, + 20.37', 'spostamenti del seed scelti come esempio: basta che siano diversi e non interi'], ['0.05', 'rapporto tra gradi di rotazione e pixel di traslazione: valore d\'esempio, regolalo a occhio']],
+  params: [P('amp', 'amp · ampiezza (px)', 0, 50, 1, 10), P('period', 'period', 4, 60, 1, 20, { int: 1 }), P('octaves', 'octaves', 1, 8, 1, 4, { int: 1 }), SEED(), P('offset', 'offset', 980, 1040, 1, 1001, { int: 1 })],
+  viz: { type: 'plot', plotAll: 1 }, nk: 'auto',
+  note: `Lo shake sposta i bordi dell'immagine: aggiungi un po' di scala (es. 1.05) o lavora in overscan.` },
+
+{ id: 'D8', s: 'random', t: 'Shake che parte e si spegne',
+  use: `Lo shake deve esserci solo durante l'esplosione o il passaggio del treno, con ingresso e uscita graduali.`,
+  ex: [{ k: 'translate.x', c: 'amp * fBm((frame - offset) / period, seed + 0.37, 0, 4, 2, 0.5) * smoothstep(f0, f1, frame) * (1 - smoothstep(f2, f3, frame))' }, { k: 'translate.y', c: 'amp * fBm((frame - offset) / period, seed + 10.37, 0, 4, 2, 0.5) * smoothstep(f0, f1, frame) * (1 - smoothstep(f2, f3, frame))' }],
+  read: `Lo shake di D6 moltiplicato per l'inviluppo a trapezio di B8: vale 0 prima di f0, cresce fino a f1, resta pieno fino a f2 e si spegne entro f3. Le due righe differiscono solo nel seed (+0.37 e +10.37), come in D7: con la stessa espressione su x e y lo shake si muoverebbe solo in diagonale.`,
+  sym: [['4', 'ottave fissate a 4 come esempio'], ['smoothstep(…) * (1 - smoothstep(…))', 'inviluppo: un "volume" che va da 0 a 1 e torna a 0']],
+  params: [P('amp', 'amp', 0, 50, 1, 15), P('period', 'period', 4, 60, 1, 10, { int: 1 }), SEED(), P('offset', 'offset', 980, 1040, 1, 1001, { int: 1 }), P('f0', 'f0', 1001, 1100, 1, 1015, { int: 1 }), P('f1', 'f1', 1001, 1100, 1, 1025, { int: 1 }), P('f2', 'f2', 1001, 1100, 1, 1050, { int: 1 }), P('f3', 'f3', 1001, 1100, 1, 1080, { int: 1 })],
+  viz: { type: 'plot', marks: ['f0', 'f1', 'f2', 'f3'] }, nk: 'auto' },
+
+{ id: 'D9', s: 'random', t: 'Flicker organico (fuoco, candela)',
+  use: `Una luce che tremola in modo naturale: fiamma, fuoco, lampada a olio. Va su gain o multiply di un Grade.`,
+  ex: [{ k: 'Grade › multiply', c: 'max(0, 1 - depth * turbulence((frame - offset) / period, seed + 0.37, 0, octaves, 2, 0.5))' }],
+  read: `turbulence è come fBm ma somma il valore assoluto di ogni noise: è sempre positiva e ha picchi netti verso l'alto. 1 − depth × turbulence parte da 1 (luce piena) e scende a tratti: sono i cali della fiamma. max(0, …) evita valori negativi.`,
+  sym: [['turbulence', 'come fBm ma con abs(noise): sempre ≥ 0 (documentazione Foundry)'], ['depth', 'quanto può calare la luce: 0.3 = cali fino a circa il 30%']],
+  params: [P('depth', 'depth · profondità dei cali', 0, 1, 0.05, 0.4), P('period', 'period', 2, 40, 1, 8, { int: 1 }), P('octaves', 'octaves', 1, 8, 1, 4, { int: 1 }), SEED(), P('offset', 'offset', 980, 1040, 1, 1001, { int: 1 })],
+  viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'D10', s: 'random', t: 'Neon guasto (spegnimenti casuali)',
+  use: `Una luce normalmente accesa che ogni tanto si spegne per un frame: neon, lampadina che sta per fulminarsi.`,
+  ex: [{ k: 'Grade › multiply', c: '1 - depth * (random(seed, frame) < prob)' }],
+  read: `random(seed, frame) < prob vale 1 in una percentuale prob dei frame (per esempio 0.1 = circa un frame su dieci) e 0 negli altri. In quei frame la luce scende di depth.`,
+  sym: [['prob', 'probabilità che in un frame avvenga lo spegnimento, da 0 a 1'], ['depth', 'quanto si spegne: 1 = buio completo']],
+  params: [P('prob', 'prob · probabilità', 0, 1, 0.01, 0.12), P('depth', 'depth', 0, 1, 0.05, 0.8), SEED()],
+  viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'D11', s: 'random', t: 'Neon guasto a raffiche',
+  use: `Più realistico di D10: lunghi periodi stabili, poi una raffica di sfarfallii, poi di nuovo stabile.`,
+  ex: [{ k: 'Grade › multiply', c: '1 - depth * (random(seed, floor(frame / hold)) < prob) * (random(seed + 1, frame) < 0.5)' }],
+  read: `Il primo random cambia solo ogni hold frame e decide se quel blocco è una raffica (con probabilità prob). Il secondo cambia a ogni frame e dentro la raffica accende o spegne a caso, metà delle volte. La luce cala solo quando entrambi valgono 1.`,
+  sym: [['0.5', 'probabilità di sfarfallio dentro la raffica: valore d\'esempio'], ['seed + 1', 'un seed diverso, così i due random non sono legati'], ['hold', 'durata di un blocco in frame']],
+  params: [P('prob', 'prob · probabilità di raffica', 0, 1, 0.05, 0.3), P('depth', 'depth', 0, 1, 0.05, 0.8), P('hold', 'hold · durata blocco', 2, 30, 1, 8, { int: 1 }), SEED()],
+  viz: { type: 'plot' }, nk: 'auto' },
+
+{ id: 'D12', s: 'random', t: 'Aggiungere tremolio a un track esistente',
+  use: `Il track è troppo pulito per l'elemento che ci attacchi (una mano tremante, un oggetto su un veicolo) e vuoi aggiungere un po' di instabilità senza rifare le chiavi.`,
+  ex: [{ k: 'translate.x · translate.y', c: 'curve + amp * noise((frame - offset) / period, seed + 0.37)' }],
+  read: `Le chiavi del track più un noise di ampiezza amp. Il movimento di base resta lo stesso, il noise ci aggiunge sopra piccole deviazioni continue.`,
+  sym: [['curve + …', 'tieni le chiavi esistenti e somma qualcosa']],
+  params: [P('amp', 'amp · ampiezza (px)', 0, 80, 1, 30), P('period', 'period', 2, 40, 1, 8, { int: 1 }), SEED(), P('offset', 'offset', 980, 1040, 1, 1001, { int: 1 })],
+  viz: { type: 'plot', base: 'track' }, nk: 'auto',
+  note: `Su translate.y usa un seed diverso (es. seed + 10), altrimenti x e y tremano insieme in diagonale.` },
+
+/* ================= E · TEMPO ================= */
+{ id: 'E1', s: 'tempo', t: 'Ritardare o anticipare un\'animazione',
+  use: `Lo stesso movimento su più elementi, ma sfasato: un'onda che passa su una fila di oggetti, un'eco.`,
+  ex: [{ k: 'knob animato', c: 'curve(frame - delay)' }],
+  read: `"Leggi le chiavi delay frame prima del frame corrente." Con delay positivo l'animazione arriva in ritardo, con delay negativo in anticipo.`,
+  sym: [['curve(frame - delay)', 'le chiavi lette a un altro frame'], ['delay', 'ritardo in frame']],
+  params: [P('delay', 'delay · ritardo (frame)', -20, 40, 1, 10, { int: 1 })],
+  viz: { type: 'plot', base: 'anim' }, nk: 'auto',
+  note: `Per ritardare un intero ramo di nodi (non un solo knob) usa il nodo TimeOffset.` },
+
+{ id: 'E2', s: 'tempo', t: 'Rallentare o accelerare un\'animazione',
+  use: `Un'animazione è giusta nella forma ma troppo veloce o troppo lenta, e non vuoi spostare le chiavi a mano.`,
+  ex: [{ k: 'knob animato', c: 'curve(start + (frame - start) * speed)' }],
+  read: `"Quanti frame sono passati da start, moltiplicati per speed, sommati a start." Con speed 0.5 al frame start + 10 legge le chiavi di start + 5: l'animazione va a metà velocità. Al frame start non cambia niente.`,
+  sym: [['speed', '1 = velocità originale, 0.5 = metà, 2 = doppia'], ['start', 'il frame che resta fermo (il punto da cui parte lo stiramento)']],
+  params: [P('start', 'start', 1001, 1050, 1, 1001, { int: 1 }), P('speed', 'speed · velocità', 0.1, 3, 0.05, 0.5)],
+  viz: { type: 'plot', base: 'anim', marks: ['start'] }, nk: 'auto' },
+
+{ id: 'E3', s: 'tempo', t: 'Invertire un\'animazione',
+  use: `Lo stesso movimento al contrario: un oggetto che entra invece di uscire, un'apertura che diventa chiusura.`,
+  ex: [{ k: 'knob animato', c: 'curve(first + last - frame)' }],
+  read: `Al frame first legge le chiavi a last, al frame last legge quelle a first: l'intervallo viene percorso al contrario.`,
+  sym: [['first, last', 'primo e ultimo frame dell\'animazione da invertire']],
+  params: [P('first', 'first', 1001, 1050, 1, 1001, { int: 1 }), P('last', 'last', 1001, 1100, 1, 1024, { int: 1 })],
+  viz: { type: 'plot', base: 'anim', marks: ['first', 'last'] }, nk: 'auto' },
+
+{ id: 'E4', s: 'tempo', t: 'Loop di un\'animazione',
+  use: `Hai animato un ciclo (una rotazione, una camminata, un lampeggio) e vuoi che si ripeta per tutta la shot.`,
+  ex: [{ k: 'knob animato', c: 'curve(frame - len * floor((frame - first) / len))' }],
+  read: `floor((frame − first) / len) conta quanti cicli interi sono passati; togliendo cicli × len frame si torna sempre dentro i primi len frame dopo first. Così le chiavi vengono rilette da capo a ogni ciclo.`,
+  sym: [['len', 'durata del ciclo in frame'], ['first', 'primo frame del ciclo animato']],
+  params: [P('first', 'first', 1001, 1050, 1, 1001, { int: 1 }), P('len', 'len · durata ciclo', 4, 60, 1, 24, { int: 1 })],
+  viz: { type: 'plot', base: 'anim' }, nk: 'auto',
+  note: `Se l'ultimo frame del ciclo è uguale al primo, nel loop vedrai un frame ripetuto: anima il ciclo in modo che il frame first + len sia quello che seguirebbe naturalmente.` },
+
+{ id: 'E5', s: 'tempo', t: 'Ping-pong (avanti e indietro)',
+  use: `Un'animazione che va e torna senza scatti: un pendolo, una porta che si apre e chiude, un respiro.`,
+  ex: [{ k: 'knob animato', c: 'curve(first + len - abs(len - ((frame - first) - 2 * len * floor((frame - first) / (2 * len)))))' }],
+  read: `La parte interna è come il loop di E4 ma con ciclo lungo 2 × len: va da 0 a 2 × len. len − abs(len − quello) sale da 0 a len e poi ridiscende a 0 (un'onda triangolare, come C4). Sommato a first, legge le chiavi in avanti e poi all'indietro.`,
+  sym: [['2 * len', 'un andata e ritorno dura il doppio dell\'animazione']],
+  params: [P('first', 'first', 1001, 1050, 1, 1001, { int: 1 }), P('len', 'len · durata andata', 4, 60, 1, 24, { int: 1 })],
+  viz: { type: 'plot', base: 'anim' }, nk: 'auto' },
+
+{ id: 'E6', s: 'tempo', t: 'Tenere ogni valore per N frame (animazione a passo due)',
+  use: `Stile stop-motion o animazione "a passo due": il movimento resta, ma aggiornato solo ogni N frame.`,
+  ex: [{ k: 'knob animato', c: 'curve(first + hold * floor((frame - first) / hold))' }],
+  read: `Il frame viene arrotondato per difetto al multiplo di hold più vicino (contando da first). Per hold frame consecutivi si legge lo stesso frame, poi si salta avanti di hold.`,
+  sym: [['hold', '2 = passo due (12 disegni al secondo a 24 fps), 3 = passo tre']],
+  params: [P('first', 'first', 1001, 1050, 1, 1001, { int: 1 }), P('hold', 'hold', 1, 12, 1, 4, { int: 1 })],
+  viz: { type: 'plot', base: 'track' }, nk: 'auto' },
+
+{ id: 'E7', s: 'tempo', t: 'Congelare prima e dopo un intervallo',
+  use: `Vuoi l'animazione solo tra a e b: prima resta ferma al valore di a, dopo resta ferma al valore di b.`,
+  ex: [{ k: 'knob animato', c: 'curve(clamp(frame, a, b))' }, { k: 'tenere un solo frame', c: 'curve(holdFrame)' }],
+  read: `clamp tiene il frame letto dentro a–b: prima di a legge sempre a, dopo b legge sempre b. curve(holdFrame) legge sempre lo stesso frame, come un FrameHold su un singolo knob.`,
+  sym: [['clamp(frame, a, b)', 'il frame corrente limitato tra a e b']],
+  params: [P('a', 'a', 1001, 1100, 1, 1020, { int: 1 }), P('b', 'b', 1001, 1100, 1, 1070, { int: 1 }), P('holdFrame', 'holdFrame', 1001, 1100, 1, 1050, { int: 1 })],
+  viz: { type: 'plot', base: 'track', marks: ['a', 'b'] }, nk: 'auto' },
+
+{ id: 'E8', s: 'tempo', t: 'Progresso della shot da 0 a 1',
+  use: `Un valore che cresce in modo uniforme dall'inizio alla fine della shot, qualunque sia la sua durata: un drift lento, uno zoom digitale, un timer.`,
+  ex: [{ k: 'qualsiasi knob', c: '(frame - root.first_frame) / (root.last_frame - root.first_frame)' }],
+  read: `Frame passati dall'inizio della shot divisi per la durata totale: 0 al primo frame, 1 all'ultimo. Si adatta da solo se cambi il frame range nelle Project Settings.`,
+  sym: [['root.first_frame', 'primo frame del progetto (Project Settings)'], ['root.last_frame', 'ultimo frame del progetto']],
+  params: [P('first', 'root.first_frame', 1001, 1020, 1, 1001, { int: 1 }), P('last', 'root.last_frame', 1040, 1100, 1, 1100, { int: 1 })],
+  viz: { type: 'plot', env: 'root' }, nk: 'auto',
+  note: `Combinalo con B1: lerp(1, 1.1, (frame - root.first_frame) / (root.last_frame - root.first_frame)) è uno zoom digitale lento del 10% sulla durata della shot.` },
+
+{ id: 'E9', s: 'tempo', t: 'Plate a passo due (knob frame della Read)',
+  use: `Rallentare o "scattare" una plate intera invece di un knob: si cambia quale frame viene letto dal disco.`,
+  ex: [{ k: 'Read › frame (modo expression)', c: 'first + hold * floor((frame - first) / hold)' }, { k: 'Read › frame, metà velocità', c: 'first + floor((frame - first) / 2)' }],
+  read: `Come E6, ma sul numero di frame letto dalla Read invece che su una curva. La seconda riga legge ogni frame della plate due volte: metà velocità senza interpolazione.`,
+  sym: [['frame (Read)', `il knob frame della Read in modalità expression decide quale file viene letto al frame corrente`]],
+  params: [P('first', 'first', 1001, 1050, 1, 1001, { int: 1 }), P('hold', 'hold', 1, 8, 1, 2, { int: 1 })],
+  viz: { type: 'plot', plotAll: 1 }, nk: 'auto',
+  note: `Per rallentamenti con interpolazione usa Kronos o OFlow: questa espressione ripete frame interi.` },
+
+/* ================= F · LOGICA E TCL ================= */
+{ id: 'F1', s: 'logica', t: 'Collegare knob tra nodi',
+  use: `Un valore deve seguirne un altro: lo stesso blur su due rami, un knob di un Group che pilota un nodo interno.`,
+  ex: [
+    { k: 'nello stesso livello', c: 'SOURCE_NODE.size' },
+    { k: 'da dentro un Group verso fuori', c: 'parent.SOURCE_NODE.size' },
+    { k: 'da un nodo interno al knob del Group', c: 'parent.size' },
+    { k: 'impostazioni di progetto', c: 'root.first_frame' }],
+  read: `NomeNodo.nomeKnob legge un knob di un altro nodo. parent sale di un livello: da dentro un Group, parent.size è il knob size del Group stesso, parent.SOURCE_NODE è un nodo accanto al Group. root sono le Project Settings.`,
+  sym: [['SOURCE_NODE.size', 'knob size del nodo SOURCE_NODE'], ['parent', 'il livello che contiene il nodo (il Group, o lo script)'], ['root', 'il nodo di progetto (Project Settings)']],
+  viz: { type: 'example', rows: [['SOURCE_NODE.size con SOURCE_NODE a 12', '12'], ['parent.size dentro un Group con size 5', '5'], ['root.first_frame con progetto 1001–1100', '1001']] }, nk: null,
+  note: `Trascinare un knob su un altro tenendo premuto Ctrl crea lo stesso link senza scriverlo.` },
+
+{ id: 'F2', s: 'logica', t: 'Centro del formato',
+  use: `Mettere il pivot di un Transform o il centro di un Radial esattamente al centro dell'immagine, qualunque sia il formato.`,
+  ex: [{ k: 'center.x', c: 'width / 2' }, { k: 'center.y', c: 'height / 2' }, { k: 'dal formato di un altro nodo', c: 'SOURCE_READ.width / 2' }],
+  read: `width e height sono le dimensioni in pixel del formato del nodo; la metà di ciascuna è il centro.`,
+  sym: [['width, height', 'larghezza e altezza del formato del nodo (documentazione Foundry)'], ['SOURCE_READ.width', 'larghezza del formato di SOURCE_READ']],
+  viz: { type: 'example', rows: [['HD 1920 × 1080', 'center = 960, 540'], ['UHD 3840 × 2160', 'center = 1920, 1080'], ['2K DCI 2048 × 1080', 'center = 1024, 540']] }, nk: 'F2' },
+
+{ id: 'F3', s: 'logica', t: 'Adattare un elemento al formato',
+  use: `Un elemento arriva in un altro formato (un'immagine 4K in uno script HD) e va scalato per riempire la larghezza.`,
+  ex: [{ k: 'Transform › scale', c: 'width / SOURCE_READ.width' }, { k: 'riempire in altezza', c: 'height / SOURCE_READ.height' }],
+  read: `"Larghezza del formato di lavoro divisa per la larghezza dell'elemento": il fattore che porta l'elemento alla stessa larghezza.`,
+  sym: [['width', 'del nodo stesso (il formato su cui lavori)'], ['SOURCE_READ.width', 'dell\'elemento da adattare']],
+  viz: { type: 'example', rows: [['elemento 3840 px, formato 1920 px', 'scale = 0.5'], ['elemento 1280 px, formato 1920 px', 'scale = 1.5']] }, nk: 'F3',
+  note: `Per scalare attorno al centro, metti anche center a width / 2 e height / 2 (F2). Per un cambio di formato completo il nodo Reformat resta la scelta più semplice.` },
+
+{ id: 'F4', s: 'logica', t: 'Condizione "se… altrimenti" senza ternario',
+  use: `Un valore deve essere A prima di un frame e B dopo, o dipendere da un checkbox: si scrive senza l'operatore ?:.`,
+  ex: [{ k: 'qualsiasi knob', c: '(frame < f0) * valA + (frame >= f0) * valB' }],
+  read: `Ogni confronto vale 1 se vero e 0 se falso. Prima di f0 il primo termine vale valA e il secondo 0; da f0 in poi il contrario. Una sola delle due condizioni è vera alla volta, quindi la somma restituisce sempre uno solo dei due valori.`,
+  sym: [['(frame < f0)', '1 prima di f0, 0 dopo'], ['(frame >= f0)', 'il contrario: 0 prima di f0, 1 dopo']],
+  params: [P('f0', 'f0', 1001, 1100, 1, 1050, { int: 1 }), P('valA', 'valA', -10, 10, 0.5, 2), P('valB', 'valB', -10, 10, 0.5, 8)],
+  viz: { type: 'plot', marks: ['f0'] }, nk: 'auto',
+  note: `Nuke accetta anche frame < f0 ? valA : valB. In questa pagina si usa la moltiplicazione per convenzione: è più facile da incorporare in stringhe e codice generato.` },
+
+{ id: 'F5', s: 'logica', t: 'Frame specifici e più intervalli',
+  use: `Un nodo (una patch, un fix) deve agire solo su alcuni frame precisi o su più finestre separate.`,
+  ex: [{ k: 'frame singoli', c: 'equal(frame, 1012, 1013, 1047)' }, { k: 'più finestre', c: 'inrange(frame, 1001, 1010, 1050, 1060)' }],
+  read: `equal vale 1 se il frame è uguale a uno qualsiasi dei numeri elencati. inrange accetta coppie inizio–fine: qui vale 1 tra 1001 e 1010 e tra 1050 e 1060.`,
+  sym: [['equal(a, x1, x2, …)', '1 se a è uguale ad almeno uno degli altri valori'], ['inrange(a, i1, f1, i2, f2, …)', '1 se a cade in almeno una delle finestre']],
+  viz: { type: 'plot', plotAll: 1 }, nk: 'auto',
+  note: `Sul knob disable usa 1 - equal(…) per accendere il nodo solo su quei frame. I numeri dei frame sono esempi: sostituiscili con i tuoi.` },
+
+{ id: 'F6', s: 'logica', t: 'E, O, NON tra checkbox',
+  use: `Combinare più interruttori: un effetto attivo solo se due checkbox sono accese, o se almeno una lo è.`,
+  ex: [{ k: 'E (entrambi)', c: 'a * b' }, { k: 'O (almeno uno)', c: 'max(a, b)' }, { k: 'NON', c: '1 - a' }, { k: 'O esclusivo (solo uno)', c: 'abs(a - b)' }],
+  read: `Con valori 0 e 1: la moltiplicazione dà 1 solo se entrambi sono 1; il massimo dà 1 se almeno uno è 1; 1 − a scambia 0 e 1; abs(a − b) dà 1 solo se sono diversi.`,
+  sym: [['a, b', 'due checkbox (in un altro nodo saranno link, es. SOURCE_NODE.useBlur)']],
+  params: [P('a', 'a', 0, 1, 1, 1, { bool: 1 }), P('b', 'b', 0, 1, 1, 0, { bool: 1 })],
+  viz: { type: 'logic' }, nk: 'auto' },
+
+{ id: 'F7', s: 'logica', t: 'Leggero in interfaccia, pieno in render ($gui)',
+  use: `Nodi pesanti (motion blur, defocus, campionamenti alti) spenti o ridotti mentre lavori, attivi solo quando renderizzi in farm o da riga di comando.`,
+  ex: [{ k: 'disable', c: '$gui' }, { k: 'samples', c: '$gui * 1 + (1 - $gui) * 16' }],
+  read: `$gui vale 1 quando Nuke ha l'interfaccia aperta e 0 quando renderizza senza (farm, riga di comando). Sul disable: in interfaccia il nodo è spento, in render è acceso. Sui samples: 1 in interfaccia, 16 in render, scritto con la moltiplicazione invece del ternario.`,
+  sym: [['$gui', 'variabile TCL: 1 con interfaccia, 0 senza'], ['16', 'numero di campioni scelto come esempio per il render finale']],
+  viz: { type: 'gui' }, nk: 'F7',
+  note: `Attenzione: un render dall'interfaccia (F7 / Render in Nuke) ha $gui = 1, quindi vedrà la versione leggera. Colora e annota questi nodi, perché lo script aperto non mostra quello che uscirà dalla farm.` },
+
+{ id: 'F8', s: 'logica', t: 'Label che mostrano i valori',
+  use: `Leggere a colpo d'occhio nel Node Graph i parametri importanti: il ref frame, la dimensione del blur, l'input attivo di uno Switch.`,
+  ex: [{ k: 'label (tab Node)', c: 'size [value size]' }, { k: 'label', c: 'ref [value ref]' }, { k: 'label di uno Switch', c: 'input [value which]' }],
+  read: `Nei campi di testo il TCL va tra parentesi quadre: [value size] viene sostituito dal valore attuale del knob size del nodo. Il testo fuori dalle parentesi resta com'è.`,
+  sym: [['[ … ]', 'esegue il comando TCL e lo sostituisce con il risultato'], ['value', 'comando TCL che restituisce il valore di un knob']],
+  viz: { type: 'example', rows: [['size [value size] su un Blur con size 12', 'size 12'], ['input [value which] su uno Switch su 2', 'input 2']] }, nk: 'F8' },
+
+{ id: 'F9', s: 'logica', t: 'Nome del file sorgente',
+  use: `Mostrare in un Text o in una label il nome della plate in cima al ramo, senza cartelle.`,
+  ex: [{ k: 'Text › message · label', c: '[file tail [value [topnode].file]]' }],
+  read: `[topnode] trova il nodo più in alto del ramo (di solito la Read). [value …file] ne legge il percorso. [file tail …] tiene solo l'ultima parte, il nome del file.`,
+  sym: [['topnode', 'comando Nuke: il nodo più a monte collegato all\'input'], ['file tail', 'comando TCL: l\'ultima parte di un percorso']],
+  viz: { type: 'tcl', inputs: [{ id: 'file', l: 'file della Read', v: 'Z:/proj/GLRB/GLRB_022_010/plates/GLRB_022_010_plate_v002.%04d.exr' }], sim: 'tail' }, nk: 'F9' },
+
+{ id: 'F10', s: 'logica', t: 'Nome della plate senza numerazione ed estensione',
+  use: `Ti serve solo il nome "pulito" della sequenza, per titoli, slate o nomi di output.`,
+  ex: [{ k: 'Text › message', c: '[lindex [split [file tail [value [topnode].file]] .] 0]' }, { k: 'senza solo l\'estensione', c: '[file rootname [file tail [value [topnode].file]]]' }],
+  read: `split … . spezza il nome a ogni punto e restituisce una lista; lindex … 0 ne prende il primo pezzo, cioè tutto quello che c'è prima del primo punto. file rootname invece toglie solo l'ultima estensione.`,
+  sym: [['split testo .', 'divide il testo a ogni punto'], ['lindex lista 0', 'primo elemento di una lista (si conta da 0)'], ['file rootname', 'il percorso senza l\'ultima estensione']],
+  viz: { type: 'tcl', inputs: [{ id: 'file', l: 'file della Read', v: 'Z:/proj/GLRB/GLRB_022_010/plates/GLRB_022_010_plate_v002.%04d.exr' }], sim: 'clean' }, nk: 'F10',
+  note: `Il primo metodo si ferma al primo punto: se il nome contiene altri punti prima della numerazione, usa il secondo.` },
+
+{ id: 'F11', s: 'logica', t: 'Percorso di render accanto allo script',
+  use: `Il Write deve scrivere in una cartella render vicina allo script, con lo stesso nome dello script, senza riscrivere il percorso a ogni versione.`,
+  ex: [{ k: 'Write › file', c: '[file dirname [value root.name]]/render/[file rootname [file tail [value root.name]]].%04d.exr' }],
+  read: `[value root.name] è il percorso completo dello script salvato. file dirname tiene la cartella, file tail il nome del file, file rootname gli toglie .nk. Il resto è testo fisso: la sottocartella render e la numerazione a 4 cifre.`,
+  sym: [['root.name', 'percorso dello script .nk corrente'], ['file dirname', 'la cartella che contiene un file'], ['%04d', 'numero di frame a 4 cifre con zeri davanti (1001, 0012…)']],
+  viz: { type: 'tcl', inputs: [{ id: 'root', l: 'percorso dello script', v: 'Z:/proj/GLRB/GLRB_022_010/comp/GLRB_022_010_comp_v014.nk' }], sim: 'render' }, nk: 'F11',
+  note: `Lo script deve essere salvato, altrimenti root.name è vuoto. Se la cartella render non esiste, attiva nel Write la casella create directories.` },
+
+{ id: 'F12', s: 'logica', t: 'Numero di versione dal nome dello script',
+  use: `Scrivere la versione (v014) in uno slate, in un burn-in o nel nome di un output.`,
+  ex: [{ k: 'Text › message · label', c: '[lindex [regexp -inline {v[0-9]+} [file tail [value root.name]]] 0]' }],
+  read: `regexp cerca nel nome dello script la prima "v" seguita da una o più cifre. -inline restituisce il testo trovato come lista; lindex … 0 ne prende il primo elemento.`,
+  sym: [['regexp', 'cerca un pattern in un testo'], ['{v[0-9]+}', 'pattern: la lettera v seguita da una o più cifre; le graffe evitano che il TCL interpreti le quadre'], ['-inline', 'restituisci il testo trovato invece di 1/0']],
+  viz: { type: 'tcl', inputs: [{ id: 'root', l: 'percorso dello script', v: 'Z:/proj/GLRB/GLRB_022_010/comp/GLRB_022_010_comp_v014.nk' }], sim: 'version' }, nk: 'F12',
+  note: `Se il nome contiene altre "v" seguite da cifre prima della versione (es. un nome shot che inizia per v), rendi il pattern più preciso: {_v[0-9]+} cerca solo la v preceduta da un underscore.` },
+
+{ id: 'F13', s: 'logica', t: 'Burn-in con nome, frame e timecode',
+  use: `Uno slate o un burn-in per le review: nome dello script, numero di frame a 4 cifre e timecode della plate.`,
+  ex: [{ k: 'Text › message', c: '[file rootname [file tail [value root.name]]]  [format %04d [frame]]  [metadata input/timecode]' }],
+  read: `Tre comandi separati da spazi: il nome dello script senza .nk, il frame corrente formattato a 4 cifre, e il valore del metadata input/timecode che arriva dal ramo.`,
+  sym: [['[frame]', 'il frame corrente'], ['format %04d', 'formatta un numero a 4 cifre con zeri davanti'], ['metadata input/timecode', 'legge la chiave timecode dai metadata in ingresso (se la camera o la Read la fornisce)']],
+  viz: { type: 'tcl', inputs: [{ id: 'root', l: 'percorso dello script', v: 'Z:/proj/GLRB/GLRB_022_010/comp/GLRB_022_010_comp_v014.nk' }, { id: 'tc', l: 'timecode (dal metadata)', v: '14:22:31:08' }], frame: 1, sim: 'burn' }, nk: 'F13' },
+
+{ id: 'F14', s: 'logica', t: 'Metadata in un knob numerico',
+  use: `Usare un dato della camera o del render (focale, frame originale, esposizione) direttamente come valore di un knob.`,
+  ex: [{ k: 'qualsiasi knob (espressione)', c: '[metadata input/frame]' }, { k: 'elenco delle chiavi (Text)', c: '[metadata]' }],
+  read: `Anche in un knob numerico le parentesi quadre eseguono TCL: [metadata chiave] viene sostituito dal valore di quella chiave. [metadata] da solo, in un Text, elenca tutte le chiavi disponibili.`,
+  sym: [['input/frame', 'chiave che indica il frame letto dalla Read: esempio sicuro, presente nelle Read'], ['chiavi exr/…', 'focale, ISO e simili hanno nomi che cambiano con camera e renderer: cercale con [metadata] o con il nodo ViewMetaData']],
+  viz: { type: 'example', rows: [['[metadata input/frame] su una Read che legge il frame 1042', '1042'], ['[metadata] in un Text', 'elenco di tutte le chiavi']] }, nk: 'F14' },
+
+{ id: 'F15', s: 'logica', t: 'Utente, data e variabili d\'ambiente',
+  use: `Slate e note tecniche: chi ha fatto il render e quando, o un percorso preso da una variabile della pipeline.`,
+  ex: [{ k: 'Text › message', c: '$env(USERNAME)  [date %d/%m/%Y %H:%M]' }],
+  read: `$env(NOME) legge la variabile d'ambiente NOME del sistema; USERNAME su Windows è l'utente collegato. [date …] scrive la data e l'ora correnti nel formato indicato.`,
+  sym: [['$env(USERNAME)', 'variabile d\'ambiente di Windows con il nome utente (su Linux e macOS si chiama USER). $env è l\'array TCL delle variabili d\'ambiente (Nuke TCL reference)'], ['%d/%m/%Y %H:%M', 'giorno/mese/anno ore:minuti (codici documentati da Foundry per il nodo Text)']],
+  viz: { type: 'example', rows: [['utente gg il 24 ottobre 2026 alle 15:30', 'gg  24/10/2026 15:30']] }, nk: 'F15' },
+
+{ id: 'F16', s: 'logica', t: 'Python dentro un campo TCL (quando serve)',
+  use: `Quando il TCL non ha il comando che ti serve, per esempio contare i nodi di un certo tipo nello script.`,
+  ex: [{ k: 'Text › message · label', c: "[python {len(nuke.allNodes('Read'))}]" }],
+  read: `[python {…}] esegue una riga di Python e scrive il risultato. Le graffe proteggono il codice dal TCL; dentro si usano gli apici singoli.`,
+  sym: [['python {…}', 'esegue una riga di Python (per più righe serve python -exec)'], ["nuke.allNodes('Read')", 'lista di tutti i nodi Read al livello corrente'], ['len', 'quanti elementi ci sono nella lista']],
+  viz: { type: 'example', rows: [['script con 3 Read', '3']] }, nk: 'F16',
+  note: `Il Python nelle label viene rieseguito spesso dall'interfaccia: tienilo leggero.` },
+
+{ id: 'F17', s: 'logica', t: 'Numero di frame dall\'inizio della shot',
+  use: `Mostrare "frame 1, 2, 3…" invece del frame assoluto (1001, 1002…), per esempio in un burn-in per il cliente.`,
+  ex: [{ k: 'Text › message', c: '[expr [frame] - [value root.first_frame] + 1]' }],
+  read: `expr esegue un calcolo TCL: frame corrente meno primo frame del progetto, più 1 perché il conteggio parta da 1 e non da 0.`,
+  sym: [['expr', 'comando TCL che calcola un\'espressione numerica'], ['+ 1', 'per contare da 1 invece che da 0']],
+  viz: { type: 'tcl', inputs: [{ id: 'first', l: 'root.first_frame', v: '1001' }], frame: 1, sim: 'count' }, nk: 'F17' },
+
+/* ================= G · PIXEL ================= */
+{ id: 'G1', s: 'pixel', t: 'Gradiente orizzontale e verticale',
+  use: `Rampe di base per maschere, per mescolare due correzioni lungo l'inquadratura, per controllare un STMap.`,
+  ex: [{ k: 'orizzontale (expr0, 1, 2)', c: 'x / width' }, { k: 'verticale', c: 'y / height' }],
+  read: `x / width vale 0 sul bordo sinistro e quasi 1 sul destro. y / height vale 0 in basso e quasi 1 in alto, perché in Nuke l'origine è in basso a sinistra.`,
+  sym: [['x, y', 'coordinate del pixel che si sta calcolando'], ['width, height', 'dimensioni del formato']],
+  viz: { type: 'pixel', mode: 'gray' }, nk: 'pix' },
+
+{ id: 'G2', s: 'pixel', t: 'Gradiente radiale',
+  use: `Una macchia di luce, una maschera circolare con caduta lineare.`,
+  ex: [{ k: 'expr0, 1, 2', c: 'clamp(1 - hypot(x - width / 2, y - height / 2) / radius)' }],
+  read: `hypot calcola la distanza del pixel dal centro dell'immagine. Divisa per radius vale 0 al centro e 1 sul bordo del cerchio; 1 − quel valore è 1 al centro e 0 sul bordo; clamp elimina i negativi fuori dal cerchio.`,
+  sym: [['hypot(x - cx, y - cy)', 'distanza del pixel dal punto (cx, cy)'], ['radius', 'raggio in pixel']],
+  params: [P('radius', 'radius · raggio (px)', 50, 1500, 10, 600)],
+  viz: { type: 'pixel', mode: 'gray' }, nk: 'pix' },
+
+{ id: 'G3', s: 'pixel', t: 'Vignetta morbida',
+  use: `Una vignetta con zona centrale piena e caduta dolce, da usare come maschera su un Grade.`,
+  ex: [{ k: 'expr0, 1, 2', c: '1 - smoothstep(inner, outer, hypot(x - width / 2, y - height / 2))' }],
+  read: `Entro la distanza inner dal centro vale 1, oltre outer vale 0, in mezzo scende con la curva a S di smoothstep (B5).`,
+  sym: [['inner', 'raggio della zona piena'], ['outer', 'raggio dove la vignetta arriva a 0']],
+  params: [P('inner', 'inner (px)', 0, 1200, 10, 400), P('outer', 'outer (px)', 100, 2000, 10, 1100)],
+  viz: { type: 'pixel', mode: 'gray' }, nk: 'pix' },
+
+{ id: 'G4', s: 'pixel', t: 'STMap identità',
+  use: `Il punto di partenza per qualsiasi distorsione: un STMap che non sposta niente, da deformare o da confrontare.`,
+  ex: [{ k: 'expr0 (rosso)', c: '(x + 0.5) / width' }, { k: 'expr1 (verde)', c: '(y + 0.5) / height' }],
+  read: `Rosso = posizione orizzontale normalizzata, verde = posizione verticale normalizzata. Il nodo STMap legge in ogni pixel dove andare a prendere il colore: con questa mappa ogni pixel prende sé stesso.`,
+  sym: [['+ 0.5', `il centro del pixel: il pixel x occupa lo spazio da x a x + 1 e Nuke campiona al suo centro. Senza 0.5 l'immagine si sposterebbe di mezzo pixel`]],
+  viz: { type: 'pixel', mode: 'rgb', map: [0, 1, null] }, nk: 'pix',
+  note: `Scrivi e rileggi gli STMap in colorspace Raw / Utility - Raw: una conversione OCIO sul Write o sulla Read altera i valori e quindi la distorsione.` },
+
+{ id: 'G5', s: 'pixel', t: 'Scacchiera',
+  use: `Un pattern di prova per controllare distorsioni, STMap, filtri e trasformazioni.`,
+  ex: [{ k: 'expr0, 1, 2', c: 'fmod(floor(x / size) + floor(y / size), 2)' }],
+  read: `floor(x / size) dice in quale colonna di caselle cade il pixel, floor(y / size) in quale riga. La somma è pari o dispari alternandosi come su una scacchiera; fmod(…, 2) restituisce 0 per pari e 1 per dispari.`,
+  sym: [['size', 'lato della casella in pixel'], ['fmod(n, 2)', 'resto della divisione per 2: 0 se pari, 1 se dispari']],
+  params: [P('size', 'size · casella (px)', 20, 400, 10, 120)],
+  viz: { type: 'pixel', mode: 'gray' }, nk: 'pix',
+  note: `Il nodo CheckerBoard fa lo stesso con più opzioni; l'espressione è utile dentro Group o BlinkScript da costruire a mano.` },
+
+{ id: 'G6', s: 'pixel', t: 'Griglia di linee',
+  use: `Una griglia sottile sovrapponibile per controllare allineamenti e deformazioni.`,
+  ex: [{ k: 'expr0, 1, 2', c: 'max(x - size * floor(x / size) < thick, y - size * floor(y / size) < thick)' }],
+  read: `x − size × floor(x / size) è la distanza del pixel dall'ultima linea verticale (da 0 a size). Se è minore di thick il pixel è su una linea. Lo stesso per y. max fa da "oppure" (F6): basta essere su una delle due linee.`,
+  sym: [['thick', 'spessore della linea in pixel']],
+  params: [P('size', 'size · passo (px)', 40, 400, 10, 160), P('thick', 'thick · spessore (px)', 1, 20, 1, 4)],
+  viz: { type: 'pixel', mode: 'gray' }, nk: 'pix' },
+
+{ id: 'G7', s: 'pixel', t: 'Rumore per pixel (grana)',
+  use: `Una grana grezza per test, o per sporcare un elemento CG troppo pulito.`,
+  ex: [{ k: 'expr0, 1, 2', c: 'random(x, y, frame)' }],
+  read: `Un valore casuale per ogni pixel, diverso a ogni frame perché il frame è il terzo argomento. Stesso pixel e stesso frame danno sempre lo stesso valore.`,
+  sym: [['random(x, y, frame)', 'valore 0–1 che dipende da posizione e frame']],
+  params: [P('frame', 'frame', 1001, 1010, 1, 1001, { int: 1 })],
+  viz: { type: 'pixel', mode: 'gray', lowres: 1 }, nk: 'pix',
+  note: `Per una grana fotografica credibile usa Grain o DasGrain: questa è utile come segnale di test o per variazioni casuali per pixel.` },
+
+{ id: 'G8', s: 'pixel', t: 'Noise spaziale morbido',
+  use: `Una texture di variazione morbida (nuvole, macchie, sporco) che si può far evolvere nel tempo.`,
+  ex: [{ k: 'expr0, 1, 2', c: '0.5 + 0.5 * noise(x / scale, y / scale, frame / speed)' }],
+  read: `noise riceve la posizione del pixel divisa per scale (più grande = macchie più grandi) e il frame diviso per speed come terza coordinata: avanzando nei frame si attraversa il rumore e la texture evolve.`,
+  sym: [['scale', 'dimensione indicativa delle macchie in pixel'], ['speed', 'frame necessari per un cambiamento completo']],
+  params: [P('scale', 'scale (px)', 20, 600, 10, 200), P('speed', 'speed (frame)', 2, 100, 1, 20), P('frame', 'frame', 1001, 1100, 1, 1001, { int: 1 })],
+  viz: { type: 'pixel', mode: 'gray' }, nk: 'pix',
+  note: `Il nodo Noise è più veloce e ha già fBm e turbulence. L'espressione serve quando il rumore deve dipendere da altri canali (es. posizione da un P pass).` },
+
+{ id: 'G9', s: 'pixel', t: 'Luminanza',
+  use: `Ricavare la luminanza per maschere, keyer di luminanza o per misurare l'esposizione.`,
+  ex: [{ k: 'Rec.709 / sRGB lineare', c: '0.2126 * r + 0.7152 * g + 0.0722 * b' }, { k: 'ACEScg', c: '0.2722287 * r + 0.6740818 * g + 0.0536895 * b' }],
+  read: `Media pesata dei tre canali: il verde pesa di più perché l'occhio è più sensibile al verde. I pesi dipendono dai primari dello spazio colore in cui lavori.`,
+  sym: [['0.2126, 0.7152, 0.0722', 'coefficienti dello standard ITU-R BT.709, validi per Rec.709 e sRGB lineare'], ['0.2722287, 0.6740818, 0.0536895', 'riga Y della matrice AP1 → XYZ di ACES (Academy, ACEScg)']],
+  viz: { type: 'swatch', inputs: [0.25, 0.6, 0.3], outs: [{ l: 'Rec.709', kind: 'gray', row: 0 }, { l: 'ACEScg', kind: 'gray', row: 1 }] }, nk: 'pix',
+  note: `Usa i coefficienti dello spazio di lavoro dello script: in un progetto ACEScg quelli Rec.709 danno una luminanza leggermente sbagliata.` },
+
+{ id: 'G10', s: 'pixel', t: 'Despill verde',
+  use: `Togliere la contaminazione verde da un green screen sui bordi e sulla pelle.`,
+  ex: [{ k: 'expr1 (verde), media', c: 'min(g, (r + b) / 2)' }, { k: 'expr1 (verde), più forte', c: 'min(g, max(r, b))' }],
+  read: `Se il verde supera la media di rosso e blu (o il maggiore dei due), viene abbassato a quel valore; altrimenti resta com'è. Il rosso e il blu non cambiano. Per il blue screen scambia g e b.`,
+  sym: [['min(g, limite)', 'tiene il verde se è sotto il limite, altrimenti lo porta al limite']],
+  viz: { type: 'swatch', inputs: [0.35, 0.65, 0.3], outs: [{ l: 'media', kind: 'g', row: 0 }, { l: 'max(r, b)', kind: 'g', row: 1 }] }, nk: 'pix',
+  note: `Il despill cambia il colore: di solito si recupera la luminanza persa riaggiungendo la differenza come luce (es. la differenza tra prima e dopo, moltiplicata per un colore dell'ambiente).` },
+
+{ id: 'G11', s: 'pixel', uk: ['lum'], t: 'Saturazione con variabile temporanea',
+  use: `Regolare la saturazione rispetto alla luminanza giusta per lo spazio di lavoro, e imparare a usare le variabili temporanee del nodo Expression.`,
+  ex: [{ k: 'temp_name0 = lum, temp_expr0', c: '0.2126 * r + 0.7152 * g + 0.0722 * b' }, { k: 'expr0', c: 'lerp(lum, r, sat)' }, { k: 'expr1', c: 'lerp(lum, g, sat)' }, { k: 'expr2', c: 'lerp(lum, b, sat)' }],
+  read: `La variabile temporanea lum calcola la luminanza una volta per pixel. Ogni canale viene poi interpolato tra lum (grigio) e il suo valore: sat 0 = bianco e nero, 1 = invariato, oltre 1 = più saturo.`,
+  sym: [['temp_name0 / temp_expr0', 'nome e formula di una variabile temporanea del nodo Expression, riutilizzabile nelle righe expr'], ['sat', 'saturazione: 0 grigio, 1 originale']],
+  params: [P('sat', 'sat · saturazione', 0, 2, 0.05, 0.5)],
+  viz: { type: 'swatch', inputs: [0.7, 0.35, 0.2], temps: [{ n: 'lum', row: 0 }], outs: [{ l: 'risultato', kind: 'rgb', rows: [1, 2, 3] }] }, nk: 'pix' },
+
+{ id: 'G12', s: 'pixel', t: 'Maschera per fascia di profondità',
+  use: `Isolare gli oggetti tra due distanze dalla camera usando il canale depth: per un grade di atmosfera, un defocus selettivo, una nebbia.`,
+  ex: [{ k: 'expr3 (alpha)', c: 'smoothstep(near, near + soft, depth.Z) * (1 - smoothstep(far, far + soft, depth.Z))' }],
+  read: `Lo stesso trapezio di B8, ma sulla profondità invece che sul frame: l'alpha sale da 0 a 1 tra near e near + soft, resta 1 fino a far e scende a 0 entro far + soft.`,
+  sym: [['depth.Z', 'canale Z del layer depth'], ['near, far', 'inizio e fine della fascia, nelle unità del depth del tuo render'], ['soft', 'larghezza della sfumatura ai bordi']],
+  params: [P('near', 'near', 0, 40, 0.5, 8), P('far', 'far', 5, 60, 0.5, 25), P('soft', 'soft', 0.1, 10, 0.1, 3)],
+  viz: { type: 'plot', axis: { v: 'Zval', from: 0, to: 50, label: 'depth.Z' }, env: 'depth' }, nk: 'pix',
+  note: `Controlla come è codificato il tuo depth: alcuni renderer scrivono la distanza, altri 1/distanza. Con 1/Z near e far si invertono.` }
+];
+
+/* ===== Libreria che imita le funzioni delle espressioni Nuke (solo per le anteprime) ===== */
+const NL = (() => {
+  // Perlin "improved noise" 3D con permutazione deterministica
+  const perm = new Uint8Array(512);
+  (() => { const p = []; for (let i = 0; i < 256; i++) p.push(i); let s = 1337;
+    for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; }
+    for (let i = 0; i < 512; i++) perm[i] = p[i & 255]; })();
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+  const lrp = (t, a, b) => a + t * (b - a);
+  const grad = (h, x, y, z) => { h &= 15; const u = h < 8 ? x : y, v = h < 4 ? y : (h === 12 || h === 14 ? x : z); return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); };
+  function noise(x, y, z) {
+    y = y || 0; z = z || 0;
+    let X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z);
+    x -= X; y -= Y; z -= Z; X &= 255; Y &= 255; Z &= 255;
+    const u = fade(x), v = fade(y), w = fade(z);
+    const A = perm[X] + Y, AA = perm[A] + Z, AB = perm[A + 1] + Z, B = perm[X + 1] + Y, BA = perm[B] + Z, BB = perm[B + 1] + Z;
+    return lrp(w, lrp(v, lrp(u, grad(perm[AA], x, y, z), grad(perm[BA], x - 1, y, z)), lrp(u, grad(perm[AB], x, y - 1, z), grad(perm[BB], x - 1, y - 1, z))),
+      lrp(v, lrp(u, grad(perm[AA + 1], x, y, z - 1), grad(perm[BA + 1], x - 1, y, z - 1)), lrp(u, grad(perm[AB + 1], x, y - 1, z - 1), grad(perm[BB + 1], x - 1, y - 1, z - 1))));
+  }
+  function rnd(x, y, z) {
+    if (x === undefined) return Math.random();
+    const s = Math.sin((x || 0) * 12.9898 + (y || 0) * 78.233 + (z || 0) * 37.719) * 43758.5453;
+    return s - Math.floor(s);
+  }
+  const fbm = (abs) => (x, y, z, oct, lac, gain) => { let s = 0, f = 1, a = 1; oct = Math.max(1, Math.floor(oct === undefined ? 6 : oct)); lac = lac === undefined ? 2 : lac; gain = gain === undefined ? 0.5 : gain;
+    for (let i = 0; i < oct; i++) { const n = noise(x * f, (y || 0) * f, (z || 0) * f); s += (abs ? Math.abs(n) : n) * a; f *= lac; a *= gain; } return s; };
+  const rint = x => { const f = Math.floor(x), d = x - f; if (d > 0.5) return f + 1; if (d < 0.5) return f; return f % 2 === 0 ? f : f + 1; };
+  return {
+    pi: Math.PI, PI: Math.PI,
+    sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+    exp: Math.exp, log: Math.log, log10: Math.log10, sqrt: Math.sqrt, floor: Math.floor, ceil: Math.ceil,
+    atan2: Math.atan2, hypot: (a, b) => Math.hypot(a, b), fmod: (a, b) => a % b, pow: Math.pow, pow2: x => x * x,
+    abs: Math.abs, fabs: Math.abs, rint, trunc: Math.trunc, int: Math.trunc, min: Math.min, max: Math.max,
+    equal: (a, ...t) => (t.some(v => v === a) ? 1 : 0),
+    inrange: (a, ...r) => { for (let i = 0; i + 1 < r.length; i += 2) if (a >= r[i] && a <= r[i + 1]) return 1; return 0; },
+    clamp: (x, a, b) => Math.min(Math.max(x, a === undefined ? 0 : a), b === undefined ? 1 : b),
+    degrees: x => x * 180 / Math.PI, radians: x => x * Math.PI / 180,
+    step: (a, x) => (x < a ? 0 : 1),
+    smoothstep: (a, b, x) => { if (x < a) return 0; if (x >= b) return 1; const t = (x - a) / (b - a); return t * t * (3 - 2 * t); },
+    lerp: (...a) => (a.length === 5 ? a[1] + (a[3] - a[1]) * (a[4] - a[0]) / (a[2] - a[0]) : a[0] + (a[1] - a[0]) * a[2]),
+    mix: (a, b, x) => a + (b - a) * x,
+    random: rnd, noise, fBm: fbm(false), turbulence: fbm(true)
+  };
+})();
+
+function compileExpr(code) {
+  const js = code.replace(/\bcurve\b(?!\s*\()/g, 'curve()').replace(/\$gui/g, 'GUI');
+  // eslint-disable-next-line no-new-func
+  return new Function('L', 'P', 'with(L){with(P){return +(' + js + ');}}');
+}
+
+/* ===== Curve d'esempio (le "chiavi" lette da curve) ===== */
+function interpKeys(keys) {
+  const n = keys.length;
+  const tan = keys.map((k, i) => (i === 0 || i === n - 1) ? 0 : (keys[i + 1][1] - keys[i - 1][1]) / (keys[i + 1][0] - keys[i - 1][0]));
+  return f => {
+    if (f <= keys[0][0]) return keys[0][1];
+    if (f >= keys[n - 1][0]) return keys[n - 1][1];
+    let i = 0; while (f > keys[i + 1][0]) i++;
+    const [x0, y0] = keys[i], [x1, y1] = keys[i + 1], h = x1 - x0, t = (f - x0) / h;
+    const t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * h * tan[i] + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * h * tan[i + 1];
+  };
+}
+const BASEFN = {};
+(() => {
+  BASEFN.track = interpKeys(BASES.track.keys);
+  BASEFN.anim = interpKeys(BASES.anim.keys);
+  const tr = BASEFN.track, vals = [];
+  for (let f = 1001; f <= 1100; f++) vals.push(Math.round((tr(f) + (NL.random(f, 7.7) - 0.5) * 16) * 100) / 100);
+  BASES.jitter.vals = vals;
+  BASEFN.jitter = f => { const i = Math.round(f) - 1001; if (i <= 0) return vals[0]; if (i >= vals.length - 1) return vals[vals.length - 1];
+    const fl = Math.floor(f) - 1001, t = f - Math.floor(f); return vals[fl] + (vals[fl + 1] - vals[fl]) * t; };
+})();
+function baseNkCurve(name) {
+  const b = BASES[name];
+  if (b.vals) return '{{curve x1001 ' + b.vals.join(' ') + '}}';
+  return '{{curve ' + b.keys.map(k => 'x' + k[0] + ' ' + k[1]).join(' ') + '}}';
+}
+
+/* ===== Generazione nodi .nk ===== */
+const nkEsc = s => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\[/g, '\\[').replace(/\$/g, '\\$');
+const nkStr = s => '"' + nkEsc(s) + '"';
+const nkX = (...exprs) => '{' + exprs.map(e => '{' + nkStr(e) + '}').join(' ') + '}';
+const nkLabel = s => s.replace(/"/g, "'");
+function nkParam(p) {
+  if (p.bool) return ` addUserKnob {6 ${p.n} l ${nkStr(nkLabel(p.n))} +STARTLINE}\n ${p.n} ${p.v ? 'true' : 'false'}\n`;
+  if (p.int) return ` addUserKnob {3 ${p.n} l ${nkStr(nkLabel(p.l))}}\n ${p.n} ${p.v}\n`;
+  return ` addUserKnob {7 ${p.n} l ${nkStr(nkLabel(p.l))} R ${p.min} ${p.max}}\n ${p.n} ${p.v}\n`;
+}
+const usesCurve = c => /\bcurve\b/.test(c);
+const toAnim = c => c.replace(/\bcurve\b/g, 'anim');
+
+function rowEvaluable(f, row) {
+  try { const fn = compileExpr(row.c); const v = fn(NL, sampleEnv(f, 1050)); return true; }
+  catch (e) { return false; }
+}
+function nkAuto(f) {
+  const rows = f.ex.filter(r => rowEvaluable(f, r));
+  const anyCurve = rows.some(r => usesCurve(r.c));
+  let s = 'NoOp {\n name EX_' + f.id + '\n label ' + nkStr(nkLabel(f.t)) + '\n tile_color 0xe07a1fff\n';
+  s += ' addUserKnob {20 ctrl l ' + f.id + '}\n';
+  if (anyCurve) s += ' addUserKnob {7 anim l ' + nkStr('anim · ' + BASES[f.viz.base || 'track'].label) + '}\n anim ' + baseNkCurve(f.viz.base || 'track') + '\n';
+  const env = f.viz && f.viz.env;
+  if (!env) (f.params || []).forEach(p => { s += nkParam(p); });
+  if (f.viz && f.viz.axis && !env) {
+    const a = f.viz.axis; const mid = Math.round(((a.from + a.to) / 2) * 100) / 100;
+    s += ' addUserKnob {7 ' + a.v + ' l ' + nkStr(a.v + ' · valore in ingresso') + ' R ' + a.from + ' ' + a.to + '}\n ' + a.v + ' ' + mid + '\n';
+  }
+  s += ' addUserKnob {26 sep l ""}\n';
+  rows.forEach((r, i) => {
+    s += ' addUserKnob {7 out' + (i + 1) + ' l ' + nkStr(nkLabel('out ' + (i + 1) + ' · ' + r.k)) + '}\n out' + (i + 1) + ' ' + nkX(toAnim(r.c)) + '\n';
+  });
+  return s + '}\n';
+}
+function nkPix(f) {
+  const r = f.ex.map(e => e.c), id = f.id; let e = [];
+  if (id === 'G4') e = [r[0], r[1], '0', null];
+  else if (id === 'G10') e = ['r', r[0], 'b', null];
+  else if (id === 'G11') e = [r[1], r[2], r[3], null];
+  else if (id === 'G12') e = ['r', 'g', 'b', r[0]];
+  else e = [r[0], r[0], r[0], null];
+  let s = 'Expression {\n';
+  if (id === 'G11') s += ' temp_name0 lum\n temp_expr0 ' + nkStr(r[0]) + '\n';
+  e.forEach((x, i) => { if (x !== null) s += ' expr' + i + ' ' + nkStr(x) + '\n'; });
+  s += ' name EX_' + id + '\n label ' + nkStr(nkLabel(f.t)) + '\n';
+  const ps = (f.params || []).filter(p => p.n !== 'frame');
+  if (ps.length) { s += ' addUserKnob {20 ctrl l ' + id + '}\n'; ps.forEach(p => { s += nkParam(p); }); }
+  return s + '}\n';
+}
+const REFKNOB = (v) => ' addUserKnob {20 refTab l Ref}\n addUserKnob {3 ref l "ref frame"}\n ref ' + v + '\n';
+function quadCorners(f) { // usato da A5 (viz e chiavi demo)
+  const t = (f - 1001) / 99, cx = 960 + 260 * Math.sin(t * 3.1) , cy = 560 + 90 * Math.sin(t * 5.2 + 0.4);
+  const ang = 0.18 * Math.sin(t * 2.4), sc = 1 + 0.25 * Math.sin(t * 2.0 + 0.8), k = 0.18 * Math.sin(t * 3.7);
+  const base = [[-260, -170], [260, -170], [260, 170], [-260, 170]];
+  return base.map(([x, y]) => { const kx = x * (1 + (y > 0 ? -k : k)); const X = kx * sc, Y = y * sc;
+    return [cx + X * Math.cos(ang) - Y * Math.sin(ang), cy + X * Math.sin(ang) + Y * Math.cos(ang)]; });
+}
+const NKCUSTOM = {
+  TWO: () => {
+    const M = 'TRACK_MASTER', t1x = M + '.tracks.1.track_x', t1y = M + '.tracks.1.track_y', t2x = M + '.tracks.2.track_x', t2y = M + '.tracks.2.track_y';
+    return 'Transform {\n translate ' + nkX('midx - midx(1050)', 'midy - midy(1050)') + '\n rotate ' + nkX('ang - ang(1050)') + '\n scale ' + nkX('dist / dist(1050)') +
+      '\n center ' + nkX('midx(1050)', 'midy(1050)') + '\n name TRACK_EDIT_2PT\n label ' + nkStr('2 punti, ref 1050') + '\n tile_color 0xe07a1fff\n' +
+      ' addUserKnob {20 twoPt l "2 punti"}\n' +
+      ' addUserKnob {7 ang l "angolo (gradi)"}\n ang ' + nkX(`degrees(atan2(${t2y} - ${t1y}, ${t2x} - ${t1x}))`) + '\n' +
+      ' addUserKnob {7 dist l "distanza (px)"}\n dist ' + nkX(`hypot(${t2x} - ${t1x}, ${t2y} - ${t1y})`) + '\n' +
+      ' addUserKnob {7 midx l "punto medio x"}\n midx ' + nkX(`(${t1x} + ${t2x}) / 2`) + '\n' +
+      ' addUserKnob {7 midy l "punto medio y"}\n midy ' + nkX(`(${t1y} + ${t2y}) / 2`) + '\n}\n';
+  },
+  F2: () => 'Transform {\n center ' + nkX('width / 2', 'height / 2') + '\n name Transform_Centro\n}\n',
+  F3: () => 'Transform {\n scale ' + nkX('width / Read1.width') + '\n center ' + nkX('width / 2', 'height / 2') + '\n name Transform_FitWidth\n}\n',
+  F7: () => 'NoOp {\n name EX_F7\n label ' + nkStr('$gui') + '\n tile_color 0xff4fa3ff\n addUserKnob {20 ctrl l F7}\n addUserKnob {6 lightOff l "disable (1 in interfaccia)" +STARTLINE}\n lightOff ' +
+    nkX('$gui') + '\n addUserKnob {3 samples l samples}\n samples ' + nkX('$gui * 1 + (1 - $gui) * 16') + '\n}\n',
+  F8: () => 'NoOp {\n name EX_F8\n label ' + nkStr('ref [value ref]') + '\n addUserKnob {20 ctrl l F8}\n addUserKnob {3 ref l "ref frame"}\n ref 1042\n}\n',
+  F11: (f) => 'Write {\n file ' + nkStr(f.ex[0].c) + '\n file_type exr\n name Write_Render\n}\n'
+};
+['F9', 'F10', 'F12', 'F13', 'F14', 'F15', 'F16', 'F17'].forEach(id => {
+  NKCUSTOM[id] = (f) => 'Text2 {\n message ' + nkStr(f.ex[0].c) + '\n name EX_' + id + '\n}\n';
+});
+function nkObj(o) {
+  if (o.cls === 'NoOp') { let s = 'NoOp {\n name ' + o.name + '\n tile_color 0xe07a1fff\n addUserKnob {20 ctrl l Velocita}\n';
+    o.user.forEach(u => { s += ' addUserKnob {7 ' + u[0] + ' l ' + nkStr(u[1]) + '}\n ' + u[0] + ' ' + nkX(u[2]) + '\n'; }); return s + '}\n'; }
+  let s = 'Transform {\n';
+  o.knobs.forEach(k => { s += ' ' + k[0] + ' ' + nkX(...k[1]) + '\n'; });
+  if (o.invert) s += ' invert_matrix true\n';
+  s += ' name ' + o.name + '\n';
+  if (o.label) s += ' label ' + nkStr(o.label) + '\n';
+  s += ' tile_color 0xe07a1fff\n';
+  if (o.ref !== undefined) s += REFKNOB(o.ref);
+  return s + '}\n';
+}
+function buildNk(f) {
+  if (!f.nk) return null;
+  if (typeof f.nk === 'object') return nkObj(f.nk);
+  if (f.nk === 'auto') return nkAuto(f);
+  if (f.nk === 'pix') return nkPix(f);
+  return NKCUSTOM[f.nk](f);
+}
+
+/* ===== Ambiente di valutazione ===== */
+function paramValues(f) { const o = {}; (f.params || []).forEach(p => { o[p.n] = p.cur !== undefined ? p.cur : p.v; }); return o; }
+function sampleEnv(f, frame, axisVal) {
+  const P = paramValues(f);
+  P.frame = frame; P.GUI = 1;
+  const bf = BASEFN[(f.viz && f.viz.base) || 'track'];
+  P.curve = (fr) => bf(fr === undefined ? P.frame : fr);
+  ['width', 1920, 'height', 1080, 'x', 0, 'y', 0, 'r', 0, 'g', 0, 'b', 0].forEach((k, i, a) => { if (i % 2 === 0 && P[k] === undefined) P[k] = a[i + 1]; });
+  if (f.viz && f.viz.axis) P[f.viz.axis.v] = axisVal === undefined ? (f.viz.axis.from + f.viz.axis.to) / 2 : axisVal;
+  if (f.viz && f.viz.env === 'root') P.root = { first_frame: P.first, last_frame: P.last };
+  if (f.viz && f.viz.env === 'depth') P.depth = { Z: P.Zval };
+  return P;
+}
+
+/* ===== Significato dei valori, sostituzione numerica, evidenziazione ===== */
+const EX_NOTE = 'valore scelto come esempio';
+const DESC = {
+  minVal: ['valore minimo', 'il valore più basso che il risultato raggiunge'],
+  maxVal: ['valore massimo', 'il valore più alto che il risultato raggiunge'],
+  period: ['frame per ciclo', 'quanti frame dura un ciclo completo', { 24: 'a 24 fps, la cadenza del cinema, è un ciclo al secondo' }],
+  offset: ['frame di partenza', 'il frame in cui parte il primo ciclo', { 1001: 'primo frame della shot per convenzione di produzione' }],
+  seed: ['sequenza casuale', 'un numero qualsiasi che sceglie quale sequenza casuale usare: cambiandolo la forma resta simile ma i valori sono diversi'],
+  f0: ['frame di inizio', 'il frame in cui inizia la transizione'],
+  f1: ['frame di fine', 'il frame in cui finisce la transizione'],
+  f2: ['inizio uscita', 'il frame in cui inizia la dissolvenza di uscita'],
+  f3: ['fine uscita', 'il frame in cui la dissolvenza di uscita arriva a 0'],
+  v0: ['valore iniziale', 'il valore prima e all\'inizio della transizione'],
+  v1: ['valore finale', 'il valore alla fine e dopo la transizione'],
+  curv: ['forma della curva', '1 = lineare, più di 1 = parte piano e accelera, meno di 1 = parte veloce e frena'],
+  inMin: ['ingresso minimo', 'il valore di INPUT che corrisponde a outMin'],
+  inMax: ['ingresso massimo', 'il valore di INPUT che corrisponde a outMax'],
+  outMin: ['uscita minima', 'il risultato quando INPUT vale inMin'],
+  outMax: ['uscita massima', 'il risultato quando INPUT vale inMax'],
+  q: ['passo', 'il passo di arrotondamento: 1 = interi, 0.5 = mezzi, 10 = decine'],
+  duty: ['frazione accesa', 'la parte del ciclo in cui il segnale è alto, da 0 a 1 (0.5 = metà acceso e metà spento)'],
+  blipLen: ['durata lampo', 'quanti frame dura il lampo all\'inizio di ogni ciclo'],
+  sharp: ['strettezza picco', 'quanto è stretto il picco: 1 = sinusoide normale, valori alti = picco breve e pausa lunga'],
+  decay: ['velocità di spegnimento', 'quanto in fretta il valore scende: più alto = più veloce'],
+  amp: ['ampiezza', 'quanto è grande l\'oscillazione, nell\'unità del knob (pixel per translate, gradi per rotate)'],
+  start: ['frame di partenza', 'il frame da cui parte l\'effetto'],
+  stepSize: ['altezza gradino', 'di quanto sale il valore a ogni gradino'],
+  hold: ['frame di tenuta', 'per quanti frame consecutivi resta lo stesso valore'],
+  p1: ['periodo onda 1', 'durata in frame del ciclo della prima onda'],
+  p2: ['periodo onda 2', 'durata in frame del ciclo della seconda onda, diversa dalla prima'],
+  octaves: ['ottave', 'quanti livelli di dettaglio sommare: 1 = noise semplice, 4–6 = movimento ricco'],
+  depth: ['profondità dei cali', 'di quanto può scendere la luce: 0.3 = cali fino al 30%, 1 = fino al buio'],
+  prob: ['probabilità', 'probabilità che l\'evento avvenga in un frame, da 0 a 1 (0.1 = circa un frame su dieci)'],
+  count: ['numero di scelte', 'quanti input o varianti ci sono tra cui scegliere'],
+  delay: ['ritardo', 'di quanti frame spostare l\'animazione: positivo = in ritardo, negativo = in anticipo'],
+  speed: ['velocità', '1 = velocità originale, 0.5 = metà, 2 = doppia'],
+  len: ['durata ciclo', 'quanti frame dura il ciclo animato da ripetere'],
+  first: ['primo frame', 'il primo frame dell\'animazione animata con le chiavi'],
+  last: ['ultimo frame', 'l\'ultimo frame dell\'animazione animata con le chiavi'],
+  holdFrame: ['frame da tenere', 'il frame il cui valore resta fisso per tutta la shot'],
+  valA: ['valore prima', 'il valore restituito prima del frame f0'],
+  valB: ['valore dopo', 'il valore restituito dal frame f0 in poi'],
+  radius: ['raggio', 'raggio del cerchio in pixel'],
+  inner: ['raggio pieno', 'fino a questa distanza dal centro, in pixel, la maschera vale 1'],
+  outer: ['raggio esterno', 'da questa distanza dal centro, in pixel, la maschera vale 0'],
+  size: ['dimensione', 'lato della casella in pixel'],
+  thick: ['spessore', 'spessore della linea in pixel'],
+  scale: ['dimensione macchie', 'dimensione indicativa delle macchie del rumore, in pixel'],
+  sat: ['saturazione', '0 = bianco e nero, 1 = invariata, oltre 1 = più satura'],
+  near: ['inizio fascia', 'distanza da cui inizia la fascia, nelle unità del canale depth del render'],
+  far: ['fine fascia', 'distanza a cui finisce la fascia, nelle unità del canale depth del render'],
+  soft: ['sfumatura', 'larghezza della sfumatura ai bordi della fascia, nelle stesse unità'],
+  a: ['inizio finestra', 'primo frame della finestra (compreso)'],
+  b: ['fine finestra', 'ultimo frame della finestra (compreso)']
+};
+const DESC_OVR = {
+  'B3.minVal': ['limite minimo', 'sotto questo valore il risultato viene bloccato'],
+  'B3.maxVal': ['limite massimo', 'sopra questo valore il risultato viene bloccato'],
+  'B7.f0': ['frame di accensione', 'da questo frame in poi il risultato vale 1'],
+  'B8.f0': ['inizio entrata', 'il frame in cui inizia la dissolvenza di entrata'],
+  'B8.f1': ['fine entrata', 'il frame in cui la dissolvenza di entrata arriva a 1'],
+  'D8.f0': ['inizio shake', 'il frame in cui lo shake comincia a crescere'],
+  'D8.f1': ['shake pieno', 'il frame in cui lo shake arriva all\'ampiezza piena'],
+  'D8.f2': ['inizio calo', 'il frame in cui lo shake comincia a spegnersi'],
+  'D8.f3': ['fine shake', 'il frame in cui lo shake è spento'],
+  'D11.prob': ['probabilità di raffica', 'probabilità che un blocco di hold frame sia una raffica di sfarfallii, da 0 a 1'],
+  'D11.hold': ['durata blocco', 'durata in frame di ogni blocco, raffica o stabile'],
+  'D6.period': ['frame per oscillazione lenta', 'quanti frame dura circa un\'oscillazione della componente più lenta'],
+  'D7.period': ['frame per oscillazione lenta', 'quanti frame dura circa un\'oscillazione della componente più lenta'],
+  'D8.period': ['frame per oscillazione lenta', 'quanti frame dura circa un\'oscillazione della componente più lenta'],
+  'D5.period': ['frame per oscillazione', 'quanti frame dura circa un\'oscillazione del noise'],
+  'D9.period': ['frame per oscillazione', 'quanti frame dura circa un\'oscillazione del noise'],
+  'D12.period': ['frame per oscillazione', 'quanti frame dura circa un\'oscillazione del noise'],
+  'C10.period': ['frame per oscillazione', 'quanti frame dura un\'oscillazione della molla'],
+  'C10.start': ['frame dell\'urto', 'il frame in cui parte l\'oscillazione'],
+  'C11.start': ['frame di partenza', 'prima di questo frame il valore è 0'],
+  'C12.amp': ['ampiezza', 'ampiezza dell\'onda principale (pixel per translate, gradi per rotate)'],
+  'D4.hold': ['frame di tenuta', 'per quanti frame resta la stessa scelta'],
+  'E2.start': ['frame fermo', 'il frame che non cambia: da qui parte il rallentamento o l\'accelerazione'],
+  'E7.a': ['inizio intervallo', 'prima di questo frame il valore resta quello del frame a'],
+  'E7.b': ['fine intervallo', 'dopo questo frame il valore resta quello del frame b'],
+  'E9.first': ['primo frame della plate', 'il primo frame della sequenza letta dalla Read'],
+  'E9.hold': ['frame di tenuta', 'quante volte viene ripetuto ogni frame della plate: 2 = passo due'],
+  'F4.f0': ['frame del cambio', 'il frame da cui il risultato passa da valA a valB'],
+  'F6.a': ['prima casella', 'prima checkbox: 0 spenta, 1 accesa'],
+  'F6.b': ['seconda casella', 'seconda checkbox: 0 spenta, 1 accesa'],
+  'G6.size': ['passo griglia', 'distanza tra due linee della griglia, in pixel'],
+  'G8.speed': ['frame per cambiamento', 'quanti frame servono perché la texture cambi del tutto'],
+  'D9.depth': ['profondità dei cali', 'di quanto può scendere la luce: 0.4 = cali fino al 40%'],
+  'D10.depth': ['profondità del calo', 'di quanto scende la luce nei frame di spegnimento: 1 = buio completo'],
+  'D11.depth': ['profondità del calo', 'di quanto scende la luce negli sfarfallii: 1 = buio completo']
+};
+const PH = {
+  INPUT: 'da sostituire: il valore da trasformare. Può essere un numero, un link a un knob (es. SOURCE_NODE.size) o un\'altra espressione',
+  SOURCE_NODE: 'da sostituire con il nome del nodo da cui leggere il valore',
+  SOURCE_READ: 'da sostituire con il nome della Read dell\'elemento da adattare',
+  TRACK_MASTER: 'da sostituire con il nome del nodo con il track originale (vedi l\'inizio della sezione A)',
+  TRACK_SPEED: 'il NoOp della scheda A11: da sostituire con il nome del tuo nodo'
+};
+const isSim = (f, p) => p.n === 'frame' || (f.viz && f.viz.env === 'root');
+const userParams = f => (f.params || []).filter(p => !isSim(f, p));
+function pDesc(f, p) { return DESC_OVR[f.id + '.' + p.n] || DESC[p.n] || [p.n, '']; }
+function pOrigin(f, p) {
+  const cur = p.cur !== undefined ? p.cur : p.v; if (cur !== p.v) return 'valore impostato con lo slider';
+  const d = DESC[p.n]; return (d && d[2] && d[2][p.v]) || EX_NOTE;
+}
+function numStr(p, v) { if (p.int || p.bool) return String(Math.round(v)); return String(Math.round(v * 1000) / 1000); }
+const FN = new Set('lerp mix clamp sin cos tan asin acos atan atan2 hypot sinh cosh tanh exp log log10 sqrt pow pow2 abs fabs floor ceil rint int trunc fmod min max step smoothstep inrange equal degrees radians random noise fBm turbulence curve value file tail dirname rootname lindex split regexp format metadata date expr topnode python len join basename'.split(' '));
+const NV = new Set('frame pi width height x y r g b a root parent first_frame last_frame'.split(' '));
+function tokens(code) { return code.match(/\$[A-Za-z]+|[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|\s+|./g) || []; }
+/* mode 'num' sostituisce i parametri con i numeri; 'knob' li lascia come nomi */
+function renderExpr(f, code, mode) {
+  const up = new Map(userParams(f).map(p => [p.n, p])); const uk = new Set(f.uk || []);
+  const tk = tokens(code); let txt = '', html = '';
+  tk.forEach((t, i) => {
+    const prev = tk[i - 1] || '', prevSig = (() => { for (let j = i - 1; j >= 0; j--) if (!/^\s+$/.test(tk[j])) return tk[j]; return ''; })();
+    const afterDot = prev === '.';
+    if (/^[A-Za-z_]/.test(t) && !afterDot && up.has(t)) {
+      const p = up.get(t), d = pDesc(f, p);
+      if (mode === 'num') { const v = p.cur !== undefined ? p.cur : p.v; let n = numStr(p, v); if (n.startsWith('-') && /[-+*/]/.test(prevSig)) n = '(' + n + ')';
+        txt += n; html += '<span class="tk-val" title="' + escH(t + ': ' + d[0]) + '">' + escH(n) + '</span>'; }
+      else { txt += t; html += '<span class="tk-user" title="' + escH('knob utente: ' + d[0]) + '">' + t + '</span>'; }
+      return;
+    }
+    txt += t;
+    if (/^[A-Za-z_]/.test(t) && !afterDot && uk.has(t)) html += '<span class="tk-user" title="knob utente">' + t + '</span>';
+    else if (/^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$|^INPUT$/.test(t) && t !== 'USERNAME') html += '<span class="tk-rep" title="' + escH(PH[t] || 'da sostituire con un tuo nodo') + '">' + t + '</span>';
+    else if (/^[A-Za-z_]/.test(t) && !afterDot && FN.has(t)) html += '<span class="tk-fn" title="funzione di Nuke">' + t + '</span>';
+    else if ((/^[A-Za-z_]/.test(t) && !afterDot && NV.has(t)) || t === '$gui' || t === '$env') html += '<span class="tk-nv" title="variabile di Nuke">' + escH(t) + '</span>';
+    else html += escH(t);
+  });
+  return { txt, html };
+}
+const hasUser = (f, code) => { const up = new Set(userParams(f).map(p => p.n)); return tokens(code).some((t, i, a) => up.has(t) && a[i - 1] !== '.'); };
+const placeholdersIn = f => { const s = new Set(); f.ex.forEach(r => tokens(r.c).forEach(t => { if (PH[t]) s.add(t); })); return [...s]; };
+(() => { FORMULAS.forEach(f => (f.params || []).forEach(p => { if (!isSim(f, p)) p.l = p.n + ' · ' + pDesc(f, p)[0]; })); })();
+
+/* ===== Interfaccia ===== */
+const $ = (s, r) => (r || document).querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const escH = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const fmt = v => { if (!isFinite(v)) return '—'; const a = Math.abs(v); return (a >= 100 ? v.toFixed(1) : a >= 10 ? v.toFixed(2) : v.toFixed(3)).replace(/\.?0+$/, '') || '0'; };
+
+/* --- colori dal tema --- */
+let C = {};
+function readColors() { const cs = getComputedStyle(document.documentElement); ['ink', 'muted', 'line', 'grid', 'accent', 'cx', 'cy', 'cz', 'ghost', 'panel', 'panel2', 'bg'].forEach(k => { C[k] = cs.getPropertyValue('--' + k).trim(); }); }
+const redrawers = [];
+function redrawAll() { readColors(); redrawers.forEach(fn => fn()); }
+
+/* --- copia --- */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 1600); }
+function copyText(text, label) {
+  const fallback = () => { const ta = $('#clip'); ta.value = text; ta.hidden = false; ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.hidden = true; toast(ok ? label : 'Copia non riuscita: seleziona il testo a mano'); };
+  try { navigator.clipboard.writeText(text).then(() => toast(label), fallback); } catch (e) { fallback(); }
+}
+
+/* --- canvas helper --- */
+function setupCanvas(cv, hRatio, minH) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth || 600, h = Math.max(minH || 0, Math.round(w * hRatio));
+  cv.style.height = h + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx, w, h };
+}
+function nice(min, max, n) {
+  const span = max - min || 1, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), r = raw / mag;
+  const step = (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag, out = [];
+  for (let v = Math.ceil(min / step) * step; v <= max + step * 1e-6; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+  return out;
+}
+const SER = () => [C.accent, C.cz, C.cy, C.cx];
+
+/* ===== Viz: grafico ===== */
+function vizPlot(f, box) {
+  const cv = el('canvas', 'plot'); const legend = el('div', 'legend'); const read = el('div', 'readout', '&nbsp;');
+  box.append(cv, read, legend);
+  let hoverX = null;
+  const axis = f.viz.axis, x0 = axis ? axis.from : 1001, x1 = axis ? axis.to : 1100;
+  const rows = f.viz.plotAll ? f.ex.map((r, i) => i) : [0];
+  const fns = rows.map(i => { try { return compileExpr(f.ex[i].c); } catch (e) { return null; } });
+  const hasGhost = !axis && f.ex.some(r => usesCurve(r.c));
+  function compute() {
+    const xs = []; if (axis) { for (let i = 0; i <= 240; i++) xs.push(x0 + (x1 - x0) * i / 240); } else { for (let fr = x0; fr <= x1; fr++) xs.push(fr); }
+    const series = [];
+    if (hasGhost) { const bf = BASEFN[f.viz.base || 'track']; series.push({ pts: xs.map(x => [x, bf(x)]), color: C.ghost, w: 1.5, dash: [4, 4], label: 'chiavi (curve)' }); }
+    rows.forEach((ri, k) => { const fn = fns[k]; if (!fn) return;
+      series.push({ pts: xs.map(x => { try { return [x, fn(NL, axis ? sampleEnv(f, 1001, x) : sampleEnv(f, x))]; } catch (e) { return [x, NaN]; } }), color: SER()[k % 4], w: 2.25, label: f.ex[ri].k, dots: !axis && x1 - x0 <= 100 });
+    });
+    return series;
+  }
+  function draw() {
+    const { ctx, w, h } = setupCanvas(cv, 0.36, 190); const series = compute();
+    const L = 46, R = 12, T = 12, B = 24, pw = w - L - R, ph = h - T - B;
+    let ymin = Infinity, ymax = -Infinity; series.forEach(s => s.pts.forEach(p => { if (isFinite(p[1])) { ymin = Math.min(ymin, p[1]); ymax = Math.max(ymax, p[1]); } }));
+    if (!isFinite(ymin)) { ymin = 0; ymax = 1; } if (ymax - ymin < 1e-9) { ymin -= 1; ymax += 1; }
+    const pad = (ymax - ymin) * 0.1; ymin -= pad; ymax += pad;
+    const X = x => L + (x - x0) / (x1 - x0) * pw, Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * ph;
+    ctx.clearRect(0, 0, w, h); ctx.font = '11px "JetBrains Mono", ui-monospace, monospace'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.fillStyle = C.muted;
+    nice(ymin, ymax, 4).forEach(v => { const y = Math.round(Y(v)) + 0.5; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(w - R, y); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(fmt(v), L - 6, y); });
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    nice(x0, x1, axis ? 5 : 6).forEach(v => { if (v < x0 || v > x1) return; const x = Math.round(X(v)) + 0.5; ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke(); const tw = ctx.measureText(fmt(v)).width / 2; ctx.fillText(fmt(v), Math.min(Math.max(x, tw + 2), w - tw - 2), T + ph + 6); });
+    if (ymin < 0 && ymax > 0) { ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(w - R, Y(0)); ctx.stroke(); }
+    const pv = paramValues(f);
+    (f.viz.marks || []).forEach(m => { const v = pv[m]; if (v === undefined) return; const x = X(v); ctx.strokeStyle = C.cz; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = C.cz; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(m, x + 4, T + 2); });
+    ctx.save(); ctx.beginPath(); ctx.rect(L, T - 2, pw, ph + 4); ctx.clip();
+    series.forEach(s => { ctx.strokeStyle = s.color; ctx.lineWidth = s.w; ctx.setLineDash(s.dash || []); ctx.lineJoin = 'round'; ctx.beginPath(); let started = false;
+      s.pts.forEach(p => { if (!isFinite(p[1])) { started = false; return; } const x = X(p[0]), y = Y(p[1]); if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y); }); ctx.stroke(); ctx.setLineDash([]);
+      if (s.dots && pw / (x1 - x0) > 5) { ctx.fillStyle = s.color; s.pts.forEach(p => { if (isFinite(p[1])) { ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 1.6, 0, 7); ctx.fill(); } }); } });
+    ctx.restore();
+    if (hoverX !== null) {
+      let best = series.length ? series[series.length - 1].pts.reduce((a, p) => Math.abs(p[0] - hoverX) < Math.abs(a[0] - hoverX) ? p : a) : null;
+      if (best) { const x = X(best[0]); ctx.strokeStyle = C.muted; ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke();
+        const parts = series.map(s => { const p = s.pts.find(q => q[0] === best[0]); return '<span style="color:' + s.color + '">●</span> ' + fmt(p ? p[1] : NaN); });
+        read.innerHTML = (axis ? (axis.label || axis.v) + ' = ' + fmt(best[0]) : 'frame ' + best[0]) + ' → ' + parts.join('  '); }
+    }
+    legend.innerHTML = series.map(s => '<span><i style="background:' + s.color + (s.dash ? ';opacity:.7' : '') + '"></i>' + escH(s.label) + '</span>').join('');
+  }
+  const mv = e => { const r = cv.getBoundingClientRect(), L = 46, pw = r.width - L - 12; const t = (e.clientX - r.left - L) / pw; if (t < 0 || t > 1) return; hoverX = x0 + t * (x1 - x0); draw(); };
+  cv.addEventListener('pointermove', mv); cv.addEventListener('pointerdown', mv);
+  cv.addEventListener('pointerleave', () => { hoverX = null; read.innerHTML = 'passa sul grafico per leggere i valori'; draw(); });
+  read.innerHTML = 'passa sul grafico per leggere i valori';
+  if (f.viz.reroll) { const b = el('button', 'btn ghost', 'Ricalcola'); b.type = 'button'; b.addEventListener('click', draw); box.append(b); }
+  return draw;
+}
+
+/* ===== Viz: Expression per pixel ===== */
+function vizPixel(f, box) {
+  const cv = el('canvas', 'pix'); box.append(cv, el('div', 'cap', 'anteprima a bassa risoluzione di un formato 1920 × 1080 · origine in basso a sinistra come in Nuke'));
+  const map = f.viz.map || [0, 0, 0];
+  const fns = f.ex.map(r => { try { return compileExpr(r.c); } catch (e) { return null; } });
+  return function draw() {
+    const { ctx, w, h } = setupCanvas(cv, 9 / 16);
+    const gw = f.viz.lowres ? 96 : 192, gh = Math.round(gw * 9 / 16), sx = 1920 / gw, sy = 1080 / gh;
+    const off = document.createElement('canvas'); off.width = gw; off.height = gh; const o = off.getContext('2d'), img = o.createImageData(gw, gh);
+    const P = sampleEnv(f, paramValues(f).frame || 1001);
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+      P.x = Math.floor((i + 0.5) * sx); P.y = Math.floor((gh - 1 - j + 0.5) * sy);
+      const v = [0, 1, 2].map(c => { const m = f.viz.mode === 'gray' ? 0 : map[c]; if (m === null || !fns[m]) return 0; const r = fns[m](NL, P); return isFinite(r) ? r : 0; });
+      const k = (j * gw + i) * 4; img.data[k] = Math.max(0, Math.min(1, v[0])) * 255; img.data[k + 1] = Math.max(0, Math.min(1, v[1])) * 255; img.data[k + 2] = Math.max(0, Math.min(1, v[2])) * 255; img.data[k + 3] = 255;
+    }
+    o.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = !f.viz.lowres; ctx.drawImage(off, 0, 0, w, h);
+  };
+}
+
+/* ===== Viz: campioni colore ===== */
+function vizSwatch(f, box) {
+  const inp = f.viz.inputs.slice(); const wrap = el('div', 'swatches'); const ctr = el('div', 'controls');
+  ['r', 'g', 'b'].forEach((c, i) => { ctr.append(sliderUI({ n: c, l: c + ' in ingresso', min: 0, max: 1, st: 0.01 }, inp[i], v => { inp[i] = v; draw(); }, f.id + '-in-' + c)); });
+  box.append(wrap, ctr);
+  const fns = f.ex.map(r => compileExpr(r.c));
+  const col = (r, g, b) => 'rgb(' + [r, g, b].map(v => Math.round(Math.max(0, Math.min(1, v)) * 255)).join(',') + ')';
+  function draw() {
+    const P = sampleEnv(f, 1001); P.r = inp[0]; P.g = inp[1]; P.b = inp[2];
+    (f.viz.temps || []).forEach(t => { P[t.n] = fns[t.row](NL, P); });
+    let html = '<figure><div class="sw" style="background:' + col(inp[0], inp[1], inp[2]) + '"></div><figcaption>ingresso<br><b>' + inp.map(fmt).join(' · ') + '</b></figcaption></figure>';
+    f.viz.outs.forEach(o => {
+      let rgb;
+      if (o.kind === 'gray') { const v = fns[o.row](NL, P); rgb = [v, v, v]; }
+      else if (o.kind === 'g') rgb = [inp[0], fns[o.row](NL, P), inp[2]];
+      else rgb = o.rows.map(i => fns[i](NL, P));
+      html += '<figure><div class="sw" style="background:' + col(...rgb) + '"></div><figcaption>' + escH(o.l) + '<br><b>' + (o.kind === 'gray' ? fmt(rgb[0]) : rgb.map(fmt).join(' · ')) + '</b></figcaption></figure>';
+    });
+    wrap.innerHTML = html;
+  }
+  box.append(el('div', 'cap', 'valori lineari mostrati senza view transform'));
+  return draw;
+}
+
+/* ===== Viz: tracking con reference frame ===== */
+const TK = { x: f => 960 + 420 * Math.sin((f - 1001) / 26), y: f => 540 + 200 * Math.sin((f - 1001) / 15 + 0.6), r: f => 14 * Math.sin((f - 1001) / 30), s: f => 1 + 0.18 * Math.sin((f - 1001) / 37 + 1) };
+function frameSlider(label, v, onIn, id) { return sliderUI({ n: id, l: label, min: 1001, max: 1100, st: 1, int: 1 }, v, onIn, id); }
+function vizRefTrack(f, box) {
+  const st = { fr: 1060, ref: 1030 }; const cv = el('canvas', 'stage'); const out = el('div', 'readout'); const ctr = el('div', 'controls');
+  ctr.append(frameSlider('frame corrente', st.fr, v => { st.fr = v; draw(); }, f.id + '-fr'), frameSlider('ref · reference frame', st.ref, v => { st.ref = v; draw(); }, f.id + '-ref'));
+  box.append(cv, out, ctr);
+  function draw() {
+    const { ctx, w, h } = setupCanvas(cv, 9 / 16); const k = w / 1920, X = x => x * k, Y = y => h - y * k;
+    const stab = f.viz.mode === 'stab', dx = stab ? TK.x(st.ref) - TK.x(st.fr) : 0, dy = stab ? TK.y(st.ref) - TK.y(st.fr) : 0;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = C.panel2; ctx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.translate(X(dx), -dy * k);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.strokeRect(1, 1, w - 2, h - 2);
+    ctx.strokeStyle = C.grid; for (let gx = 240; gx < 1920; gx += 240) { ctx.beginPath(); ctx.moveTo(X(gx), 0); ctx.lineTo(X(gx), h); ctx.stroke(); }
+    for (let gy = 270; gy < 1080; gy += 270) { ctx.beginPath(); ctx.moveTo(0, Y(gy)); ctx.lineTo(w, Y(gy)); ctx.stroke(); }
+    ctx.strokeStyle = C.ghost; ctx.setLineDash([3, 3]); ctx.beginPath(); for (let fr = 1001; fr <= 1100; fr++) { const x = X(TK.x(fr)), y = Y(TK.y(fr)); fr === 1001 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); ctx.setLineDash([]);
+    // feature (oggetto tracciato): rombo con orientamento e scala propri
+    const feat = (fr, col, fill) => { ctx.save(); ctx.translate(X(TK.x(fr)), Y(TK.y(fr))); ctx.rotate(-TK.r(fr) * Math.PI / 180); const s = 70 * TK.s(fr) * k;
+      ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(s, 0); ctx.lineTo(0, s); ctx.lineTo(-s, 0); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(s, 0); ctx.stroke(); ctx.restore(); };
+    feat(st.ref, C.ghost, null); feat(st.fr, C.cy, null);
+    ctx.restore();
+    // patch: disegnata al frame ref e trasformata con il matchmove relativo a ref
+    const px = stab ? TK.x(st.ref) : TK.x(st.fr), py = stab ? TK.y(st.ref) : TK.y(st.fr);
+    const rot = stab ? 0 : TK.r(st.fr) - TK.r(st.ref), sc = stab ? 1 : TK.s(st.fr) / TK.s(st.ref);
+    ctx.save(); ctx.translate(X(px), Y(py)); ctx.rotate(-(TK.r(st.ref) + rot) * Math.PI / 180); const s = 46 * TK.s(st.ref) * sc * k;
+    ctx.globalAlpha = 0.85; ctx.fillStyle = C.accent; ctx.fillRect(-s, -s * 0.55, 2 * s, 1.1 * s); ctx.globalAlpha = 1; ctx.fillStyle = C.panel; ctx.font = (Math.max(9, 11 * sc)) + 'px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('patch', 0, 0); ctx.restore();
+    const tx = TK.x(st.fr) - TK.x(st.ref), ty = TK.y(st.fr) - TK.y(st.ref);
+    out.innerHTML = stab ? 'translate = curve(ref) − curve = <b>' + fmt(-tx) + ', ' + fmt(-ty) + '</b> · la feature resta dove era al frame ' + st.ref
+      : 'translate = <b>' + fmt(tx) + ', ' + fmt(ty) + '</b> · rotate = <b>' + fmt(TK.r(st.fr) - TK.r(st.ref)) + '°</b> · scale = <b>' + fmt(TK.s(st.fr) / TK.s(st.ref)) + '</b>' + (st.fr === st.ref ? ' · frame ref: nessun movimento' : '');
+  }
+  box.append(el('div', 'cap', f.viz.mode === 'stab' ? 'verde: la feature tracciata · la piastra si sposta al contrario e la feature resta ferma' : 'verde: la feature al frame corrente · grigio: la stessa al frame ref · arancio: patch preparata al frame ref'));
+  return draw;
+}
+
+/* ===== Viz: CornerPin ===== */
+function vizRefQuad(f, box) {
+  const st = { fr: 1080, ref: 1050 }; const cv = el('canvas', 'stage'); const out = el('div', 'readout'); const ctr = el('div', 'controls');
+  ctr.append(frameSlider('frame corrente', st.fr, v => { st.fr = v; draw(); }, f.id + '-fr'), frameSlider('ref · reference frame', st.ref, v => { st.ref = v; draw(); }, f.id + '-ref'));
+  box.append(cv, out, ctr, el('div', 'cap', 'tratteggio: angoli from (= to al frame ref) · pieno: angoli to al frame corrente, con la griglia deformata dal CornerPin'));
+  function draw() {
+    const { ctx, w, h } = setupCanvas(cv, 9 / 16); const k = w / 1920, X = x => x * k, Y = y => h - y * k;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = C.panel2; ctx.fillRect(0, 0, w, h);
+    const from = quadCorners(st.ref), to = quadCorners(st.fr);
+    const poly = (q, col, dash, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.setLineDash(dash); ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.closePath(); ctx.stroke(); ctx.setLineDash([]); };
+    // griglia bilineare dentro "to" (approssimazione visiva della deformazione)
+    const bl = (u, v) => { const a = to[0], b = to[1], c = to[2], d = to[3]; return [(1 - u) * (1 - v) * a[0] + u * (1 - v) * b[0] + u * v * c[0] + (1 - u) * v * d[0], (1 - u) * (1 - v) * a[1] + u * (1 - v) * b[1] + u * v * c[1] + (1 - u) * v * d[1]]; };
+    ctx.globalAlpha = 0.18; ctx.fillStyle = C.accent; ctx.beginPath(); to.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = C.accent; ctx.lineWidth = 0.8; for (let i = 1; i < 6; i++) { const t = i / 6; [[t, 0, t, 1], [0, t, 1, t]].forEach(([u0, v0, u1, v1]) => { ctx.beginPath(); for (let s = 0; s <= 10; s++) { const p = bl(u0 + (u1 - u0) * s / 10, v0 + (v1 - v0) * s / 10); s ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])); } ctx.stroke(); }); }
+    poly(from, C.muted, [5, 4], 1.5); poly(to, C.accent, [], 2.25);
+    ctx.font = '11px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    to.forEach((p, i) => { ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 3.5, 0, 7); ctx.fill(); ctx.fillStyle = C.ink; ctx.fillText('to' + (i + 1), X(p[0]) + 6, Y(p[1]) - 3); });
+    out.innerHTML = 'from1 = to1(' + st.ref + ') = <b>' + fmt(from[0][0]) + ', ' + fmt(from[0][1]) + '</b> · to1 = <b>' + fmt(to[0][0]) + ', ' + fmt(to[0][1]) + '</b>' + (st.fr === st.ref ? ' · frame ref: from = to, nessuna deformazione' : '');
+  }
+  return draw;
+}
+
+/* ===== Viz: due punti (A6–A8) ===== */
+const TWO_STATE = { A0: [700, 480], B0: [1220, 560], A: [780, 420], B: [1180, 720] };
+function vizTwoPoint(f, box) {
+  const cv = el('canvas', 'stage drag'); const out = el('div', 'readout');
+  box.append(cv, out, el('div', 'cap', 'trascina i punti · pieni: track 1 e 2 al frame corrente · vuoti: al frame ref'));
+  const S = TWO_STATE; let drag = null, geo = null;
+  const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  function draw() {
+    const { ctx, w, h } = setupCanvas(cv, 9 / 16); const k = w / 1920, X = x => x * k, Y = y => h - y * k; geo = { k, h };
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = C.panel2; ctx.fillRect(0, 0, w, h);
+    const m0 = mid(S.A0, S.B0), m1 = mid(S.A, S.B), rot = ang(S.A, S.B) - ang(S.A0, S.B0), sc = dist(S.A, S.B) / dist(S.A0, S.B0);
+    const patch = (m, a, s, col, alpha) => { ctx.save(); ctx.translate(X(m[0]), Y(m[1])); ctx.rotate(-a * Math.PI / 180); ctx.globalAlpha = alpha; ctx.fillStyle = col; const L = 150 * s * k, H = 60 * s * k; ctx.fillRect(-L, -H, 2 * L, 2 * H); ctx.restore(); ctx.globalAlpha = 1; };
+    patch(m0, ang(S.A0, S.B0), 1, C.ghost, 0.25); patch(m1, ang(S.A0, S.B0) + rot, sc, C.accent, 0.35);
+    const line = (a, b, col, dash) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke(); ctx.setLineDash([]); };
+    line(S.A0, S.B0, C.muted, [5, 4]); line(S.A, S.B, C.accent, []);
+    if (f.viz.mode === 'angle') { ctx.strokeStyle = C.cz; ctx.lineWidth = 1.5; const a = S.A, r = 60 * k, a1 = ang(S.A, S.B) * Math.PI / 180; ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(a[0]) + r * 1.4, Y(a[1])); ctx.stroke(); ctx.beginPath(); ctx.arc(X(a[0]), Y(a[1]), r, 0, -a1, a1 > 0); ctx.stroke(); }
+    if (f.viz.mode === 'mid') [m0, m1].forEach((m, i) => { ctx.strokeStyle = i ? C.cz : C.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(m[0]) - 8, Y(m[1])); ctx.lineTo(X(m[0]) + 8, Y(m[1])); ctx.moveTo(X(m[0]), Y(m[1]) - 8); ctx.lineTo(X(m[0]), Y(m[1]) + 8); ctx.stroke(); });
+    const dot = (p, col, fill, lab) => { ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 8, 0, 7); if (fill) { ctx.fillStyle = col; ctx.fill(); } ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = C.ink; ctx.font = '11px "JetBrains Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(lab, X(p[0]) + 11, Y(p[1]) - 6); };
+    dot(S.A0, C.muted, false, 'ref 1'); dot(S.B0, C.muted, false, 'ref 2'); dot(S.A, C.cy, true, '1'); dot(S.B, C.cy, true, '2');
+    const parts = {
+      angle: 'ang = <b>' + fmt(ang(S.A, S.B)) + '°</b> · ang(ref) = ' + fmt(ang(S.A0, S.B0)) + '° · rotate = <b>' + fmt(rot) + '°</b>',
+      scale: 'dist = <b>' + fmt(dist(S.A, S.B)) + ' px</b> · dist(ref) = ' + fmt(dist(S.A0, S.B0)) + ' px · scale = <b>' + fmt(sc) + '</b>',
+      mid: 'mid = <b>' + fmt(m1[0]) + ', ' + fmt(m1[1]) + '</b> · translate = <b>' + fmt(m1[0] - m0[0]) + ', ' + fmt(m1[1] - m0[1]) + '</b> · center = ' + fmt(m0[0]) + ', ' + fmt(m0[1]) };
+    out.innerHTML = parts[f.viz.mode];
+  }
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / geo.k, (geo.h - (e.clientY - r.top)) / geo.k]; };
+  cv.addEventListener('pointerdown', e => { if (!geo) return; const p = pt(e); let best = null, bd = 40 / geo.k; Object.keys(S).forEach(n => { const d = Math.hypot(S[n][0] - p[0], S[n][1] - p[1]); if (d < bd) { bd = d; best = n; } }); if (best) { drag = best; cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
+  cv.addEventListener('pointermove', e => { if (!drag) return; const p = pt(e); S[drag] = [Math.max(0, Math.min(1920, p[0])), Math.max(0, Math.min(1080, p[1]))]; redrawers.filter(r => r.two).forEach(r => r()); });
+  const up = () => { drag = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  draw.two = true; return draw;
+}
+
+/* ===== Viz: logica, $gui, TCL, esempi ===== */
+function vizLogic(f, box) {
+  const out = el('div', 'truth'); box.append(out);
+  return () => { const p = paramValues(f), a = p.a ? 1 : 0, b = p.b ? 1 : 0;
+    const res = [a * b, Math.max(a, b), 1 - a, Math.abs(a - b)];
+    out.innerHTML = f.ex.map((r, i) => '<div class="tv"><code>' + escH(r.c) + '</code><span class="pill v' + res[i] + '">' + res[i] + '</span><small>' + escH(r.k) + '</small></div>').join(''); };
+}
+function vizGui(f, box) {
+  let gui = 1; const seg = el('div', 'seg'); const out = el('div', 'truth');
+  [['Interfaccia aperta', 1], ['Render in farm', 0]].forEach(([l, v]) => { const b = el('button', 'segb', l); b.type = 'button'; b.addEventListener('click', () => { gui = v; draw(); }); b.dataset.v = v; seg.append(b); });
+  box.append(seg, out);
+  function draw() { seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === gui)));
+    out.innerHTML = '<div class="tv"><code>$gui</code><span class="pill v' + gui + '">' + gui + '</span><small>disable: nodo ' + (gui ? 'spento' : 'acceso') + '</small></div>' +
+      '<div class="tv"><code>$gui * 1 + (1 - $gui) * 16</code><span class="pill">' + (gui * 1 + (1 - gui) * 16) + '</span><small>samples</small></div>'; }
+  return draw;
+}
+const TCLSIM = {
+  tail: i => i.file.split('/').pop(),
+  clean: i => { const t = i.file.split('/').pop(); return t.split('.')[0] + '   ·   rootname: ' + t.replace(/\.[^.]*$/, ''); },
+  render: i => { const d = i.root.slice(0, i.root.lastIndexOf('/')); const n = i.root.split('/').pop().replace(/\.[^.]*$/, ''); return d + '/render/' + n + '.%04d.exr'; },
+  version: i => { const m = i.root.split('/').pop().match(/v[0-9]+/); return m ? m[0] : '(nessuna versione trovata)'; },
+  burn: (i, fr) => i.root.split('/').pop().replace(/\.[^.]*$/, '') + '  ' + String(fr).padStart(4, '0') + '  ' + i.tc,
+  count: (i, fr) => String(fr - (parseInt(i.first, 10) || 0) + 1)
+};
+function vizTcl(f, box) {
+  const vals = {}; let fr = 1042; const ctr = el('div', 'tclin'); const out = el('div', 'tclout');
+  f.viz.inputs.forEach(inp => { vals[inp.id] = inp.v; const lab = el('label', 'fld'); const sp = el('span', '', escH(inp.l)); const t = el('input'); t.type = 'text'; t.id = f.id + '-' + inp.id; t.value = inp.v; t.spellcheck = false;
+    t.addEventListener('input', () => { vals[inp.id] = t.value; draw(); }); lab.append(sp, t); ctr.append(lab); });
+  if (f.viz.frame) ctr.append(frameSlider('[frame]', fr, v => { fr = v; draw(); }, f.id + '-tfr'));
+  box.append(ctr, out);
+  function draw() { let r; try { r = TCLSIM[f.viz.sim](vals, fr); } catch (e) { r = '—'; } out.innerHTML = '<span>risultato</span><code>' + escH(r) + '</code>'; }
+  box.append(el('div', 'cap', 'simulazione nel browser del risultato TCL: modifica il percorso per provare'));
+  return draw;
+}
+function vizExample(f, box) {
+  const t = el('table', 'ex'); t.innerHTML = '<thead><tr><th>esempio</th><th>risultato</th></tr></thead><tbody>' + f.viz.rows.map(r => '<tr><td>' + escH(r[0]) + '</td><td><code>' + escH(r[1]) + '</code></td></tr>').join('') + '</tbody>';
+  const w = el('div', 'tablewrap'); w.append(t); box.append(w); return null;
+}
+
+/* ===== Slider generico ===== */
+function sliderUI(p, v, onIn, id) {
+  const lab = el('label', 'fld'); const top = el('span', 'fl'); const name = el('span', '', escH(p.l)); const num = el('output', '', fmt(v)); top.append(name, num);
+  const r = el('input'); r.id = 'p-' + id; r.type = 'range'; r.min = p.min; r.max = p.max; r.step = p.st; r.value = v;
+  r.addEventListener('input', () => { const x = parseFloat(r.value); num.textContent = fmt(x); onIn(x); });
+  lab.append(top, r); return lab;
+}
+function boolUI(p, v, onIn, id) {
+  const lab = el('label', 'chk'); const c = el('input'); c.type = 'checkbox'; c.id = 'p-' + id; c.checked = !!v; c.addEventListener('change', () => onIn(c.checked ? 1 : 0)); lab.append(c, el('span', '', escH(p.n))); return lab;
+}
+
+/* ===== Costruzione pagina ===== */
+const LVL = { base: ['B', 'base'], passo: ['P', 'passo successivo'], appro: ['A+', 'approfondimento'] };
+function exprRow(label, f, code, mode) {
+  const row = el('div', 'row'); const k = el('span', 'knob', escH(label)); const c = el('code', 'expr'); const b = el('button', 'btn cp', 'Copia'); b.type = 'button'; b.title = 'Copia l\'espressione';
+  const upd = () => { c.innerHTML = renderExpr(f, code, mode).html; };
+  b.addEventListener('click', () => copyText(renderExpr(f, code, mode).txt, 'Espressione copiata'));
+  upd(); row.append(k, c, b); return { row, upd };
+}
+function nkBar(f) {
+  const nk = buildNk(f); if (!nk) return null;
+  const bar = el('div', 'nkbar'); const b = el('button', 'btn nk', 'Copia nodo .nk'); b.type = 'button'; b.addEventListener('click', () => copyText(nk, 'Nodo copiato: Ctrl+V nel Node Graph'));
+  const d = el('details', 'nkd'); d.append(el('summary', '', 'vedi il nodo'), el('pre', '', escH(nk))); bar.append(b, d); return bar;
+}
+function buildCard(f) {
+  const a = el('article', 'card'); a.id = f.id;
+  a.dataset.q = (f.id + ' ' + f.t + ' ' + f.use + ' ' + (f.steps || []).join(' ') + ' ' + f.ex.map(r => r.k + ' ' + r.c).join(' ')).toLowerCase();
+  const lv = f.lvl ? '<span class="lvl lv-' + f.lvl + '">' + LVL[f.lvl][1] + '</span>' : '';
+  a.append(el('header', 'ch', '<span class="fid">' + f.id + '</span><h3>' + escH(f.t) + '</h3>' + lv));
+  a.append(el('div', 'blk', '<h4>Scopo</h4><p>' + escH(f.use) + '</p>'));
+  const ups = userParams(f), phs = placeholdersIn(f), updaters = [];
+  if (ups.length || phs.length) {
+    const box = el('div', 'blk vals'); box.append(el('h4', '', 'Valori in gioco'));
+    const dl = el('dl'); box.append(dl);
+    const draw = () => {
+      dl.innerHTML = ups.map(p => { const d = pDesc(f, p), v = p.cur !== undefined ? p.cur : p.v;
+        return '<div><dt><code class="tk-user">' + p.n + '</code></dt><dd>' + escH(d[1]) + '. <span class="vx">Nell\'esempio: <b class="tk-val">' + numStr(p, v) + '</b> (' + escH(pOrigin(f, p)) + ')</span></dd></div>'; }).join('') +
+        phs.map(n => '<div><dt><code class="tk-rep">' + n + '</code></dt><dd>' + escH(PH[n]) + '.</dd></div>').join('');
+    };
+    draw(); updaters.push(draw);
+    if (ups.length) box.append(el('p', 'cap', 'Questi nomi non sono funzioni di Nuke. Nell\'espressione di base sono già sostituiti dai numeri; gli slider sotto il grafico li cambiano.'));
+    a.append(box);
+  }
+  a.append(el('div', 'blk', '<h4>Come funziona</h4><p>' + escH(f.read) + '</p>'));
+  if (f.steps && f.steps.length) a.append(el('div', 'blk', '<h4>Procedura</h4><ol class="steps">' + f.steps.map(s => '<li>' + escH(s) + '</li>').join('') + '</ol>'));
+  const twoVer = f.ex.some(r => hasUser(f, r.c));
+  if (f.ex.length) {
+    const rows = el('div', 'rows'); rows.append(el('h4', 'rh', twoVer ? 'Espressione · da incollare così com\'è' : 'Espressioni · knob di destinazione'));
+    f.ex.forEach(r => { const x = exprRow(r.k, f, r.c, 'num'); rows.append(x.row); updaters.push(x.upd); });
+    a.append(rows);
+  }
+  if (twoVer) {
+    const d = el('details', 'step2'); d.append(el('summary', '', 'Passo successivo: versione con knob utente'));
+    d.append(el('p', 'cap', 'Utile quando gli stessi valori vanno cambiati spesso o letti da altri nodi. I nomi in arancio diventano knob utente: il nodo .nk li contiene già. Per crearli a mano: tasto destro nel pannello, Manage User Knobs, Add, Floating Point Slider (Integer Knob per frame e conteggi), con lo stesso nome.'));
+    f.ex.forEach(r => d.append(exprRow(r.k, f, r.c, 'knob').row));
+    const nb = nkBar(f); if (nb) d.append(nb);
+    a.append(d);
+  } else { const nb = nkBar(f); if (nb) a.append(nb); }
+  if (f.num) { const w = el('div', 'blk'); w.append(el('h4', '', 'Esempio con numeri'));
+    const tw = el('div', 'tablewrap'); tw.innerHTML = '<table class="ex"><thead><tr>' + f.num.head.map(h => '<th>' + escH(h) + '</th>').join('') + '</tr></thead><tbody>' + f.num.rows.map(r => '<tr>' + r.map((c, i) => '<td>' + (i === r.length - 1 ? '<code>' + escH(c) + '</code>' : escH(c)) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+    w.append(tw, el('div', 'cap', escH(f.num.cap))); a.append(w); }
+  const refresh = () => updaters.forEach(fn => fn());
+  if (f.viz) {
+    const vb = el('div', 'viz'); a.append(vb);
+    const types = { plot: vizPlot, pixel: vizPixel, swatch: vizSwatch, reftrack: vizRefTrack, refquad: vizRefQuad, twopoint: vizTwoPoint, logic: vizLogic, gui: vizGui, tcl: vizTcl, example: vizExample };
+    const draw = types[f.viz.type](f, vb);
+    const ownControls = ['reftrack', 'refquad', 'twopoint', 'tcl', 'example', 'gui'].includes(f.viz.type);
+    if (!ownControls && f.params && f.params.length) {
+      const ctr = el('div', 'controls');
+      f.params.forEach(p => { const set = v => { p.cur = v; refresh(); if (draw) draw(); }; ctr.append(p.bool ? boolUI(p, p.v, set, f.id + '-' + p.n) : sliderUI(p, p.v, set, f.id + '-' + p.n)); });
+      vb.append(ctr);
+    }
+    if (draw) redrawers.push(draw);
+  }
+  const skip = new Set([...ups.map(p => p.n), ...phs]);
+  const sym = (f.sym || []).filter(s => !skip.has(s[0]));
+  if (sym.length) a.append(el('dl', 'sym', sym.map(s => '<div><dt><code>' + escH(s[0]) + '</code></dt><dd>' + escH(s[1]) + '</dd></div>').join('')));
+  if (f.note) a.append(el('p', 'note', escH(f.note)));
+  return a;
+}
+function buildPage() {
+  const main = $('#formule'), nav = $('#navlist');
+  SECTIONS.forEach(s => {
+    const list = FORMULAS.filter(f => f.s === s.id);
+    const sec = el('section', 'sec'); sec.id = 'sez-' + s.id; sec.dataset.sec = s.id;
+    sec.append(el('div', 'sh', '<span class="code">' + s.code + '</span><div><h2>' + escH(s.t) + '</h2><p>' + escH(s.intro) + '</p></div>'));
+    if (s.nomen) sec.append(el('div', 'nomen', '<h4>Nomi usati in questa sezione</h4><dl>' + s.nomen.map(n => '<div><dt><code>' + escH(n[0]) + '</code></dt><dd>' + escH(n[1]) + '</dd></div>').join('') + '</dl>'));
+    list.forEach(f => sec.append(buildCard(f)));
+    main.append(sec);
+    const li = el('li'); li.dataset.sec = s.id;
+    li.innerHTML = '<a class="ns" href="#sez-' + s.id + '"><span>' + s.code + '</span>' + escH(s.t) + '<em>' + list.length + '</em></a><ol>' + list.map(f => '<li data-id="' + f.id + '"><a href="#' + f.id + '"><span>' + f.id + '</span>' + escH(f.t) + (f.lvl && f.lvl !== 'base' ? ' <b class="nl">' + LVL[f.lvl][0] + '</b>' : '') + '</a></li>').join('') + '</ol>';
+    nav.append(li);
+  });
+  $('#count').textContent = FORMULAS.length;
+  // ricerca
+  const q = $('#q'), empty = $('#empty');
+  q.addEventListener('input', () => { const v = q.value.trim().toLowerCase(); let shown = 0;
+    document.querySelectorAll('.card').forEach(c => { const ok = !v || c.dataset.q.includes(v); c.hidden = !ok; if (ok) shown++; });
+    document.querySelectorAll('.sec').forEach(s => { s.hidden = !s.querySelector('.card:not([hidden])'); });
+    document.querySelectorAll('#navlist li[data-id]').forEach(li => { const c = document.getElementById(li.dataset.id); li.hidden = c.hidden; });
+    document.querySelectorAll('#navlist > li').forEach(li => { li.hidden = !li.querySelector('li[data-id]:not([hidden])'); });
+    empty.hidden = shown > 0; $('#count').textContent = shown; });
+  // glossario
+  const G = [['frame', 'il frame corrente'], ['curve, curve(f)', 'le chiavi del knob, al frame corrente o al frame f'], ['Nodo.knob(f)', 'il valore di un knob letto al frame f'], ['lerp(a, b, t)', 'interpolazione lineare: a + (b − a) × t'], ['lerp(x0, y0, x1, y1, x)', 'retta per due punti: rimappa x'], ['clamp(x, min, max)', 'limita x; con un solo argomento tra 0 e 1'], ['step(a, x)', '0 se x < a, altrimenti 1'], ['smoothstep(a, b, x)', 'da 0 a 1 tra a e b con curva a S'], ['inrange(x, a, b, …)', '1 se x è in una delle finestre'], ['equal(x, v1, v2, …)', '1 se x è uguale a uno dei valori'], ['floor, ceil, rint, int', 'arrotondamenti: per difetto, per eccesso, al più vicino, verso lo zero'], ['fmod(x, y)', 'resto di x / y con il segno di x'], ['abs, min, max', 'valore assoluto, minimo, massimo'], ['sin, cos (radianti)', 'onde: un giro completo è 2 × pi'], ['atan2(dy, dx), hypot(dx, dy)', 'angolo e lunghezza di un vettore'], ['degrees, radians', 'conversione tra radianti e gradi'], ['pow(x, e), exp(x)', 'potenza, esponenziale'], ['random(x, y, z)', 'pseudo-casuale 0–1 ripetibile'], ['noise(x, y, z)', 'rumore di Perlin continuo, centrato su 0'], ['fBm, turbulence', 'somme di noise a più ottave'], ['width, height', 'dimensioni del formato'], ['root.first_frame, root.last_frame', 'frame range del progetto'], ['parent', 'livello superiore (Group o script)'], ['$gui', '1 con interfaccia, 0 in render senza interfaccia']];
+  $('#gloss').innerHTML = G.map(g => '<div><dt><code>' + escH(g[0]) + '</code></dt><dd>' + escH(g[1]) + '</dd></div>').join('');
+}
+
+function hero() {
+  const cv = $('#herocv'); let t0 = performance.now(); const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(now) {
+    const { ctx, w, h } = setupCanvas(cv, 0, 120); const t = reduce ? 0 : (now - t0) / 1000;
+    ctx.clearRect(0, 0, w, h); ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 30) { ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); ctx.stroke(); }
+    const waves = [[C.cx, u => 0.5 + 0.38 * Math.sin(u * 2 * Math.PI)], [C.cy, u => { const p = u * 1.3; return 0.15 + 0.7 * (p - Math.floor(p)); }], [C.cz, u => 0.5 + 0.3 * NL.fBm(u * 2.2, 3.37, 0, 4, 2, 0.5)]];
+    waves.forEach(([col, fn], i) => { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 0; x <= w; x += 2) { const u = x / 260 + t * 0.12 * (i + 1) * 0.6; const y = h - fn(u) * h; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); });
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  redrawers.push(() => { if (reduce) frame(0); });
+  requestAnimationFrame(frame);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  readColors(); buildPage(); hero(); redrawAll();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redrawAll, 120); });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll);
+  new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redrawAll);
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const q = document.getElementById('q'), q2 = document.getElementById('q2');
+  q2.addEventListener('input', () => { q.value = q2.value; q.dispatchEvent(new Event('input')); });
+  const side = document.getElementById('sidenav'), scrim = document.getElementById('navscrim'), btn = document.getElementById('navbtn');
+  const setNav = open => { side.classList.toggle('open', open); scrim.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => setNav(true));
+  document.getElementById('navclose').addEventListener('click', () => setNav(false));
+  scrim.addEventListener('click', () => setNav(false));
+  side.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+});
+
+</script>
+
+</body></html>

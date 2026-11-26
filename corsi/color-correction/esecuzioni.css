@@ -1,0 +1,79 @@
+/* Risultati eseguiti sotto i blocchi Python — stesso linguaggio visivo del corso (tema scuro fisso) */
+.run{margin:16px 0 22px; min-width:0; max-width:100%}
+.run details.codebox, .run .out{min-width:0; max-width:100%}
+.run details.codebox{background:var(--code-bg); border:1px solid var(--line); border-radius:10px 10px 0 0; overflow:hidden}
+.run details.codebox:not([open]){border-radius:10px 10px 0 0}
+.run details.codebox > summary{list-style:none; display:flex; align-items:center; gap:10px; padding:8px 10px 8px 14px; cursor:pointer; user-select:none; min-height:44px}
+.run details.codebox > summary::-webkit-details-marker{display:none}
+.run details.codebox > summary::before{content:""; width:7px; height:7px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(-45deg); transition:transform .15s ease; flex:none; margin-right:2px}
+.run details.codebox[open] > summary::before{transform:rotate(45deg)}
+.run .cb-k{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.06em; color:var(--head)}
+.run .cb-n{font-family:var(--f-mono); font-size:.72rem; color:var(--muted)}
+.run .cb-copy{margin-left:auto; font-family:var(--f-mono); font-size:.72rem; color:var(--ink); background:var(--sunk); border:1px solid var(--line); border-radius:6px; padding:6px 10px; cursor:pointer; min-height:32px}
+.run .cb-copy:hover{color:var(--accent); border-color:var(--accent)}
+.run details.codebox > pre{margin:0; border-radius:0; border-top:1px solid var(--line); background:var(--code-bg)}
+
+.run .out{background:var(--surface); border:1px solid var(--line); border-top:0; border-left:3px solid var(--v2); border-radius:0 0 10px 10px; padding:12px 16px 14px; display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
+.run .out > *{min-width:0}
+.run .out-h{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em; color:var(--v2)}
+.run .badge{font-family:var(--f-mono); font-size:.7rem; letter-spacing:0; color:var(--ink); background:var(--sunk); border:1px solid var(--line); border-radius:999px; padding:2px 9px}
+.run .badge.ok{color:var(--ok); border-color:rgba(76,198,172,.4)}
+.run .out pre{margin:0; padding:10px 14px; font-size:.8rem; background:var(--bg); border-radius:8px; color:#D7DCE3; white-space:pre; overflow-x:auto}
+.run .out p{margin:0; font-size:.9rem; max-width:none}
+.run .note{color:var(--muted); font-size:.88rem}
+.run .note strong{color:var(--ink)}
+.run .sub{font-family:var(--f-mono); font-size:.68rem; letter-spacing:.06em; color:var(--muted); margin-bottom:4px}
+.run .defs code{background:var(--bg)}
+.run details.inner{border:1px solid var(--line); border-radius:8px; background:var(--sunk)}
+.run details.inner > summary{cursor:pointer; padding:8px 12px; font-family:var(--f-mono); font-size:.72rem; color:var(--muted); min-height:36px; display:flex; align-items:center}
+.run details.inner > summary:hover{color:var(--ink)}
+.run details.inner > :not(summary){margin:0 10px 10px}
+.run table.vars{border-collapse:collapse; width:100%; font-family:var(--f-mono); font-size:.78rem}
+.run table.vars td{padding:4px 8px; border-bottom:1px solid var(--line); vertical-align:top; white-space:pre; overflow-wrap:normal}
+.run table.vars tr:last-child td{border-bottom:0}
+.run table.vars td:first-child{color:var(--accent); width:1%; padding-right:14px}
+.run .varwrap{overflow-x:auto; background:var(--bg); border-radius:8px}
+
+/* campioni colore */
+.run .sw{display:grid; gap:10px}
+.run .sw-row{display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 14px}
+.run .sw-lab{flex:0 0 100%; font-size:.8rem; color:var(--muted)}
+.run .chip{display:grid; gap:4px; width:118px}
+.run .chip i{display:block; height:46px; border-radius:6px; border:1px solid rgba(255,255,255,.12); box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.run .chip b{font-weight:400; font-size:.8rem; color:var(--ink); line-height:1.25}
+.run .chip small{font-family:var(--f-mono); font-size:.68rem; color:var(--muted); line-height:1.2}
+
+/* strisce di pixel */
+.run .px{display:grid; gap:4px}
+.run .px-grid{display:grid; gap:0; border-radius:3px; overflow:hidden; border:1px solid var(--line)}
+.run .px-grid i{display:block; height:14px}
+.run .px-grid.big i{height:auto; aspect-ratio:1/1}
+.run .px-grid.big.cc{gap:3px; padding:3px; background:#111; max-width:420px}
+.run .px-grid i.mark{outline:2px solid var(--accent); outline-offset:-2px}
+.run .px-grid.strip{max-width:640px}
+
+/* barre */
+.run .bars{display:grid; gap:6px; max-width:520px}
+.run .bar{display:grid; grid-template-columns:1.6em minmax(0,1fr) 5.5em; align-items:center; gap:8px; font-family:var(--f-mono); font-size:.76rem}
+.run .bar .track{position:relative; height:16px; background:var(--bg); border-radius:4px}
+.run .bar .track .zero{position:absolute; top:-3px; bottom:-3px; width:1px; background:var(--muted)}
+.run .bar .track .fill{position:absolute; top:2px; bottom:2px; border-radius:3px}
+.run .bar .v{text-align:right}
+
+/* grafici */
+.run .fig{position:relative; height:260px; background:var(--bg); border-radius:8px}
+.run .fig > svg{position:absolute; inset:0; width:100%; height:100%}
+.run .legend{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.76rem; color:var(--muted)}
+.run .legend span{display:inline-flex; align-items:center; gap:6px}
+.run .legend i{display:inline-block; width:18px; height:0; border-top:2px solid}
+.run .legend i.dash{border-top-style:dashed}
+.run .tablewrap{margin:0}
+.run .tablewrap td{font-family:var(--f-mono); font-size:.76rem; white-space:nowrap}
+.run .tablewrap td:nth-child(n+3){text-align:right}
+
+/* comando globale */
+.runs-ctl{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:16px}
+.runs-ctl button{font-family:var(--f-mono); font-size:.74rem; color:var(--bg); background:var(--accent); border:0; border-radius:999px; padding:10px 16px; cursor:pointer; min-height:40px}
+.runs-ctl span{font-size:.86rem; color:var(--muted); max-width:60ch}
+@media (max-width:600px){ .run .chip{width:calc(50% - 7px)} .run .fig{height:220px} .run .out{padding:10px 12px} }
+@media (prefers-reduced-motion:reduce){ .run details.codebox > summary::before{transition:none} }

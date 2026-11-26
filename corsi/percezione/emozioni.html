@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dalla percezione all’emozione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.va{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:12px 22px;align-items:center;padding:12px 16px;background:var(--surf);border:1px solid var(--line);border-top:0}
+.va .lab{font-size:14px;color:var(--ink2)}
+.va .num{font:600 20px/1.3 Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.va .note{font-size:14px;color:var(--ink);margin-top:8px}
+.va svg{display:block;width:100%;height:auto}
+.va .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--ink2);margin-top:8px}
+.va .key i{display:inline-block;width:18px;height:3px;vertical-align:4px;margin-right:6px;border-radius:2px}
+@media(max-width:700px){.va{grid-template-columns:minmax(0,1fr)}.va svg{max-width:300px;margin-inline:auto}}
+</style>
+</head>
+<body data-page="emozioni.html">
+<header class="topbar"><b>Percezione visiva</b><button class="btn" type="button" aria-controls="side">Indice</button></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Indice del corso"></nav>
+<main class="main">
+
+<div class="col">
+<h1>Dalla percezione all’emozione</h1>
+<p class="lead">Luce, colore, forme e inquadratura non decidono solo dove cade lo sguardo: cambiano anche come ci si sente guardando. Su questo terreno le prove sono più deboli che per l’attenzione, e molte regole del cinema sono convenzioni. Questa pagina separa per ogni principio cosa è misurato, cosa è discusso e cosa è mestiere.</p>
+</div>
+
+<figure class="fig wide">
+  <div class="stage"><canvas id="em" width="1280" height="720" aria-label="Stanza con finestra e figura in controluce, con cursori di grade"></canvas></div>
+  <div class="va">
+    <div>
+      <div class="lab">Rispetto alla versione neutra</div>
+      <div class="num" id="em-stats">–</div>
+      <div class="note" id="em-note"></div>
+      <div class="key"><span><i style="background:var(--vio)"></i>Valdez e Mehrabian (1994)</span><span><i style="background:var(--cya)"></i>Wilms e Oberfeld (2018), solo il verso</span></div>
+    </div>
+    <svg id="em-plane" viewBox="0 0 300 300" role="img" aria-label="Piano valenza e attivazione con le direzioni previste dai due studi"></svg>
+  </div>
+  <div class="ctrls" style="border-top:1px solid var(--line)">
+    <div class="ctrl">Combinazioni pronte
+      <div class="seg" id="em-pre">
+        <button class="btn" type="button" data-p="neutro">Neutro</button>
+        <button class="btn" type="button" data-p="alta">Chiave alta</button>
+        <button class="btn" type="button" data-p="bassa">Chiave bassa</button>
+        <button class="btn" type="button" data-p="freddo">Freddo e spento</button>
+        <button class="btn" type="button" data-p="caldo">Caldo e saturo</button>
+      </div>
+    </div>
+    <div class="ctrl"><label for="em-exp">Esposizione</label><div class="row"><input id="em-exp" type="range" min="-2" max="1.5" step="0.1" value="0"><output id="em-exp-o"></output></div>
+      <label for="em-con">Contrasto</label><div class="row"><input id="em-con" type="range" min="0.5" max="1.6" step="0.05" value="1"><output id="em-con-o"></output></div></div>
+    <div class="ctrl"><label for="em-sat">Saturazione</label><div class="row"><input id="em-sat" type="range" min="0" max="1.6" step="0.05" value="1"><output id="em-sat-o"></output></div>
+      <label for="em-tmp">Temperatura</label><div class="row"><input id="em-tmp" type="range" min="-1" max="1" step="0.05" value="0"><output id="em-tmp-o"></output></div></div>
+    <div class="ctrl"><label for="em-vig">Vignettatura</label><div class="row"><input id="em-vig" type="range" min="0" max="0.8" step="0.05" value="0"><output id="em-vig-o"></output></div></div>
+  </div>
+  <figcaption>Lo stesso fotogramma con grade diversi. Il piano a destra indica la direzione in cui, secondo due studi, dovrebbe spostarsi lo stato d’animo di chi guarda: verso destra più piacevole, verso l’alto più attivato. La freccia viola applica le equazioni di Valdez e Mehrabian alla variazione di luminosità media e di saturazione media dell’immagine; la freccia azzurra usa solo il verso degli effetti trovati da Wilms e Oberfeld, con pesi uguali scelti da questa pagina. Contrasto e vignettatura non compaiono in nessuno dei due studi, e influiscono sulle frecce solo attraverso la luminosità media. Il riquadro sotto spiega perché le frecce sono un’indicazione e non una misura.</figcaption>
+</figure>
+
+<div class="col">
+<div class="goal"><b>In questa pagina</b>
+<ul>
+  <li>come si descrive un’emozione con due assi, valenza e attivazione;</li>
+  <li>cosa è misurato su luminosità, saturazione e tinte, e dove gli studi non sono d’accordo;</li>
+  <li>chiave alta e chiave bassa, curve e spigoli, scala e meraviglia;</li>
+  <li>cosa si sa davvero di angolazione della camera, primi piani ed effetto Kuleshov.</li>
+</ul></div>
+
+<div class="box limite"><b>Perché le frecce sono solo un’indicazione</b>Gli studi sui colori misurano reazioni a campioni di colore uniformi o a luci colorate, non a fotogrammi di film; le loro equazioni descrivono medie su molte persone, con unità diverse da quelle di un’immagine. Applicarle alla luminosità e alla saturazione medie di un fotogramma è un’estrapolazione di questa pagina. Il contenuto della scena, la storia, la musica e il montaggio contano molto di più del grade, e possono rovesciare l’effetto di qualunque scelta cromatica.</div>
+
+<h2 id="modello" data-short="Valenza e attivazione">Due assi per descrivere un’emozione</h2>
+<p>Molti studi su immagini ed emozioni descrivono lo stato d’animo con due coordinate. La <span class="t" data-t="valenza">valenza</span> va da spiacevole a piacevole; l’<span class="t" data-t="attivazione">attivazione</span>, in inglese arousal, va da calma a eccitazione. Lo psicologo James Russell (1980) ha mostrato che le parole con cui si descrivono le emozioni si dispongono in cerchio attorno a questi due assi: contentezza e serenità sono piacevoli e calme, entusiasmo piacevole e attivato, paura e rabbia spiacevoli e attivate, tristezza e noia spiacevoli e calme. È il <span class="t" data-t="circonflesso">modello circonflesso</span>, ed è lo schema del piano nella demo in alto.</p>
+<p>Il modello è uno strumento di descrizione: dice dove si colloca un’emozione, non che cosa la provochi. Gli studi delle sezioni seguenti lo usano per misurare l’effetto di colori e immagini.</p>
+
+<h2 id="luminosita" data-short="Luminosità">Chiaro è buono</h2>
+<p>Meier, Robinson e Clore (2004) hanno chiesto a dei partecipanti di giudicare il più in fretta possibile se una parola fosse positiva o negativa. Le parole positive venivano giudicate più in fretta se scritte in bianco, quelle negative se scritte in nero; secondo gli autori, nel valutare qualcosa si presume in modo automatico che ciò che è chiaro sia buono e ciò che è scuro sia cattivo. Una replica su larga scala, con 980 partecipanti, ha confermato il risultato (Meier, Fetterman e Robinson, 2015) <span class="prova mis">misurato</span>.</p>
+<p>Con campioni di colore controllati per tinta, saturazione e luminosità, Valdez e Mehrabian (1994) hanno trovato lo stesso legame: la luminosità di un colore è il fattore che pesa di più sulla piacevolezza, e il suo effetto è quasi uguale per i colori e per i grigi <span class="prova mis">misurato</span>.</p>
+<div class="formula">
+  <div class="f"><i>P</i> = 0,69 <i>B</i> + 0,22 <i>S</i> &nbsp;&nbsp;&nbsp; <i>A</i> = −0,31 <i>B</i> + 0,60 <i>S</i></div>
+  <p class="legge"><b>Si legge:</b> la piacevolezza cresce soprattutto con la luminosità e un po’ con la saturazione; l’attivazione cresce con la saturazione e cala un po’ con la luminosità.</p>
+  <dl>
+    <dt>P</dt><dd>piacevolezza (pleasure), cioè la valenza</dd>
+    <dt>A</dt><dd>attivazione (arousal)</dd>
+    <dt>B</dt><dd>luminosità del colore (brightness)</dd>
+    <dt>S</dt><dd>saturazione del colore</dd>
+  </dl>
+  <p class="legge">Tutte le grandezze sono standardizzate: i coefficienti dicono quanto pesa ciascun fattore rispetto all’altro, non valori assoluti (Valdez e Mehrabian, 1994).</p>
+</div>
+
+<h2 id="saturazione" data-short="Saturazione">Saturazione e attivazione</h2>
+<p>Sulla saturazione gli studi concordano: i colori più saturi sono più attivanti. Lo dice l’equazione di Valdez e Mehrabian, e lo hanno confermato Wilms e Oberfeld (2018) con 27 colori presentati su un pannello LED, variando separatamente tinta, saturazione e luminosità, con 62 partecipanti: colori saturi e luminosi davano più attivazione, e l’attivazione cresceva passando dal blu e dal verde al rosso <span class="prova mis">misurato</span>.</p>
+<p>Sulla luminosità invece i due studi divergono. Per Valdez e Mehrabian un colore più luminoso è un po’ meno attivante; per Wilms e Oberfeld è più attivante. Entrambi trovano che i colori più luminosi siano più piacevoli <span class="prova dis">discusso</span>. Nella demo, alzando solo l’esposizione le due frecce vanno entrambe verso destra, ma una scende e l’altra sale.</p>
+
+<h2 id="tinte" data-short="Tinte">Le tinte e le loro associazioni</h2>
+<p>Jonauskaite e colleghi (2020) hanno chiesto a 4.598 persone di 30 nazioni, di 22 lingue madri, di associare 20 emozioni a 12 nomi di colore. Le associazioni risultano in gran parte universali, con una somiglianza media molto alta tra nazioni, ma con differenze locali, maggiori tra nazioni lontane per lingua e geografia <span class="prova mis">misurato</span>. Tra le associazioni più forti: il rosso con amore e rabbia, il giallo con la gioia, il nero e il grigio con la tristezza, il rosa con l’amore, il marrone con il disgusto, il bianco con il sollievo.</p>
+<p>Due cautele. Lo studio misura associazioni con <em>nomi</em> di colori, non reazioni a immagini; e la stessa tinta è legata a emozioni opposte, come il rosso ad amore e rabbia: a decidere quale emozione prevale sono il contesto e la storia.</p>
+<div class="box film"><b>Rimando: Traffic (Steven Soderbergh, 2000)</b>Il film intreccia tre storie, e Soderbergh, che firmava anche la fotografia, diede a ciascuna un trattamento cromatico riconoscibile: le scene in Messico hanno un giallo caldo e slavato, quelle a Washington e in Ohio un blu freddo. Lo scopo dichiarato era far capire subito allo spettatore in quale storia si trovasse; molti critici vi hanno letto anche un tono emotivo, caldo e stanco da una parte, freddo e severo dall’altra <span class="prova mes">regola di mestiere</span>. Le fonti non concordano su come sia stato ottenuto il look, se con filtri in ripresa o in telecinema.</div>
+
+<h2 id="chiave" data-short="Chiave alta e bassa">Chiave alta e chiave bassa</h2>
+<p>Nel linguaggio della fotografia di cinema, la <span class="t" data-t="highkey">chiave alta</span> è un’illuminazione chiara e morbida, con poche ombre e basso contrasto; la <span class="t" data-t="lowkey">chiave bassa</span> è un’illuminazione scura e contrastata, con ampie zone d’ombra. Per convenzione la prima si associa a commedia, leggerezza, sicurezza; la seconda a mistero, tensione, pericolo, come nel noir <span class="prova mes">regola di mestiere</span>. La convenzione è coerente con il legame tra chiaro e piacevole visto sopra, ma non risultano studi che misurino direttamente l’effetto emotivo della chiave d’illuminazione su un film.</p>
+<p>La chiave bassa lavora anche sull’attenzione: lascia poche zone illuminate, e quindi pochi punti dove lo sguardo può andare (<a href="luce-colore.html#isolamento">pagina 5</a>). Ciò che resta nell’ombra non si vede, e la scena lascia spazio a ciò che lo spettatore immagina.</p>
+<div class="box film"><b>Rimando: Il terzo uomo (The Third Man, Carol Reed, 1949)</b>Fotografia di Robert Krasker. Di notte, in una strada di Vienna, Holly Martins si accorge di qualcuno nascosto in un portone buio; una finestra si accende e la luce rivela per un istante il volto di Harry Lime, che tutti credevano morto. La chiave bassa nasconde il personaggio fino al momento scelto dal regista, e la luce improvvisa fa da rivelazione: un uso della luce al tempo stesso attentivo ed emotivo <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="forme" data-short="Curve e spigoli">Curve e spigoli</h2>
+<p>Bar e Neta (2006) hanno mostrato a dei partecipanti coppie di oggetti identici tranne che per il contorno, curvo o spigoloso: gli oggetti curvi piacevano di più. Gli autori hanno proposto che gli spigoli comunichino una possibile minaccia. Bertamini e colleghi (2016) hanno confermato la preferenza per le curve con forme astratte, ma non la spiegazione: le curve piacevano più anche delle linee rette, e non è emersa una tendenza a evitare gli angoli. Secondo loro piace la curvatura in sé <span class="prova mis">misurato</span>; il perché resta <span class="prova dis">discusso</span>.</p>
+<figure class="fig">
+  <div class="svgbox"><svg id="fo" viewBox="0 0 720 200" role="img" aria-label="Tre coppie di forme astratte, una curva e una spigolosa"></svg></div>
+  <figcaption>Tre coppie di forme con la stessa struttura generale: a sinistra di ogni coppia il contorno curvo, a destra quello spigoloso. Forme originali di questa pagina, non gli stimoli degli studi citati.</figcaption>
+</figure>
+<div class="box lavoro"><b>Il linguaggio delle forme</b>Nel design di creature, oggetti e ambienti si usa da tempo un vocabolario di forme: rotonde per ciò che è amichevole o innocuo, spigolose per ciò che è aggressivo o pericoloso. La preferenza misurata per le curve è coerente con questa pratica, che però resta una <span class="prova mes">regola di mestiere</span>: gli studi misurano quanto piace una forma, non quale emozione susciti in una scena.</div>
+
+<h2 id="scala" data-short="Scala e meraviglia">Scala e meraviglia</h2>
+<p>Keltner e Haidt (2003) hanno proposto che la <span class="t" data-t="meraviglia">meraviglia</span>, in inglese awe, nasca da due elementi: la percezione di qualcosa di vasto, fisicamente o concettualmente, e il bisogno di adattare i propri schemi mentali per comprenderlo. È una proposta teorica che ha dato avvio a molti studi successivi, in cui i paesaggi naturali risultano tra le esperienze che suscitano più spesso meraviglia. Al cinema la vastità si costruisce con la scala: figure piccole in uno spazio enorme, inquadrature larghe che restano sullo schermo a lungo <span class="prova mes">regola di mestiere</span>.</p>
+<div class="box film"><b>Rimando: Lawrence d’Arabia (Lawrence of Arabia, David Lean, 1962)</b>Il deserto è spesso inquadrato con figure minuscole in campi lunghissimi. Nella scena del pozzo, un punto tremolante appare all’orizzonte e impiega lunghi secondi ad avvicinarsi, fino a diventare Sherif Ali a cavallo. La scala e la durata dell’inquadratura costruiscono insieme vastità e attesa <span class="prova mes">regola di mestiere</span>. Per i VFX vale lo stesso: un set extension o un matte painting comunicano grandezza solo se lo spettatore ha un riferimento di scala, come una figura umana, e il tempo di esplorarlo (<a href="vfx.html#tempo">pagina 6</a>).</div>
+
+<h2 id="inquadratura" data-short="Angolazione e distanza">Angolazione e distanza della camera</h2>
+<p>Secondo la grammatica classica del cinema, una camera bassa che guarda il personaggio dal basso lo rende più forte, una camera alta lo rende più debole. Kraft (1987), con brevi storie per immagini fotografate da tre altezze, ha trovato effetti coerenti con questa regola sui giudizi dei partecipanti riguardo ai personaggi. Baranowski e Hecht (2018), con attori ripresi da camere più alte o più basse, hanno trovato che alzare o abbassare la camera cambiava il giudizio di affidabilità, ma non quello di attrattività né i giudizi di personalità; secondo gli autori l’effetto dipende molto dal contesto <span class="prova dis">discusso</span>.</p>
+<p>Per la distanza, Rooney e Bálint (2018) hanno mostrato a 136 spettatori la stessa scena montata con primi piani o con campi lunghi del personaggio. Con i primi piani di un’espressione triste gli spettatori riconoscevano di più gli stati mentali del personaggio, ma la loro capacità generale di farlo non cambiava: il primo piano dirige l’attenzione verso la mente del personaggio. È un primo studio a sostegno di una regola diffusa, quella che lega il primo piano al coinvolgimento emotivo <span class="prova mes">regola di mestiere</span>.</p>
+
+<h2 id="kuleshov" data-short="Effetto Kuleshov">L’effetto Kuleshov</h2>
+<p>Negli anni Venti il regista sovietico Lev Kuleshov montò lo stesso primo piano neutro dell’attore Ivan Mozžuchin con tre inquadrature diverse: un piatto di minestra, una bambina in una bara, una donna sdraiata su un divano. Secondo i resoconti dell’epoca, il pubblico lodò l’attore per l’espressione di fame, di dolore e di desiderio, che in realtà era sempre la stessa. Il film originale è andato perduto, e l’<span class="t" data-t="kuleshov">effetto Kuleshov</span> è stato a lungo tramandato più che misurato.</p>
+<p>Le repliche moderne non sono concordi. Prince e Hensley (1992) non trovarono l’effetto. Mobbs e colleghi (2006), con la risonanza magnetica funzionale, trovarono che volti neutri venivano giudicati in accordo con il contesto emotivo della scena precedente, con differenze anche nell’attività cerebrale. Barratt e colleghi (2016) e Calbi e colleghi (2017), con sequenze costruite come nel cinema moderno, trovarono un effetto significativo del contesto sulle valutazioni di valenza e attivazione del volto neutro <span class="prova dis">discusso</span>.</p>
+<div class="box lavoro"><b>Un elemento neutro prende il significato dal contesto</b>Se l’effetto esiste, vale anche per i VFX: un inserto neutro, un volto digitale poco espressivo, un elemento ambientale, viene letto alla luce delle inquadrature che lo circondano. La stessa nuvola, la stessa folla, lo stesso cielo possono sembrare minacciosi o sereni secondo ciò che li precede e li segue <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="lavoro" data-short="Per i VFX">Nei VFX</h2>
+<div class="box lavoro"><b>Un grade e un cielo cambiano il tono, non solo il look</b>Sostituire un cielo, cambiare la luce di un set extension o dare un grade a una sequenza sposta anche lo stato d’animo previsto: in laboratorio la luminosità è legata soprattutto alla piacevolezza e la saturazione all’attivazione. Conviene decidere il tono con la regia prima di scegliere i valori <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Il simbolismo dei colori è un’associazione, non una legge</b>Le associazioni tra colori ed emozioni sono in buona parte condivise tra culture, ma ogni colore ne ha più d’una, a volte opposte. Un colore funziona come segnale emotivo quando la storia e la coerenza della sequenza gli danno un significato, come nelle tre storie di <em>Traffic</em> <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Coerenza nella sequenza</b>Gli shot di una stessa scena vengono letti come un tutto, e un elemento che rompe la palette o la chiave d’illuminazione della sequenza attira lo sguardo come differenza (<a href="vfx.html#tradisce">pagina 6</a>) prima ancora di comunicare un’emozione <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="sintesi">In sintesi</h2>
+<ul>
+  <li>Valenza e attivazione sono i due assi con cui la maggior parte degli studi descrive lo stato d’animo.</li>
+  <li>Chiaro è associato a buono in modo automatico; la luminosità pesa soprattutto sulla piacevolezza.</li>
+  <li>La saturazione aumenta l’attivazione; l’effetto della luminosità sull’attivazione è discusso.</li>
+  <li>Le associazioni tra colori ed emozioni sono in buona parte universali ma non univoche.</li>
+  <li>Chiave alta e bassa, linguaggio delle forme e scala sono regole di mestiere coerenti con le misure, non misure dirette.</li>
+  <li>Angolazione della camera ed effetto Kuleshov hanno prove contrastanti; il primo piano dirige l’attenzione verso la mente del personaggio.</li>
+</ul>
+
+<h2 id="fonti">Fonti di questa pagina</h2>
+<ul class="fonti">
+  <li>Russell J. A. (1980). A circumplex model of affect. Journal of Personality and Social Psychology 39(6): 1161–1178.</li>
+  <li>Meier B. P., Robinson M. D., Clore G. L. (2004). Why good guys wear white: automatic inferences about stimulus valence based on brightness. Psychological Science 15(2): 82–87.</li>
+  <li>Meier B. P., Fetterman A. K., Robinson M. D. (2015). Black and white as valence cues: a large-scale replication effort of Meier, Robinson, and Clore (2004). Social Psychology 46(3): 174–178.</li>
+  <li>Valdez P., Mehrabian A. (1994). <a href="https://doi.org/10.1037/0096-3445.123.4.394">Effects of color on emotions</a>. Journal of Experimental Psychology: General 123(4): 394–409.</li>
+  <li>Wilms L., Oberfeld D. (2018). <a href="https://doi.org/10.1007/s00426-017-0880-8">Color and emotion: effects of hue, saturation, and brightness</a>. Psychological Research 82(5): 896–914.</li>
+  <li>Jonauskaite D. e altri 35 autori (2020). <a href="https://doi.org/10.1177/0956797620948810">Universal patterns in color-emotion associations are further shaped by linguistic and geographic proximity</a>. Psychological Science 31(10): 1245–1260.</li>
+  <li>Su Traffic: <a href="https://www.criterion.com/current/posts/203">Criterion Collection, Traffic: Border Wars</a>; <a href="https://catalog.afi.com/Catalog/moviedetails/53887">AFI Catalog</a>; <a href="https://www.livedesignonline.com/traffic-patterns">Live Design, Traffic Patterns</a>.</li>
+  <li>Bar M., Neta M. (2006). Humans prefer curved visual objects. Psychological Science 17(8): 645–648.</li>
+  <li>Bertamini M., Palumbo L., Gheorghes T. N., Galatsidas M. (2016). <a href="https://doi.org/10.1111/bjop.12132">Do observers like curvature or do they dislike angularity?</a> British Journal of Psychology 107(1): 154–178.</li>
+  <li>Keltner D., Haidt J. (2003). <a href="https://doi.org/10.1080/02699930302297">Approaching awe, a moral, spiritual, and aesthetic emotion</a>. Cognition and Emotion 17(2): 297–314.</li>
+  <li>Kraft R. N. (1987). <a href="https://doi.org/10.3758/BF03197032">The influence of camera angle on comprehension and retention of pictorial events</a>. Memory &amp; Cognition 15(4): 291–307.</li>
+  <li>Baranowski A. M., Hecht H. (2018). <a href="https://doi.org/10.1177/0276237417710762">Effect of camera angle on perception of trust and attractiveness</a>. Empirical Studies of the Arts 36(1): 90–100.</li>
+  <li>Rooney B., Bálint K. E. (2018). <a href="https://doi.org/10.3389/fpsyg.2017.02349">Watching more closely: shot scale affects film viewers’ theory of mind tendency but not ability</a>. Frontiers in Psychology 8: 2349.</li>
+  <li>Prince S., Hensley W. E. (1992). The Kuleshov effect: recreating the classic experiment. Cinema Journal 31(2): 59–75.</li>
+  <li>Mobbs D., Weiskopf N., Lau H. C., Featherstone E., Dolan R. J., Frith C. D. (2006). The Kuleshov effect: the influence of contextual framing on emotional attributions. Social Cognitive and Affective Neuroscience 1(2): 95–106.</li>
+  <li>Barratt D., Rédei A. C., Innes-Ker Å., van de Weijer J. (2016). Does the Kuleshov effect really exist? Revisiting a classic film experiment on facial expressions and emotional contexts. Perception 45(8): 847–874.</li>
+  <li>Calbi M., Heimann K., Barratt D., Siri F., Umiltà M. A., Gallese V. (2017). <a href="https://doi.org/10.3389/fpsyg.2017.01684">How context influences our perception of emotional faces: a behavioral study on the Kuleshov effect</a>. Frontiers in Psychology 8: 1684.</li>
+</ul>
+
+<nav class="pn" aria-label="Pagine"></nav>
+</div>
+</main>
+</div>
+<script src="assets/glossario.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/course.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+const press = (sel, attr, val) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b.getAttribute(attr) === val));
+
+/* ---------- grade della stanza e piano valenza/attivazione ---------- */
+{
+  const W = 960, H = 540, N = W * H;
+  const cv = $('em'), ctx = cv.getContext('2d');
+  const src = document.createElement('canvas'); src.width = W; src.height = H;
+  const sx = src.getContext('2d', { willReadFrequently: true });
+  Scene.draw(sx, W, H, 'stanza', {});
+  const sd = sx.getImageData(0, 0, W, H).data;
+  const LIN = new Float32Array(256); for (let i = 0; i < 256; i++) { const c = i / 255; LIN[i] = c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }
+  const vign = new Float32Array(N);
+  { const hd = Math.hypot(W / 2, H / 2); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const r = Math.hypot(x - W / 2, y - H / 2) / hd, t = Math.max(0, Math.min(1, (r - 0.35) / 0.65)); vign[y * W + x] = t * t * (3 - 2 * t); } }
+  const out = document.createElement('canvas'); out.width = W; out.height = H;
+  const ox = out.getContext('2d'), img = ox.createImageData(W, H), od = img.data;
+  const el = { exp: $('em-exp'), con: $('em-con'), sat: $('em-sat'), tmp: $('em-tmp'), vig: $('em-vig') };
+  const enc = v => v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055;
+  const ENC = new Float32Array(4097); for (let i = 0; i <= 4096; i++) ENC[i] = enc(i / 4096);
+  const encF = v => v >= 1 ? 1 : v <= 0 ? 0 : ENC[(v * 4096) | 0];
+
+  function grade(p, write) {
+    const g = 2 ** p.exp, kr = 1 + 0.16 * p.tmp, kb = 1 - 0.16 * p.tmp, kg = 1 + 0.02 * p.tmp, PIV = 0.4;
+    let sY = 0, sC = 0;
+    for (let i = 0, q = 0; i < N; i++, q += 4) {
+      let r = encF(LIN[sd[q]] * g * kr), gg = encF(LIN[sd[q + 1]] * g * kg), b = encF(LIN[sd[q + 2]] * g * kb);
+      r = PIV + (r - PIV) * p.con; gg = PIV + (gg - PIV) * p.con; b = PIV + (b - PIV) * p.con;
+      const l = 0.2126 * r + 0.7152 * gg + 0.0722 * b;
+      r = l + (r - l) * p.sat; gg = l + (gg - l) * p.sat; b = l + (b - l) * p.sat;
+      const v = 1 - p.vig * vign[i];
+      r = Math.min(1, Math.max(0, r * v)); gg = Math.min(1, Math.max(0, gg * v)); b = Math.min(1, Math.max(0, b * v));
+      sY += 0.2126 * r + 0.7152 * gg + 0.0722 * b; sC += Math.max(r, gg, b) - Math.min(r, gg, b);
+      if (write) { od[q] = r * 255; od[q + 1] = gg * 255; od[q + 2] = b * 255; od[q + 3] = 255; }
+    }
+    if (write) ox.putImageData(img, 0, 0);
+    return { Y: sY / N, C: sC / N };
+  }
+  const base = grade({ exp: 0, con: 1, sat: 1, tmp: 0, vig: 0 }, false);
+  const P = () => ({ exp: +el.exp.value, con: +el.con.value, sat: +el.sat.value, tmp: +el.tmp.value, vig: +el.vig.value });
+
+  function plane(vm, wo) {
+    const c = 150, s = 52, ax = (x, y) => [c + x * s, c - y * s];
+    const arrow = (v, col, dash) => {
+      const len = Math.hypot(v[0], v[1]);
+      if (len < 0.04) return `<circle cx="${c}" cy="${c}" r="5" fill="${col}"/>`;
+      const [x, y] = ax(v[0], v[1]), a = Math.atan2(c - y, x - c), h = 11;
+      const p1 = [x - h * Math.cos(a - 0.45), y + h * Math.sin(a - 0.45)], p2 = [x - h * Math.cos(a + 0.45), y + h * Math.sin(a + 0.45)];
+      return `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="3" ${dash ? 'stroke-dasharray="6 4"' : ''}/><path d="M${x},${y} L${p1} L${p2} Z" fill="${col}"/>`;
+    };
+    let g = `<rect x="10" y="10" width="280" height="280" rx="10" fill="var(--inset)"/>`;
+    g += `<line x1="20" x2="280" y1="${c}" y2="${c}" stroke="var(--line)"/><line y1="20" y2="280" x1="${c}" x2="${c}" stroke="var(--line)"/>`;
+    const t = (x, y, txt, anc = 'middle') => `<text x="${x}" y="${y}" font-size="12.5" text-anchor="${anc}" fill="var(--ink2)">${txt}</text>`;
+    g += t(c, 28, 'più attivazione') + t(c, 282, 'più calma') + t(276, c - 8, 'piacevole', 'end') + t(24, c - 8, 'spiacevole', 'start');
+    const lab = (x, y, txt) => `<text x="${x}" y="${y}" font-size="11.5" text-anchor="middle" fill="var(--ink2)" opacity=".8">${txt}</text>`;
+    g += lab(225, 70, 'entusiasmo') + lab(225, 238, 'serenità') + lab(75, 70, 'tensione') + lab(75, 238, 'tristezza');
+    g += arrow(wo, 'var(--cya)', true) + arrow(vm, 'var(--vio)', false);
+    $('em-plane').innerHTML = g;
+  }
+
+  function update() {
+    const p = P(), st = grade(p, true);
+    const dB = Math.max(-2, Math.min(2, (st.Y - base.Y) / 0.15)), dS = Math.max(-2, Math.min(2, (st.C - base.C) / 0.08));
+    const vm = [0.69 * dB + 0.22 * dS, -0.31 * dB + 0.6 * dS];
+    const wo = [0.5 * dB + 0.5 * dS, 0.5 * dB + 0.5 * dS + 0.3 * p.tmp];
+    const clamp = v => { const l = Math.hypot(v[0], v[1]); return l > 2.4 ? v.map(a => a * 2.4 / l) : v; };
+    plane(clamp(vm), clamp(wo));
+    const pct = (a, b) => { const v = Math.round((a / b - 1) * 100); return (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v) + '%'; };
+    $('em-stats').textContent = `luminosità media ${pct(st.Y, base.Y)} · saturazione media ${pct(st.C, base.C)}`;
+    const agree = Math.sign(Math.round(vm[1] * 10)) === Math.sign(Math.round(wo[1] * 10));
+    $('em-note').textContent = Math.hypot(...vm) < 0.04 && Math.hypot(...wo) < 0.04 ? 'Versione di riferimento: le frecce partono da qui.' : agree ? 'I due studi prevedono lo stesso verso per l’attivazione.' : 'I due studi prevedono versi opposti per l’attivazione: è il punto su cui non concordano.';
+    const fs = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v)) + ' stop';
+    $('em-exp-o').textContent = fs(p.exp); $('em-con-o').textContent = Math.round(p.con * 100) + '%'; $('em-sat-o').textContent = Math.round(p.sat * 100) + '%';
+    $('em-tmp-o').textContent = p.tmp === 0 ? 'neutra' : (p.tmp > 0 ? 'calda ' : 'fredda ') + Math.round(Math.abs(p.tmp) * 100) + '%'; $('em-vig-o').textContent = Math.round(p.vig * 100) + '%';
+    draw();
+  }
+  function draw() { ctx.drawImage(out, 0, 0, cv.width, cv.height); }
+  let pend = false; const req = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; update(); }); } };
+  Object.values(el).forEach(i => i.addEventListener('input', req));
+  const PRE = {
+    neutro: { exp: 0, con: 1, sat: 1, tmp: 0, vig: 0 },
+    alta: { exp: 1.1, con: 0.75, sat: 0.9, tmp: 0.1, vig: 0 },
+    bassa: { exp: -0.9, con: 1.45, sat: 0.85, tmp: -0.1, vig: 0.55 },
+    freddo: { exp: -0.3, con: 0.95, sat: 0.35, tmp: -0.8, vig: 0.2 },
+    caldo: { exp: 0.3, con: 1.1, sat: 1.5, tmp: 0.7, vig: 0.1 }
+  };
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => { const p = PRE[b.dataset.p]; Object.keys(el).forEach(k => el[k].value = p[k]); req(); }));
+  new ResizeObserver(() => { const w = Math.min(1600, Math.round(cv.clientWidth * (window.devicePixelRatio || 1))); if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * 9 / 16); draw(); } }).observe(cv);
+  update();
+}
+
+/* ---------- forme curve e spigolose ---------- */
+{
+  const svg = $('fo');
+  const star = (cx, cy, r1, r2, n, rot = 0) => { let d = ''; for (let i = 0; i < n * 2; i++) { const r = i % 2 ? r2 : r1, a = rot + i * Math.PI / n; d += (i ? 'L' : 'M') + (cx + r * Math.sin(a)).toFixed(1) + ',' + (cy - r * Math.cos(a)).toFixed(1); } return d + 'Z'; };
+  const blob = (cx, cy, r1, r2, n, rot = 0) => { const pts = []; for (let i = 0; i < n * 2; i++) { const r = i % 2 ? r2 : r1, a = rot + i * Math.PI / n; pts.push([cx + r * Math.sin(a), cy - r * Math.cos(a)]); } let d = ''; for (let i = 0; i < pts.length; i++) { const p0 = pts[i], p1 = pts[(i + 1) % pts.length], m = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; if (!i) { const pl = pts[pts.length - 1]; d += `M${((pl[0] + p0[0]) / 2).toFixed(1)},${((pl[1] + p0[1]) / 2).toFixed(1)}`; } d += `Q${p0[0].toFixed(1)},${p0[1].toFixed(1)} ${m[0].toFixed(1)},${m[1].toFixed(1)}`; } return d + 'Z'; };
+  const wave = (x0, y0, w, a, n, sharp) => { let d = `M${x0},${y0}`; const step = w / n; for (let i = 0; i < n; i++) { const x = x0 + i * step; d += sharp ? `L${x + step / 2},${y0 - a * (i % 2 ? -1 : 1)}L${x + step},${y0}` : `Q${x + step / 2},${y0 - 2 * a * (i % 2 ? -1 : 1)} ${x + step},${y0}`; } return d + `L${x0 + w},${y0 + 45}L${x0},${y0 + 45}Z`; };
+  const f = 'fill="var(--vio-soft)" stroke="var(--vio)" stroke-width="2.5" stroke-linejoin="round"';
+  const t = (x, txt) => `<text x="${x}" y="188" font-size="13" text-anchor="middle" fill="var(--ink2)">${txt}</text>`;
+  svg.innerHTML =
+    `<path d="${blob(60, 88, 58, 30, 5)}" ${f}/><path d="${star(175, 88, 58, 30, 5)}" ${f}/>` + t(60, 'curvo') + t(175, 'spigoloso') +
+    `<path d="${blob(300, 88, 52, 40, 7, 0.3)}" ${f}/><path d="${star(420, 88, 52, 40, 7, 0.3)}" ${f}/>` + t(300, 'curvo') + t(420, 'spigoloso') +
+    `<path d="${wave(500, 90, 90, 26, 4, false)}" ${f}/><path d="${wave(610, 90, 90, 26, 4, true)}" ${f}/>` + t(545, 'curvo') + t(655, 'spigoloso');
+}
+</script>
+</body>
+</html>

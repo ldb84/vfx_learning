@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosa sceglie il cervello</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:#fff;font-size:16px;background:rgba(15,15,25,.55)}
+.overlay[hidden]{display:none}
+.exbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 16px;background:var(--surf);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;font-size:14.5px}
+.exbar .st{color:var(--ink2);flex:1;min-width:12em}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+#gc-wrap{position:relative;aspect-ratio:16/9;background:var(--inset);border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}
+#gc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bars{display:grid;gap:8px;margin:12px 0}
+.bars .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;align-items:center;gap:10px;font-size:14.5px}
+.bars .b{height:18px;border-radius:4px;background:var(--cya)}
+.bars .r:nth-child(2) .b{background:var(--vio)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.bars .r{grid-template-columns:7.5em minmax(0,1fr) 4.8em;font-size:13.5px}}
+</style>
+</head>
+<body data-page="cervello.html">
+<header class="topbar"><b>Percezione visiva</b><button class="btn" type="button" aria-controls="side">Indice</button></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Indice del corso"></nav>
+<main class="main">
+
+<div class="col">
+<h1>Cosa sceglie il cervello</h1>
+<p class="lead">Lo sguardo non va solo dove l’immagine spicca: va dove serve a chi guarda. Scopi, aspettative, volti e direzione degli sguardi altrui decidono gran parte delle fissazioni, e tutto ciò che resta fuori dall’attenzione può cambiare o comparire senza che nessuno se ne accorga.</p>
+</div>
+
+<figure class="fig wide">
+  <div class="stage"><canvas id="cb" width="1280" height="720" aria-label="Prova di cecità al cambiamento: due versioni della stessa piazza che si alternano"></canvas>
+    <div class="overlay" id="cb-ov">Premendo «Avvia» le due versioni della piazza si alternano, separate da una breve schermata grigia.<br>Tra le due c’è una differenza grande: premere «L’ho visto» appena la si trova.</div></div>
+  <div class="exbar">
+    <button class="btn pri" id="cb-go" type="button">Avvia</button>
+    <button class="btn" id="cb-hit" type="button" disabled>L’ho visto</button>
+    <button class="btn" id="cb-show" type="button">Mostra dov’è</button>
+    <span class="timer" id="cb-t">0,0 s</span>
+    <span class="st" id="cb-st"></span>
+  </div>
+  <div class="ctrls" style="border-radius:0 0 12px 12px;margin-top:-1px">
+    <div class="ctrl">Tipo di cambiamento
+      <div class="seg" role="group" aria-label="Tipo di cambiamento">
+        <button class="btn" type="button" data-m="marg" aria-pressed="true">Interesse marginale</button>
+        <button class="btn" type="button" data-m="cent" aria-pressed="false">Interesse centrale</button>
+      </div>
+    </div>
+    <div class="ctrl">Controprova<label class="chk"><input id="cb-nogap" type="checkbox"> Senza la pausa grigia</label></div>
+  </div>
+  <figcaption>Le immagini restano 240 ms ciascuna, separate da 80 ms di grigio: sono i tempi usati da Rensink e colleghi (1996, 1997). Il cambiamento «marginale» riguarda una parte grande ma poco interessante della scena, quello «centrale» un elemento su cui l’attenzione va più facilmente. Togliendo la pausa grigia, il cambiamento salta subito all’occhio: la pausa nasconde il segnale di cambiamento che normalmente attira l’attenzione.</figcaption>
+</figure>
+
+<div class="col">
+<div class="goal"><b>In questa pagina</b>
+<ul>
+  <li>come lo scopo di chi guarda cambia il percorso degli occhi, anche al cinema;</li>
+  <li>perché volti, occhi e testo attirano lo sguardo quasi sempre;</li>
+  <li>come la direzione dello sguardo altrui sposta l’attenzione di chi guarda;</li>
+  <li>la tendenza a guardare il centro dell’immagine;</li>
+  <li>cosa non si vede quando l’attenzione è altrove: cecità da disattenzione e cecità al cambiamento.</li>
+</ul></div>
+
+<h2 id="compito">Il compito cambia lo sguardo</h2>
+<p>Negli anni Sessanta lo scienziato russo Alfred Yarbus registrò i movimenti degli occhi di un osservatore davanti al dipinto <em>Non aspettavano</em> di Il’ja Repin (1884–1888), che mostra un uomo che rientra a casa tra lo stupore della famiglia. Cambiando la domanda (stimare l’età delle persone, ricordare i vestiti, capire da quanto tempo l’uomo mancava) cambiava completamente il percorso dello sguardo. Il risultato, pubblicato nel 1967, è diventato uno dei più noti della psicologia della visione.</p>
+<p>I dati di Yarbus venivano da un solo osservatore. Repliche con più persone e strumenti moderni hanno confermato che il <span class="t" data-t="compito">compito</span> cambia in modo misurabile dove si guarda (DeAngelus e Pelz, 2009) <span class="prova mis">misurato</span>. Più controverso è il passo inverso, cioè capire quale compito una persona stesse svolgendo partendo dal solo percorso degli occhi: Greene, Liu e Wolfe (2012) non ci sono riusciti, mentre Borji e Itti (2014), con un altro metodo di analisi, ci sono riusciti appena sopra il caso, nel 34% dei casi contro il 25% atteso tirando a indovinare tra quattro compiti <span class="prova dis">discusso</span>.</p>
+<p>Al cinema il compito di solito è uno solo, seguire la storia, e il film guida lo sguardo con forza. Ma se il compito cambia, cambia anche lì. Hutson e colleghi (2017) hanno fatto vedere il celebre piano sequenza d’apertura di <em>L’infernale Quinlan</em> (<em>Touch of Evil</em>, Orson Welles, 1958) con due istruzioni diverse: guardarlo normalmente, oppure memorizzare i luoghi per disegnarne una mappa. Gli sguardi del secondo gruppo si sono spostati molto verso lo sfondo e i dettagli dell’ambiente, mentre cambiare quanto gli spettatori avevano capito della storia aveva prodotto differenze piccole <span class="prova mis">misurato</span>.</p>
+
+<h2 id="volti">Volti, occhi e testo <span class="prova mis">misurato</span></h2>
+<p>Alcuni contenuti attirano lo sguardo qualunque cosa si stia facendo. Cerf, Frady e Koch (2009) hanno registrato gli occhi di osservatori davanti a fotografie con volti, scritte e, come controllo, telefoni cellulari. In visione libera i volti venivano guardati 16,6 volte e le scritte 11,1 volte più di zone di pari grandezza e posizione. Evitare di guardarli era difficile anche quando era chiesto esplicitamente, e aggiungere al modello di salienza della pagina 2 una mappa dei volti e del testo ne migliorava molto le previsioni.</p>
+<p>All’interno dei volti lo sguardo va soprattutto agli occhi e alla bocca, come già si vedeva nei tracciati di Yarbus. Per questo un modello basato sui soli contrasti sbaglia quasi sempre sulle scene con persone: per l’immagine un volto è una macchia poco contrastata, per il cervello è la parte più importante della scena.</p>
+<div class="box film"><b>Rimando: la scena della mappa in Il petroliere (There Will Be Blood, Paul Thomas Anderson, 2007)</b>Una lunga inquadratura fissa con più personaggi attorno a un tavolo, analizzata dallo storico del cinema David Bordwell per come la messa in scena guida lo sguardo senza tagli. Tim Smith ha poi registrato gli occhi di 11 spettatori sulla stessa scena: gli sguardi saltano rapidamente da un volto all’altro seguendo chi parla, le mani e i gesti, e non passano quasi mai sui dettagli periferici (Smith, 2011). La scena sintetica di questa pagina non contiene volti riconoscibili: per provare l’effetto sul modello di salienza conviene caricare nella <a href="salienza.html">pagina 2</a> un fotogramma con persone.</div>
+
+<h2 id="direzione">Dove guardano gli altri</h2>
+<p>La direzione in cui guarda una persona sposta l’attenzione di chi la osserva verso lo stesso punto. Friesen e Kingstone (1998) mostravano al centro dello schermo un volto disegnato che guardava a destra o a sinistra, senza che questo indicasse dove sarebbe comparso il bersaglio. Le risposte erano comunque più rapide quando il bersaglio compariva dalla parte guardata: è l’<span class="t" data-t="cueing">orientamento guidato dallo sguardo</span>, un riflesso dell’<span class="t" data-t="nascosta">attenzione nascosta</span> <span class="prova mis">misurato</span>. Se gli occhi siano uno stimolo speciale è discusso: anche una freccia al centro dello schermo produce un effetto simile (Ristic, Friesen e Kingstone, 2002) <span class="prova dis">discusso</span>.</p>
+<figure class="fig">
+  <div id="gc-wrap"><svg id="gc" viewBox="0 0 800 450" role="img" aria-label="Prova dell'orientamento guidato dallo sguardo: un volto disegnato guarda a destra o a sinistra, poi compare un bersaglio"></svg></div>
+  <div class="exbar"><button class="btn" id="gc-go" type="button">Inizia la prova</button><button class="btn pri" id="gc-hit" type="button" disabled>Visto!</button><span class="st" id="gc-st">24 schermate. Guardare il volto al centro e premere «Visto!» (o la barra spaziatrice) appena compare il pallino viola, da qualunque parte.</span></div>
+  <div class="bars" id="gc-res" hidden></div>
+  <figcaption id="gc-cap">Lo sguardo del volto è casuale: indica la parte giusta solo metà delle volte. Il pallino compare 300 ms dopo che gli occhi si sono girati, uno degli intervalli usati da Friesen e Kingstone. Nell’esperimento originale la differenza tra le due condizioni era di qualche decina di millisecondi; con 24 schermate e uno schermo tattile il rumore delle misure può nasconderla.</figcaption>
+</figure>
+
+<h2 id="centro" data-short="Tendenza al centro">La tendenza a guardare il centro <span class="prova mis">misurato</span></h2>
+<p>Davanti a un’immagine le persone guardano il centro più dei bordi, quasi indipendentemente da cosa contiene. Tatler (2007) ha mostrato che questa <span class="t" data-t="centrale">tendenza al centro</span> non dipende dalla distribuzione dei contenuti nell’immagine né dal compito: appena l’immagine compare, il primo movimento degli occhi è verso il centro. Il peso di questa tendenza è grande: in un confronto su più compiti, i modelli di salienza spiegavano in media il 23% in meno della distribuzione delle fissazioni rispetto alla sola componente di tendenza al centro contenuta in quegli stessi modelli; le mappe di significato invece facevano meglio di entrambe (Hayes e Henderson, 2020).</p>
+<p>Al cinema la tendenza al centro si somma alle scelte di inquadratura, che spesso mettono il centro d’interesse vicino al centro del fotogramma.</p>
+
+<h2 id="disattenzione">Cecità da disattenzione <span class="prova mis">misurato</span></h2>
+<p>Quando l’attenzione è impegnata in un compito, eventi anche vistosi possono passare inosservati. Nel celebre esperimento di Simons e Chabris (1999) gli osservatori contavano i passaggi di palla di una squadra in un video; nel frattempo una persona travestita da gorilla attraversava la scena. Circa la metà dei partecipanti non l’ha vista. È la <span class="t" data-t="disattenzione">cecità da disattenzione</span>, già osservata negli anni Settanta da Ulric Neisser con una donna con l’ombrello al posto del gorilla.</p>
+<p>A sorprendere è anche la fiducia: in un sondaggio citato dagli stessi autori, il 90% delle persone era convinto che avrebbe notato il gorilla (Levin e Angelone, 2008, riportato in Simons, 2010).</p>
+
+<h2 id="cambiamento">Cecità al cambiamento <span class="prova mis">misurato</span></h2>
+<p>Quando un cambiamento avviene durante una pausa, una saccade, un battito di ciglia o un taglio, il <span class="t" data-t="transiente">segnale di cambiamento</span> che normalmente attira l’attenzione sul punto giusto viene coperto. Allora anche cambiamenti grandi diventano difficili da notare: è la <span class="t" data-t="cambiamento">cecità al cambiamento</span>.</p>
+<ul>
+  <li>Con il <span class="t" data-t="flicker">paradigma dello sfarfallio</span>, quello della demo in alto, Rensink, O’Regan e Clark (1997) hanno trovato tempi di scoperta fino a 20 secondi per cambiamenti grandi, ripetuti di continuo e attesi. I cambiamenti in zone di interesse marginale richiedevano più tempo di quelli in zone di interesse centrale.</li>
+  <li>In un esperimento con i cambiamenti durante i battiti di ciglia, gli osservatori non notavano il cambiamento in più del 40% dei casi anche quando lo stavano guardando direttamente, entro 1° dal punto cambiato (O’Regan e colleghi, 1997). Guardare non basta: serve l’attenzione.</li>
+  <li>Nella vita reale: una persona chiede indicazioni a un passante; due operai con una porta passano in mezzo, e dietro la porta la persona viene sostituita da un’altra. Circa la metà dei passanti non si è accorta dello scambio (Simons e Levin, 1998).</li>
+</ul>
+<div class="box film"><b>Rimando: gli errori di continuità</b>Levin e Simons (1997) hanno girato un breve dialogo tra due donne a tavola, inserendo tra un’inquadratura e l’altra nove errori di continuità: una sciarpa che cambia colore e poi sparisce, piatti che cambiano colore, mani che cambiano posizione. Alla fine, alla domanda se avessero notato cambiamenti, un solo partecipante ha riferito una vaga impressione sulla postura di un’attrice. In un altro filmato l’unico attore della scena veniva sostituito da un altro, vestito diversamente, tra un’inquadratura e la successiva: due terzi degli spettatori non se ne sono accorti. È la stessa ragione per cui molti errori di continuità nei film arrivano in sala senza che quasi nessuno li noti.</div>
+
+<h2 id="lavoro" data-short="Per cinema e VFX">Nel cinema e nei VFX</h2>
+<div class="box lavoro"><b>Volti e occhi: lì si guarda per primo</b>Su volti e occhi cade la maggior parte delle fissazioni, qualunque cosa succeda attorno. Un digital make-up, un ritocco della pelle, una sostituzione degli occhi o un difetto di integrazione vicino a un volto vengono guardati da quasi tutti gli spettatori, e a lungo: sono le parti dello shot che meritano più cura <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Testo nell’inquadratura</b>Le scritte attirano lo sguardo quasi quanto i volti, anche quando non c’entrano con la storia. Un’insegna leggibile, uno schermo acceso o un cartello in una set extension competono con l’azione. Se il testo non serve alla storia, conviene renderlo meno leggibile o toglierlo; se serve, conviene sapere che verrà letto <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Il compito di chi controlla</b>Chi rivede uno shot per trovare errori ha un compito diverso da chi segue la storia, e i suoi occhi vanno altrove, come nell’esperimento della mappa su <em>L’infernale Quinlan</em>. Un difetto che si conosce già è anche impossibile da «non vedere»: l’attenzione ci torna da sola. Per stimare cosa vedrà lo spettatore serve almeno una visione con il compito dello spettatore, possibilmente da parte di qualcuno che non sa dove sono i problemi <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Lo sguardo degli attori</b>Lo sguardo di un personaggio sposta l’attenzione dello spettatore nella stessa direzione. Un elemento VFX che compare dove un attore guarda verrà notato; uno che compare dalla parte opposta, mentre tutti guardano altrove, ha più probabilità di passare inosservato <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box limite"><b>Fin dove arriva la cecità al cambiamento</b>Gli esperimenti riguardano oggetti e dettagli, soprattutto in zone di interesse marginale, che cambiano tra un’inquadratura e l’altra. Non dicono che qualunque differenza tra shot passi inosservata: un cambiamento della luminosità o del colore di tutta l’inquadratura è un segnale di cambiamento forte, ed è il motivo per cui il grade deve essere coerente tra gli shot di una stessa scena.</div>
+
+<h2 id="sintesi">In sintesi</h2>
+<ul>
+  <li>Il compito di chi guarda cambia in modo misurabile il percorso degli occhi, anche davanti a un film.</li>
+  <li>Volti e testo attirano lo sguardo molto più di zone equivalenti, anche quando si cerca di evitarli; nei volti contano soprattutto occhi e bocca.</li>
+  <li>La direzione dello sguardo di una persona sposta automaticamente l’attenzione di chi la osserva.</li>
+  <li>Esiste una forte tendenza a guardare il centro dell’immagine, indipendente dai contenuti.</li>
+  <li>Ciò che è fuori dall’attenzione può comparire o cambiare senza essere notato, anche quando è grande, ripetuto o guardato direttamente.</li>
+</ul>
+
+<h2 id="fonti">Fonti di questa pagina</h2>
+<ul class="fonti">
+  <li>Yarbus A. L. (1967). Eye Movements and Vision. New York: Plenum Press.</li>
+  <li>DeAngelus M., Pelz J. B. (2009). Top-down control of eye movements: Yarbus revisited. Visual Cognition 17(6–7): 790–811.</li>
+  <li>Greene M. R., Liu T., Wolfe J. M. (2012). Reconsidering Yarbus: a failure to predict observers’ task from eye movement patterns. Vision Research 62: 1–8.</li>
+  <li>Borji A., Itti L. (2014). Defending Yarbus: eye movements reveal observers’ task. Journal of Vision 14(3): 29.</li>
+  <li>Hutson J. P., Smith T. J., Magliano J. P., Loschky L. C. (2017). <a href="https://doi.org/10.1186/s41235-017-0080-5">What is the role of the film viewer? The effects of narrative comprehension and viewing task on gaze control in film</a>. Cognitive Research: Principles and Implications 2: 46.</li>
+  <li>Cerf M., Frady E. P., Koch C. (2009). <a href="https://doi.org/10.1167/9.12.10">Faces and text attract gaze independent of the task: experimental data and computer model</a>. Journal of Vision 9(12): 10.</li>
+  <li>Smith T. J. (2011). <a href="https://www.davidbordwell.net/blog/2011/02/14/watching-you-watch-there-will-be-blood/">Watching you watch There Will Be Blood</a>. Blog Observations on film art di David Bordwell e Kristin Thompson.</li>
+  <li>Friesen C. K., Kingstone A. (1998). <a href="https://doi.org/10.3758/BF03208827">The eyes have it! Reflexive orienting is triggered by nonpredictive gaze</a>. Psychonomic Bulletin &amp; Review 5(3): 490–495.</li>
+  <li>Ristic J., Friesen C. K., Kingstone A. (2002). <a href="https://doi.org/10.3758/BF03196306">Are eyes special? It depends on how you look at it</a>. Psychonomic Bulletin &amp; Review 9(3): 507–513.</li>
+  <li>Tatler B. W. (2007). The central fixation bias in scene viewing: selecting an optimal viewing position independently of motor biases and image feature distributions. Journal of Vision 7(14): 4.</li>
+  <li>Hayes T. R., Henderson J. M. (2020). <a href="https://doi.org/10.3758/s13414-019-01849-7">Center bias outperforms image salience but not semantics in accounting for attention during scene viewing</a>. Attention, Perception, &amp; Psychophysics 82: 985–994.</li>
+  <li>Simons D. J., Chabris C. F. (1999). Gorillas in our midst: sustained inattentional blindness for dynamic events. Perception 28(9): 1059–1074.</li>
+  <li>Simons D. J. (2010). <a href="https://doi.org/10.1068/i0386">Monkeying around with the gorillas in our midst: familiarity with an inattentional-blindness task does not improve the detection of unexpected events</a>. i-Perception 1(1): 3–6.</li>
+  <li>Rensink R. A., O’Regan J. K., Clark J. J. (1997). <a href="https://doi.org/10.1111/j.1467-9280.1997.tb00427.x">To see or not to see: the need for attention to perceive changes in scenes</a>. Psychological Science 8(5): 368–373.</li>
+  <li>O’Regan J. K., Deubel H., Clark J. J., Rensink R. A. (1997). Picture changes during blinks: not seeing where you look and seeing where you don’t look. Investigative Ophthalmology &amp; Visual Science 38: S707 (comunicazione a congresso; versione estesa in Visual Cognition 7, 2000).</li>
+  <li>Simons D. J., Levin D. T. (1998). Failure to detect changes to people during a real-world interaction. Psychonomic Bulletin &amp; Review 5(4): 644–649.</li>
+  <li>Levin D. T., Simons D. J. (1997). <a href="https://doi.org/10.3758/BF03214339">Failure to detect changes to attended objects in motion pictures</a>. Psychonomic Bulletin &amp; Review 4(4): 501–506.</li>
+</ul>
+
+<nav class="pn" aria-label="Pagine"></nav>
+</div>
+</main>
+</div>
+<script src="assets/glossario.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/course.js"></script>
+<script>
+{
+  /* ---------- cecità al cambiamento con il paradigma dello sfarfallio ---------- */
+  const cv = document.getElementById('cb'), ctx = cv.getContext('2d');
+  const ov = document.getElementById('cb-ov'), go = document.getElementById('cb-go'), hit = document.getElementById('cb-hit'), show = document.getElementById('cb-show');
+  const tEl = document.getElementById('cb-t'), st = document.getElementById('cb-st'), nogap = document.getElementById('cb-nogap');
+  const A = document.createElement('canvas'), B = document.createElement('canvas');
+  let mode = 'marg', running = false, t0 = 0, timer = null, tick = null, phase = 0, reveal = false;
+  const region = () => mode === 'marg' ? { x: 0.47, y: 0.39, r: 0.075 } : { x: 0.612, y: 0.6, r: 0.07 };
+  function build() {
+    const W = cv.width, H = cv.height;
+    A.width = B.width = W; A.height = B.height = H;
+    Scene.draw(A.getContext('2d'), W, H, 'piazza', { ombrello: 'rosso' });
+    Scene.draw(B.getContext('2d'), W, H, 'piazza', mode === 'marg' ? { ombrello: 'rosso', senzaCupola: true } : { ombrello: 'nessuno' });
+  }
+  function paint(which) {
+    const W = cv.width, H = cv.height;
+    if (which === 'gap') { ctx.fillStyle = '#7f7f7f'; ctx.fillRect(0, 0, W, H); }
+    else ctx.drawImage(which === 'A' ? A : B, 0, 0);
+    if (reveal && which !== 'gap') {
+      const g = region(); ctx.save(); ctx.strokeStyle = '#7fe3f2'; ctx.lineWidth = Math.max(3, W * 0.004); ctx.setLineDash([10, 8]);
+      ctx.beginPath(); ctx.arc(g.x * W, g.y * H, g.r * W, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+  }
+  const seq = () => nogap.checked ? [['A', 240], ['B', 240]] : [['A', 240], ['gap', 80], ['B', 240], ['gap', 80]];
+  function step() {
+    const s = seq(); phase %= s.length;
+    const [w, d] = s[phase]; paint(w); phase++;
+    timer = setTimeout(step, d);
+  }
+  const fmt = v => v.toFixed(1).replace('.', ',') + ' s';
+  function start() {
+    stop(); reveal = false; build(); ov.hidden = true; running = true; phase = 0; t0 = performance.now();
+    hit.disabled = false; go.textContent = 'Ricomincia'; st.textContent = 'Cercare la differenza tra le due versioni.';
+    step(); tick = setInterval(() => { tEl.textContent = fmt((performance.now() - t0) / 1000); }, 100);
+  }
+  function stop() { running = false; clearTimeout(timer); clearInterval(tick); hit.disabled = true; }
+  hit.addEventListener('click', () => {
+    if (!running) return;
+    const s = (performance.now() - t0) / 1000; stop(); tEl.textContent = fmt(s);
+    st.textContent = `Trovato in ${fmt(s)}. «Mostra dov’è» per verificare.`; paint('A');
+  });
+  show.addEventListener('click', () => { reveal = true; if (!running) { ov.hidden = true; build(); paint('A'); } st.textContent = running ? 'Il cerchio indica la zona che cambia.' : st.textContent; });
+  go.addEventListener('click', start);
+  document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.m; document.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    stop(); reveal = false; build(); paint('A'); ov.hidden = false; tEl.textContent = '0,0 s'; st.textContent = ''; go.textContent = 'Avvia';
+  }));
+  function size() {
+    const w = Math.min(1600, Math.round(cv.clientWidth * (window.devicePixelRatio || 1)));
+    if (w > 0 && w !== cv.width) { cv.width = w; cv.height = Math.round(w * 9 / 16); build(); paint('A'); }
+  }
+  const roC = new ResizeObserver(size); roC.observe(cv);
+  build(); paint('A');
+
+  /* ---------- orientamento guidato dallo sguardo ---------- */
+  const svg = document.getElementById('gc'), gGo = document.getElementById('gc-go'), gHit = document.getElementById('gc-hit'), gSt = document.getElementById('gc-st'), res = document.getElementById('gc-res');
+  const face = dir => {
+    const dx = dir === 'L' ? -8 : dir === 'R' ? 8 : 0;
+    return `<g stroke="var(--ink)" stroke-width="4" fill="var(--surf)"><circle cx="400" cy="225" r="72"/></g>
+      <g fill="#fff" stroke="var(--ink)" stroke-width="3"><ellipse cx="372" cy="208" rx="17" ry="12"/><ellipse cx="428" cy="208" rx="17" ry="12"/></g>
+      <g fill="#1b1d24"><circle cx="${372 + dx}" cy="208" r="7"/><circle cx="${428 + dx}" cy="208" r="7"/></g>
+      <path d="M375 258 Q400 272 425 258" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+      <g fill="none" stroke="var(--line)" stroke-width="3"><rect x="90" y="195" width="60" height="60" rx="8"/><rect x="650" y="195" width="60" height="60" rx="8"/></g>`;
+  };
+  let trials = [], gi = 0, onset = 0, waiting = false, armed = false, tmo = [], data = [];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const clear = () => { tmo.forEach(clearTimeout); tmo = []; };
+  function trial() {
+    clear(); waiting = false; armed = true;
+    const t = trials[gi];
+    svg.innerHTML = face('C');
+    gSt.textContent = `Schermata ${gi + 1} di ${trials.length}`;
+    tmo.push(setTimeout(() => { svg.innerHTML = face(t.gaze); }, 700));
+    tmo.push(setTimeout(() => {
+      const x = t.side === 'L' ? 120 : 680;
+      svg.innerHTML = face(t.gaze) + `<circle cx="${x}" cy="225" r="16" fill="var(--vio)"/>`;
+      onset = performance.now(); waiting = true;
+      tmo.push(setTimeout(() => { if (waiting) { waiting = false; armed = false; next(); } }, 1500));
+    }, 1000));
+  }
+  function respond() {
+    if (!armed) return;
+    if (!waiting) { clear(); gSt.textContent = 'Troppo presto: la schermata riparte.'; tmo.push(setTimeout(trial, 700)); armed = false; return; }
+    waiting = false; armed = false; const rt = performance.now() - onset; const t = trials[gi];
+    svg.innerHTML = face(t.gaze);
+    if (rt >= 100 && rt <= 1200) data.push({ ok: t.gaze === t.side, rt });
+    next();
+  }
+  function next() { clear(); gi++; if (gi < trials.length) tmo.push(setTimeout(trial, 450)); else finish(); }
+  function finish() {
+    armed = false; gHit.disabled = true; svg.innerHTML = face('C'); gGo.textContent = 'Ripeti la prova';
+    const m = f => { const a = data.filter(f).map(d => d.rt); return a.length ? a.reduce((s, v) => s + v, 0) / a.length : NaN; };
+    const c = m(d => d.ok), i = m(d => !d.ok);
+    if (isNaN(c) || isNaN(i)) { gSt.textContent = 'Troppe risposte mancanti per calcolare le medie: conviene ripetere la prova.'; return; }
+    const mx = Math.max(c, i) * 1.1, f = v => Math.round(v).toLocaleString('it-IT') + ' ms';
+    res.hidden = false;
+    res.innerHTML = `<div class="r"><span>Sguardo verso il pallino</span><span class="b" style="width:${c / mx * 100}%"></span><span class="v">${f(c)}</span></div>
+      <div class="r"><span>Sguardo dalla parte opposta</span><span class="b" style="width:${i / mx * 100}%"></span><span class="v">${f(i)}</span></div>`;
+    const d = Math.round(i - c);
+    gSt.textContent = d > 0 ? `Differenza: ${d} ms a favore della parte guardata dal volto.` : `Differenza: ${d} ms. Questa volta l’effetto non è emerso: con poche schermate può succedere.`;
+  }
+  function begin() {
+    trials = shuffle([].concat(...['L', 'R'].map(g => ['L', 'R'].map(s => Array.from({ length: 6 }, () => ({ gaze: g, side: s })))).flat()));
+    gi = 0; data = []; res.hidden = true; gHit.disabled = false; gGo.textContent = 'Ricomincia'; trial();
+  }
+  gGo.addEventListener('click', begin);
+  gHit.addEventListener('click', respond);
+  document.addEventListener('keydown', e => { if (e.code === 'Space' && armed) { e.preventDefault(); respond(); } });
+  svg.innerHTML = face('C');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosa attira lo sguardo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.thumbs figure{margin:0}
+.thumbs canvas{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#000;transition:opacity .2s}
+.thumbs canvas.off{opacity:.3}
+.thumbs figcaption{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;background:rgba(15,15,25,.6);text-align:center;padding:16px}
+.msg[hidden]{display:none}
+.cs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:14px;color:var(--ink2);text-align:center;margin-top:6px}
+.cs3 b{color:var(--ink);display:block;font-weight:600}
+ol.pipe{list-style:none;counter-reset:p;padding:0;margin:16px 0}
+ol.pipe>li{counter-increment:p;position:relative;padding:0 0 18px 48px}
+ol.pipe>li::before{content:counter(p);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--vio-soft);color:var(--vio);font-weight:700;display:grid;place-items:center;font-size:15px}
+ol.pipe>li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+ol.pipe>li:last-child::after{display:none}
+ol.pipe b{display:block}
+#ex-wrap{position:relative;aspect-ratio:16/9;background:var(--inset);border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden}
+#ex{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+.exbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;background:var(--surf);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;font-size:14.5px}
+#ex-status{color:var(--ink2);flex:1;min-width:12em}
+@media(max-width:600px){.cs3{font-size:13px}.thumbs{gap:8px}}
+</style>
+</head>
+<body data-page="salienza.html">
+<header class="topbar"><b>Percezione visiva</b><button class="btn" type="button" aria-controls="side">Indice</button></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Indice del corso"></nav>
+<main class="main">
+
+<div class="col">
+<h1>Cosa attira lo sguardo da sé</h1>
+<p class="lead">Alcuni punti di un’immagine si fanno guardare prima ancora che il cervello sappia cosa rappresentano: sono quelli che differiscono da ciò che hanno intorno. Questa pagina spiega il meccanismo, dal singolo neurone al modello di calcolo, e lo mette alla prova su scene sintetiche e su un fotogramma qualunque.</p>
+</div>
+
+<figure class="fig wide">
+  <div class="stage"><canvas id="sal" width="1280" height="720" aria-label="Scena con la sua mappa di salienza e le fissazioni previste"></canvas><div class="msg" id="sal-msg" hidden></div></div>
+  <div class="ctrls">
+    <div class="ctrl">Scena
+      <div class="seg" id="sal-scene" role="group" aria-label="Scena">
+        <button class="btn" type="button" data-s="piazza" aria-pressed="true">Piazza</button>
+        <button class="btn" type="button" data-s="stanza" aria-pressed="false">Stanza</button>
+        <button class="btn" type="button" data-s="campo" aria-pressed="false">Campagna</button>
+        <button class="btn" type="button" data-s="barre" aria-pressed="false">Elemento estraneo</button>
+        <span class="btn file" id="sal-up-btn" aria-pressed="false">Carica un’immagine<input id="sal-up" type="file" accept="image/*" aria-label="Carica un'immagine dal computer"></span>
+      </div>
+      <label class="chk"><input id="sal-grey" type="checkbox"> Ombrello grigio (scena Piazza)</label>
+    </div>
+    <div class="ctrl">Vista
+      <div class="seg" id="sal-view" role="group" aria-label="Vista">
+        <button class="btn" type="button" data-v="img" aria-pressed="false">Immagine</button>
+        <button class="btn" type="button" data-v="over" aria-pressed="true">Sovrapposta</button>
+        <button class="btn" type="button" data-v="map" aria-pressed="false">Mappa</button>
+      </div>
+      <label for="sal-op">Opacità della mappa sovrapposta</label>
+      <div class="row"><input id="sal-op" type="range" min="0.2" max="1" step="0.05" value="0.85"><output id="sal-op-o">85%</output></div>
+    </div>
+    <div class="ctrl">Canali usati dal modello
+      <label class="chk"><input type="checkbox" data-c="I" checked> Intensità</label>
+      <label class="chk"><input type="checkbox" data-c="C" checked> Colore</label>
+      <label class="chk"><input type="checkbox" data-c="O" checked> Orientamento</label>
+      <label class="chk"><input id="sal-fix" type="checkbox" checked> Prime 5 fissazioni previste</label>
+    </div>
+  </div>
+  <div class="thumbs">
+    <figure><canvas id="th-I" width="256" height="144"></canvas><figcaption>Intensità: contrasti di luminosità</figcaption></figure>
+    <figure><canvas id="th-C" width="256" height="144"></canvas><figcaption>Colore: rosso contro verde, blu contro giallo</figcaption></figure>
+    <figure><canvas id="th-O" width="256" height="144"></canvas><figcaption>Orientamento: bordi con direzione diversa dai vicini</figcaption></figure>
+  </div>
+  <figcaption>Mappa di salienza calcolata in diretta da una versione semplificata del modello di Itti, Koch e Niebur (1998), spiegato nella sezione <a href="#modello">Il modello</a>. Le zone più chiare sono quelle che spiccano di più; i numeri danno l’ordine delle prime fissazioni previste. Le tre miniature mostrano il contributo di ciascun canale. Un’immagine caricata viene elaborata solo nel browser e non viene inviata né salvata.</figcaption>
+</figure>
+
+<div class="col">
+<div class="goal"><b>In questa pagina</b>
+<ul>
+  <li>la differenza tra ciò che attira lo sguardo per le caratteristiche dell’immagine e ciò che lo attira per gli scopi di chi guarda;</li>
+  <li>perché il sistema visivo registra differenze e non valori assoluti;</li>
+  <li>quali caratteristiche saltano all’occhio da sole (pop-out) e quali vanno cercate;</li>
+  <li>come funziona un modello di salienza, che cosa prevede bene e che cosa no;</li>
+  <li>perché comparse improvvise, movimento e sfarfallii sono i richiami più forti.</li>
+</ul></div>
+
+<h2 id="due">Due forze: dal basso e dall’alto</h2>
+<p>Lo sguardo è spinto da due forze. La <span class="t" data-t="bottomup">guida dal basso</span> (bottom-up) parte dalle caratteristiche dell’immagine: un punto molto più luminoso, di un colore diverso o in movimento attira l’occhio anche se non significa nulla. La <span class="t" data-t="topdown">guida dall’alto</span> (top-down) parte da chi guarda: cosa sta cercando, cosa si aspetta, cosa sa della scena.</p>
+<p>Questa pagina tratta la prima; la seconda è il tema della pagina 3. Nella realtà le due lavorano insieme. Nella teoria della ricerca guidata di Jeremy Wolfe, una delle più citate, si combinano in un’unica <span class="t" data-t="priorita">mappa di priorità</span>, e l’<span class="t" data-t="attenzione">attenzione</span> si sposta sul punto più alto di questa mappa circa 20 volte al secondo (Wolfe, 2021). Gli occhi invece fanno 3–4 fissazioni al secondo: l’attenzione esplora più in fretta dello sguardo, e lo sguardo la segue.</p>
+
+<h2 id="centro" data-short="Differenze, non quantità">Il neurone vede differenze, non quantità <span class="prova mis">misurato</span></h2>
+<p>Ogni neurone del sistema visivo risponde a una piccola zona del campo visivo, il suo <span class="t" data-t="recettivo">campo recettivo</span>. Negli anni Cinquanta Stephen Kuffler scoprì, nella retina del gatto, che molte cellule gangliari (quelle che portano il segnale dall’occhio al cervello) hanno un campo recettivo diviso in due: un centro e un anello attorno, con effetti opposti. Una cellula di questo tipo si attiva quando la luce cade al centro e si inibisce quando cade sull’anello (o il contrario). È l’organizzazione <span class="t" data-t="centrocontorno">centro-contorno</span> (Kuffler, 1953).</p>
+<figure class="fig">
+<div class="svgbox"><svg viewBox="0 0 720 230" role="img" aria-label="Tre campi recettivi centro-contorno colpiti da un punto di luce, da una luce uniforme e da un bordo, con la risposta del neurone">
+  <defs><clipPath id="c1"><circle cx="120" cy="90" r="72"/></clipPath><clipPath id="c3"><circle cx="600" cy="90" r="72"/></clipPath></defs>
+  <g>
+    <circle cx="120" cy="90" r="72" fill="var(--inset)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="360" cy="90" r="72" fill="var(--inset)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="600" cy="90" r="72" fill="var(--inset)" stroke="var(--line)" stroke-width="2"/>
+  </g>
+  <circle cx="120" cy="90" r="26" fill="#f2df9a"/>
+  <circle cx="360" cy="90" r="80" fill="#f2df9a" opacity=".85"/>
+  <rect x="520" y="10" width="72" height="160" fill="#f2df9a" opacity=".9" clip-path="url(#c3)"/>
+  <g fill="none" stroke="var(--cya)" stroke-width="2.5" stroke-dasharray="5 4">
+    <circle cx="120" cy="90" r="28"/><circle cx="360" cy="90" r="28"/><circle cx="600" cy="90" r="28"/>
+  </g>
+  <g fill="none" stroke="var(--ink2)" stroke-width="1.5"><circle cx="120" cy="90" r="72"/><circle cx="360" cy="90" r="72"/><circle cx="600" cy="90" r="72"/></g>
+  <g font-family="Inter, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#1b1d24" stroke="#ffffff" stroke-width="3" paint-order="stroke">
+    <text x="120" y="98">+</text><text x="168" y="62">−</text>
+    <text x="360" y="98">+</text><text x="408" y="62">−</text>
+    <text x="600" y="98">+</text><text x="648" y="62">−</text>
+  </g>
+  <g fill="var(--vio)"><rect x="60" y="186" width="120" height="16" rx="4"/><rect x="300" y="186" width="18" height="16" rx="4"/><rect x="540" y="186" width="58" height="16" rx="4"/></g>
+  <g fill="none" stroke="var(--line)"><rect x="60" y="186" width="120" height="16" rx="4"/><rect x="300" y="186" width="120" height="16" rx="4"/><rect x="540" y="186" width="120" height="16" rx="4"/></g>
+</svg></div>
+<div class="cs3"><div><b>Punto di luce solo al centro</b>risposta forte</div><div><b>Luce uniforme su centro e anello</b>risposta quasi nulla</div><div><b>Bordo che attraversa il campo</b>risposta intermedia</div></div>
+<figcaption>Schema di un campo recettivo centro-contorno: il centro (cerchio tratteggiato) eccita il neurone, l’anello lo inibisce. Le barre viola indicano la risposta, in proporzioni scelte per illustrare il principio. La luce uniforme, per quanto intensa, quasi non produce segnale.</figcaption>
+</figure>
+<p>Qualche anno dopo David Hubel e Torsten Wiesel trovarono, nella corteccia visiva primaria, neuroni che rispondono a bordi e linee con un orientamento preciso: alcuni ai verticali, altri agli orizzontali, altri agli obliqui (Hubel e Wiesel, 1959 e 1962; premio Nobel per la medicina nel 1981).</p>
+<p>La conseguenza è centrale per tutto il corso: al cervello arriva già una mappa di differenze locali, non una fotografia. Una zona uniforme manda poco segnale, un bordo o un punto diverso dai vicini ne manda molto. La <span class="t" data-t="salienza">salienza</span> di un punto è proprio questo: quanto differisce da ciò che lo circonda, in luminosità, colore, orientamento o movimento.</p>
+<div class="box lavoro"><b>Un’operazione nota a chi fa compositing</b>Un campo recettivo centro-contorno fa quello che in Nuke si ottiene sottraendo un blur ampio da un blur stretto della stessa immagine: restano solo le variazioni a una certa scala, mentre le zone uniformi vanno a zero. In elaborazione delle immagini si chiama differenza di gaussiane (DoG); è anche il cuore del modello di salienza descritto più avanti.</div>
+
+<h2 id="popout">Pop-out e ricerca visiva <span class="prova mis">misurato</span></h2>
+<p>Il modo classico per studiare cosa attira l’occhio è la <span class="t" data-t="ricerca">ricerca visiva</span>: si mostra un bersaglio in mezzo ad altri elementi, i <span class="t" data-t="distrattore">distrattori</span>, e si misura quanto tempo serve per trovarlo al crescere del loro numero. Il dato chiave è la <span class="t" data-t="pendenza">pendenza di ricerca</span>: quanti millisecondi in più costa ogni elemento aggiunto.</p>
+<ul>
+  <li>Se il bersaglio differisce dai distrattori per una sola caratteristica (<span class="t" data-t="caratteristica">ricerca per caratteristica</span>), come un elemento rosso tra elementi grigi, il tempo quasi non cresce con il numero di elementi: il bersaglio salta all’occhio. È il <span class="t" data-t="popout">pop-out</span>. Per convenzione si parla di ricerca efficiente sotto i 10 ms per elemento.</li>
+  <li>Se il bersaglio è definito da una combinazione di caratteristiche presenti anche nei distrattori (<span class="t" data-t="congiunzione">ricerca per congiunzione</span>), come una barretta rossa verticale tra rosse orizzontali e blu verticali, il tempo cresce di circa 20–30 ms per elemento quando il bersaglio c’è e di 40–60 ms quando manca (valori tipici riassunti da Wolfe, 1998). Quando manca bisogna controllare tutto; quando c’è, in media lo si trova a metà: da qui il rapporto di circa due a uno.</li>
+</ul>
+<p>Anne Treisman e Garry Gelade (1980) proposero su questi dati la <span class="t" data-t="fit">teoria dell’integrazione delle caratteristiche</span>: colore, orientamento, dimensione e simili vengono registrati in parallelo su tutta la scena, mentre per legare le caratteristiche in un oggetto serve l’attenzione, puntata su un elemento alla volta.</p>
+<div class="gal" id="gal"></div>
+<p class="cap">Ogni riquadro contiene un solo elemento diverso. Nei primi cinque lo si trova subito; nella congiunzione va cercato. Gli ultimi due mostrano l’<span class="t" data-t="asimmetria">asimmetria di ricerca</span>: la Q tra le O si trova subito, la O tra le Q no.</p>
+<p>L’asimmetria di ricerca fu descritta da Treisman e Souther (1985): trovare l’unico elemento che possiede una caratteristica in più, come il trattino della Q, è rapido; trovare l’unico a cui quella caratteristica manca è lento. La presenza di una caratteristica si rileva in parallelo, la sua assenza no.</p>
+<p>La divisione netta in due modi, parallelo e seriale, oggi è considerata troppo rigida <span class="prova dis">discusso</span>. Molte ricerche per congiunzione si sono rivelate più efficienti di quanto la teoria prevedesse (Wolfe, 2021): le caratteristiche semplici non bastano a far saltare all’occhio il bersaglio, ma guidano l’attenzione verso gli elementi giusti, per esempio solo verso quelli rossi. Le misure delle pendenze restano invece solide.</p>
+
+<h3>Prova la ricerca visiva</h3>
+<figure class="fig">
+  <div id="ex-wrap"><svg id="ex" viewBox="0 0 800 450" role="img" aria-label="Area della prova di ricerca visiva"></svg></div>
+  <div class="exbar"><button class="btn pri" id="ex-go" type="button">Inizia la prova</button><span id="ex-status">12 schermate: in ognuna va toccata la barretta rossa verticale, il più in fretta possibile.</span></div>
+  <div class="svgbox" id="ex-chart-box" style="height:260px;margin-top:14px" hidden><svg id="ex-chart" role="img" aria-label="Tempi medi di risposta per numero di elementi, nelle due condizioni"></svg></div>
+  <figcaption id="ex-cap">La prova alterna ricerca per caratteristica (bersaglio rosso tra barrette blu) e per congiunzione (bersaglio rosso verticale tra rosse orizzontali e blu verticali), con 6, 12 e 24 elementi, due schermate per combinazione. Alla fine compare il grafico dei tempi medi. Rosso e blu sono scelti al posto del classico rosso e verde per essere distinguibili anche con le forme più comuni di daltonismo.</figcaption>
+</figure>
+
+<h2 id="modello" data-short="Il modello">Il modello di salienza di Itti e Koch</h2>
+<p>Nel 1985 Christof Koch e Shimon Ullman proposero l’idea di una <span class="t" data-t="mappasal">mappa di salienza</span>: un’unica mappa che raccoglie, per ogni punto del campo visivo, quanto quel punto spicca, e che decide dove va l’attenzione. Nel 1998 Laurent Itti, Christof Koch ed Ernst Niebur ne pubblicarono una versione calcolabile su qualunque immagine, ancora oggi il punto di riferimento del settore. Funziona in sei passi:</p>
+<ol class="pipe">
+  <li><b>Canali.</b> L’immagine viene scomposta in tre tipi di informazione: intensità, colore (con due <span class="t" data-t="opponenti">canali opponenti</span>, rosso contro verde e blu contro giallo) e orientamento dei bordi in quattro direzioni (0°, 45°, 90°, 135°).</li>
+  <li><b>Scale.</b> Ogni canale viene calcolato a nove risoluzioni diverse, dall’immagine piena a versioni via via più piccole e sfocate.</li>
+  <li><b>Centro-contorno.</b> Per ogni canale si sottrae una versione grossolana (il contorno) da una più fine (il centro), come nel campo recettivo descritto sopra. Combinando scale diverse si ottengono 42 mappe: 6 per l’intensità, 12 per il colore, 24 per l’orientamento.</li>
+  <li><b>Normalizzazione.</b> Ogni mappa viene pesata con la <span class="t" data-t="normalizzazione">normalizzazione</span>: una mappa con un solo picco netto viene rafforzata, una con molti picchi simili viene indebolita. È il motivo per cui un ombrello rosso in una folla grigia conta, mentre un prato pieno di papaveri rossi no.</li>
+  <li><b>Mappa di salienza.</b> Le mappe di ogni canale vengono sommate in tre <span class="t" data-t="cospicuita">mappe di cospicuità</span>, che a loro volta vengono normalizzate e mediate in un’unica mappa di salienza.</li>
+  <li><b>Fissazioni.</b> Un meccanismo <span class="t" data-t="wta">winner-take-all</span> sceglie il punto più alto della mappa: è la prima fissazione prevista. Poi l’<span class="t" data-t="ior">inibizione di ritorno</span> spegne quella zona, e il punto più alto rimasto diventa la fissazione successiva.</li>
+</ol>
+<div class="formula">
+  <div class="f"><i>I</i> = <span class="frac"><span><i>r</i> + <i>g</i> + <i>b</i></span><span>3</span></span> &nbsp;&nbsp;&nbsp; <i>M</i>(<i>c</i>, <i>s</i>) = | <i>F</i>(<i>c</i>) − <i>F</i>(<i>s</i>) |</div>
+  <p class="legge"><b>Si legge:</b> I è uguale a erre più gi più bi, fratto tre. Emme di ci, esse è uguale al valore assoluto di effe di ci meno effe di esse.</p>
+  <dl>
+    <dt>I</dt><dd>intensità del pixel: la media semplice dei tre canali, come nel modello originale (non la luminanza pesata usata in compositing)</dd>
+    <dt>r, g, b</dt><dd>valori di rosso, verde e blu del pixel</dd>
+    <dt>F</dt><dd>un canale qualsiasi: intensità, uno dei due canali di colore o uno dei quattro orientamenti</dd>
+    <dt>c, s</dt><dd>scala del centro (fine) e scala del contorno (grossolana)</dd>
+    <dt>| … |</dt><dd>valore assoluto: conta quanto il centro differisce dal contorno, non in quale direzione</dd>
+    <dt>M(c, s)</dt><dd>la mappa di differenze centro-contorno per quella coppia di scale</dd>
+  </dl>
+</div>
+<div class="box limite"><b>La versione usata in questa pagina</b>Per calcolare la mappa in tempo reale la pagina usa una versione semplificata: lavora su una copia dell’immagine larga 256 pixel; ottiene le scale sfocando con gaussiane invece di rimpicciolire l’immagine; usa quattro coppie centro-contorno invece di sei, con sigma di 2 e 4 pixel per il centro e di 16, 32 e 64 pixel per il contorno (valori scelti per avvicinare i rapporti di scala dell’originale, da 1:8 a 1:16); ricava l’orientamento dalla direzione dei gradienti invece che da filtri di Gabor. L’inibizione di ritorno usa un raggio pari a 1/12 della larghezza dell’immagine, valore scelto per la demo. Il risultato è qualitativamente simile all’originale, non identico.</div>
+<p>Alcune prove da fare nella demo in alto:</p>
+<ul>
+  <li><strong>Piazza:</strong> con l’ombrello rosso il modello prevede una fissazione sull’ombrello; con l’ombrello grigio quella fissazione sparisce. La miniatura del colore mostra perché.</li>
+  <li><strong>Elemento estraneo:</strong> la barretta inclinata è il primo punto previsto. Spegnendo il canale dell’orientamento il picco sparisce, perché per intensità e colore la barretta è identica alle altre.</li>
+  <li><strong>Stanza:</strong> vince la finestra, il punto di contrasto di luminosità più forte. La figura seduta, che per una persona sarebbe il centro della scena, per il modello conta poco.</li>
+  <li><strong>Campagna:</strong> la casa rossa è l’unico elemento caldo e saturo tra verdi e azzurri.</li>
+</ul>
+
+<h2 id="movimento">Comparsa, movimento e sfarfallio</h2>
+<p>Il modello descritto sopra lavora su immagini ferme. Nelle immagini in movimento entrano in gioco richiami ancora più forti.</p>
+<ul>
+  <li><strong>La comparsa improvvisa</strong> di un oggetto dove prima non c’era nulla cattura l’attenzione in modo automatico: è la <span class="t" data-t="onset">comparsa improvvisa</span> studiata da Yantis e Jonides (1984) <span class="prova mis">misurato</span>.</li>
+  <li><strong>L’inizio di un movimento</strong> cattura l’attenzione (Abrams e Christ, 2003). Se anche un movimento già in corso la catturi è più controverso: alcuni esperimenti dicono di no, altri di sì (Franconeri e Simons, 2005) <span class="prova dis">discusso</span>.</li>
+  <li><strong>Un cambiamento improvviso di luminosità</strong> salta all’occhio; un cambiamento di solo colore, a parità di luminanza (<span class="t" data-t="equiluminante">equiluminante</span>), in un esperimento di Theeuwes (1995) no. Uno studio successivo ha trovato una cattura anche con il solo cambio di colore, in condizioni diverse (Lu e Zhou, 2005) <span class="prova dis">discusso</span>.</li>
+</ul>
+<p>Negli studi con eye-tracking su video, le caratteristiche dinamiche prevedono lo sguardo meglio di quelle statiche. Su 50 clip e quasi 12.000 saccadi, movimento e cambiamenti nel tempo si sono rivelati predittori più forti di colore, intensità e orientamento (Itti, 2005); in clip montate con tagli casuali, le caratteristiche dinamiche prevedevano soprattutto le saccadi subito dopo ogni taglio, quando gli spettatori guardavano tutti lo stesso punto (Carmi e Itti, 2006) <span class="prova mis">misurato</span>.</p>
+
+<h2 id="limiti">I limiti della salienza</h2>
+<p>Un modello di salienza prevede dove andrà lo sguardo molto meglio del caso, ma ignora una cosa fondamentale: il significato. Henderson e Hayes (2017) hanno fatto valutare a molti osservatori quanto fosse «ricca di significato» ogni piccola zona di una serie di fotografie, ottenendo delle <span class="t" data-t="significato">mappe di significato</span>. Poi le hanno confrontate con lo sguardo reale di altre persone: sia il significato sia la salienza prevedevano dove cadevano le fissazioni, ma tolta la parte in cui le due mappe coincidevano, solo il significato spiegava ancora una parte dello sguardo <span class="prova mis">misurato</span>.</p>
+<div class="box limite"><b>Una prova con un fotogramma proprio</b>Caricando nella demo un fotogramma con un volto, il modello di solito non lo mette al primo posto, a meno che non sia anche il punto più contrastato. Una persona invece guarda quasi sempre i volti, e dentro i volti gli occhi. La differenza tra le due cose è il tema della pagina 3.</div>
+<p>La salienza va quindi intesa come la spinta di base che l’immagine esercita sullo sguardo, a parità di tutto il resto: conta di più nei primi istanti dopo un taglio, nelle zone dove il significato non dice nulla, e quando chi guarda non sta cercando qualcosa di preciso.</p>
+
+<h2 id="lavoro" data-short="Per cinema e VFX">Nel cinema e nei VFX</h2>
+<div class="box film"><b>Rimando: il cappotto rosso di Schindler’s List (Steven Spielberg, 1993)</b>Il film è in bianco e nero. Nella sequenza della liquidazione del ghetto di Cracovia una bambina attraversa la folla con un cappotto rosso, l’unico colore dell’inquadratura. È un elemento con una sola caratteristica diversa da tutto il resto, come nella ricerca per caratteristica: lo sguardo lo trova subito anche nella confusione della scena. Il colore però porta anche un significato, che il film riprende più avanti, e qui la guida dal basso e quella dall’alto si sommano. La scena sintetica costruita sullo stesso principio è la Piazza della demo, con l’ombrello rosso da accendere e spegnere.</div>
+<div class="box lavoro"><b>Contrasto locale, non valore assoluto</b>Un elemento non è saliente perché è luminoso, ma perché è diverso da ciò che ha intorno: lo stesso bianco sparisce in un plate innevato e salta all’occhio in uno notturno. Per un elemento che deve integrarsi conta quindi il contrasto con il suo intorno nel plate, più dei suoi valori presi da soli. Il meccanismo è misurato; l’applicazione al comp è una deduzione <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Il punto caldo che non dovrebbe esserci</b>Un riflesso speculare, un bordo troppo chiaro, un’alta luce tagliata in una set extension sono picchi di contrasto locale: attirano l’occhio indipendentemente da cosa sono. Caricare un fotogramma del comp nella demo e controllare dove cadono i picchi della mappa è un modo rapido per scoprire un richiamo involontario. Il modello non conosce volti e significato, quindi va letto come un controllo dei soli contrasti <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Sfarfallii e comparse</b>Comparse improvvise e cambiamenti di luminosità catturano l’attenzione in modo automatico, e la periferia è molto sensibile agli sfarfallii (<a href="occhio.html#periferia">pagina 1</a>). Un difetto che sfarfalla, come un fotogramma con una grana diversa o un bordo che salta, è quindi tra i più facili da notare anche fuori dal centro d’interesse. Il meccanismo è misurato in laboratorio; l’estensione ai difetti di compositing è una deduzione <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="sintesi">In sintesi</h2>
+<ul>
+  <li>Lo sguardo è guidato dal basso, dalle caratteristiche dell’immagine, e dall’alto, dagli scopi di chi guarda; questa pagina riguarda la prima forza.</li>
+  <li>Il sistema visivo registra differenze locali, non valori assoluti: la salienza è la differenza di un punto dal suo intorno.</li>
+  <li>Un elemento diverso per una sola caratteristica (colore, orientamento, luminosità, dimensione, movimento) salta all’occhio; una combinazione di caratteristiche va cercata.</li>
+  <li>Il modello di Itti e Koch calcola la salienza con canali, differenze centro-contorno e normalizzazione, e prevede l’ordine delle fissazioni.</li>
+  <li>Nelle immagini in movimento comparse, inizio dei movimenti e cambiamenti di luminosità sono i richiami più forti.</li>
+  <li>Il significato conta più della salienza quando le due cose divergono: un modello di salienza non sa cosa sia un volto.</li>
+</ul>
+
+<h2 id="fonti">Fonti di questa pagina</h2>
+<ul class="fonti">
+  <li>Wolfe J. M. (2021). <a href="https://doi.org/10.3758/s13423-020-01859-9">Guided Search 6.0: an updated model of visual search</a>. Psychonomic Bulletin &amp; Review 28(4): 1060–1092.</li>
+  <li>Kuffler S. W. (1953). Discharge patterns and functional organization of mammalian retina. Journal of Neurophysiology 16(1): 37–68.</li>
+  <li>Hubel D. H., Wiesel T. N. (1959). Receptive fields of single neurones in the cat’s striate cortex. Journal of Physiology 148(3): 574–591. — (1962). Receptive fields, binocular interaction and functional architecture in the cat’s visual cortex. Journal of Physiology 160(1): 106–154.</li>
+  <li>Treisman A. M., Gelade G. (1980). A feature-integration theory of attention. Cognitive Psychology 12(1): 97–136.</li>
+  <li>Treisman A., Souther J. (1985). <a href="https://doi.org/10.1037/0096-3445.114.3.285">Search asymmetry: a diagnostic for preattentive processing of separable features</a>. Journal of Experimental Psychology: General 114(3): 285–310.</li>
+  <li>Wolfe J. M. (1998). What can 1 million trials tell us about visual search? Psychological Science 9(1): 33–39.</li>
+  <li>Koch C., Ullman S. (1985). Shifts in selective visual attention: towards the underlying neural circuitry. Human Neurobiology 4(4): 219–227.</li>
+  <li>Itti L., Koch C., Niebur E. (1998). A model of saliency-based visual attention for rapid scene analysis. IEEE Transactions on Pattern Analysis and Machine Intelligence 20(11): 1254–1259.</li>
+  <li>Yantis S., Jonides J. (1984). <a href="https://doi.org/10.1037/0096-1523.10.5.601">Abrupt visual onsets and selective attention: evidence from visual search</a>. Journal of Experimental Psychology: Human Perception and Performance 10(5): 601–621.</li>
+  <li>Abrams R. A., Christ S. E. (2003). <a href="https://doi.org/10.1111/1467-9280.01458">Motion onset captures attention</a>. Psychological Science 14(5): 427–432.</li>
+  <li>Franconeri S. L., Simons D. J. (2005). <a href="https://doi.org/10.3758/BF03193623">The dynamic events that capture visual attention: a reply to Abrams and Christ (2005)</a>. Perception &amp; Psychophysics 67(6): 962–966.</li>
+  <li>Theeuwes J. (1995). <a href="https://doi.org/10.3758/BF03213269">Abrupt luminance change pops out; abrupt color change does not</a>. Perception &amp; Psychophysics 57(5): 637–644.</li>
+  <li>Lu S., Zhou K. (2005). Stimulus-driven attentional capture by equiluminant color change. Psychonomic Bulletin &amp; Review 12(3): 567–572.</li>
+  <li>Itti L. (2005). Quantifying the contribution of low-level saliency to human eye movements in dynamic scenes. Visual Cognition 12(6): 1093–1123.</li>
+  <li>Carmi R., Itti L. (2006). <a href="https://doi.org/10.1016/j.visres.2006.08.019">Visual causes versus correlates of attentional selection in dynamic scenes</a>. Vision Research 46(26): 4333–4345.</li>
+  <li>Henderson J. M., Hayes T. R. (2017). <a href="https://doi.org/10.1038/s41562-017-0208-0">Meaning-based guidance of attention in scenes as revealed by meaning maps</a>. Nature Human Behaviour 1(10): 743–747.</li>
+</ul>
+
+<nav class="pn" aria-label="Pagine"></nav>
+</div>
+</main>
+</div>
+<script src="assets/glossario.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/salienza.js"></script>
+<script src="assets/course.js"></script>
+<script>
+{
+  /* ---------- demo della mappa di salienza ---------- */
+  const cv = document.getElementById('sal'), ctx = cv.getContext('2d'), msg = document.getElementById('sal-msg');
+  const op = document.getElementById('sal-op'), fixOn = document.getElementById('sal-fix'), grey = document.getElementById('sal-grey');
+  const chan = { I: 1, C: 1, O: 1 };
+  let scene = 'piazza', view = 'over', upload = null, res = null;
+  const work = document.createElement('canvas');
+  const small = document.createElement('canvas');
+  function source() {
+    if (scene === 'upload' && upload) {
+      const a = Math.min(2, Math.max(0.3, upload.naturalHeight / upload.naturalWidth));
+      work.width = 960; work.height = Math.round(960 * a);
+      work.getContext('2d').drawImage(upload, 0, 0, work.width, work.height);
+    } else {
+      work.width = 960; work.height = 540;
+      Scene.draw(work.getContext('2d'), 960, 540, scene, { ombrello: grey.checked ? 'grigio' : 'rosso' });
+    }
+  }
+  function compute() {
+    source();
+    const w = 256, h = Math.max(24, Math.round(256 * work.height / work.width));
+    small.width = w; small.height = h;
+    const sx = small.getContext('2d', { willReadFrequently: true });
+    sx.drawImage(work, 0, 0, w, h);
+    res = Salienza.compute(sx.getImageData(0, 0, w, h), { canali: chan, fissazioni: 5 });
+    res.map = Salienza.mapCanvas(res.S, w, h);
+    ['I', 'C', 'O'].forEach(k => {
+      const t = document.getElementById('th-' + k); t.width = w; t.height = h;
+      t.getContext('2d').drawImage(Salienza.mapCanvas(res[k], w, h), 0, 0);
+      t.classList.toggle('off', !chan[k]);
+    });
+    size(true);
+  }
+  function draw() {
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    msg.hidden = res.active > 0;
+    if (!res.active) msg.textContent = 'Nessun canale attivo: il modello non ha nulla da confrontare.';
+    if (view !== 'map' || !res.active) ctx.drawImage(work, 0, 0, W, H);
+    if (res.active && view === 'map') ctx.drawImage(res.map, 0, 0, W, H);
+    if (res.active && view === 'over') { ctx.fillStyle = 'rgba(10,10,22,.45)'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = +op.value; ctx.globalCompositeOperation = 'screen'; ctx.drawImage(res.map, 0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
+    if (res.active && fixOn.checked) Salienza.drawFix(ctx, res.fix, W, H, '#7fe3f2');
+    document.getElementById('sal-op-o').textContent = Math.round(op.value * 100) + '%';
+  }
+  function size(force) {
+    const w = Math.min(1600, Math.round(cv.clientWidth * (window.devicePixelRatio || 1)));
+    const h = Math.round(w * work.height / work.width);
+    if (w > 0 && (force || w !== cv.width || h !== cv.height)) { cv.width = w; cv.height = h; }
+    if (res) draw();
+  }
+  const roS = new ResizeObserver(() => size(false)); roS.observe(cv);
+  const press = (group, attr, val) => document.querySelectorAll(`#${group} [${attr}]`).forEach(b => b.setAttribute('aria-pressed', b.getAttribute(attr) === val));
+  document.querySelectorAll('#sal-scene [data-s]').forEach(b => b.addEventListener('click', () => { scene = b.dataset.s; press('sal-scene', 'data-s', scene); document.getElementById('sal-up-btn').setAttribute('aria-pressed', 'false'); compute(); }));
+  document.querySelectorAll('#sal-view [data-v]').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; press('sal-view', 'data-v', view); draw(); }));
+  document.querySelectorAll('[data-c]').forEach(c => c.addEventListener('change', () => { chan[c.dataset.c] = c.checked ? 1 : 0; compute(); }));
+  grey.addEventListener('change', () => { if (scene === 'piazza') compute(); });
+  op.addEventListener('input', draw); fixOn.addEventListener('change', draw);
+  document.getElementById('sal-up').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (!/^image\//.test(f.type)) { msg.hidden = false; msg.textContent = 'Il file scelto non è un’immagine.'; return; }
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => { upload = im; scene = 'upload'; press('sal-scene', 'data-s', ''); document.getElementById('sal-up-btn').setAttribute('aria-pressed', 'true'); compute(); };
+    im.onerror = () => { msg.hidden = false; msg.textContent = 'Questa immagine non si riesce ad aprire nel browser: provare con un JPEG o un PNG.'; };
+    im.src = url;
+  });
+  compute();
+
+  /* ---------- galleria del pop-out ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rnd = seed => { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+  const spots = (seed, n = 24) => { const r = rnd(seed), out = []; for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) out.push([22 + i * 39 + (r() - 0.5) * 14, 22 + j * 36 + (r() - 0.5) * 10]); return out.slice(0, n); };
+  const G = '#8b93a6', R = '#e0443e', B = '#4a8fe0';
+  const bar = (x, y, a, c, len = 22) => `<rect x="${x - 3}" y="${y - len / 2}" width="6" height="${len}" rx="2" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`;
+  const panels = [
+    { cap: '<b>Colore</b>: salta all’occhio', svg: s => s.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${i === 15 ? R : G}"/>`).join('') },
+    { cap: '<b>Orientamento</b>: salta all’occhio', svg: s => s.map((p, i) => bar(p[0], p[1], i === 9 ? 45 : 0, G)).join('') },
+    { cap: '<b>Luminosità</b>: salta all’occhio', svg: s => s.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${i === 20 ? '#eef1f7' : '#626a7c'}"/>`).join('') },
+    { cap: '<b>Dimensione</b>: salta all’occhio', svg: s => s.map((p, i) => i === 4 ? `<rect x="${p[0] - 11}" y="${p[1] - 11}" width="22" height="22" rx="2" fill="${G}"/>` : `<rect x="${p[0] - 6}" y="${p[1] - 6}" width="12" height="12" rx="2" fill="${G}"/>`).join('') },
+    { cap: '<b>Movimento</b>: salta all’occhio' + (reduce ? ' (animazione spenta per le impostazioni del sistema)' : ''), svg: s => s.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${G}">${i === 17 && !reduce ? '<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="0.9s" repeatCount="indefinite"/>' : ''}</circle>`).join('') },
+    { cap: '<b>Congiunzione</b>: va cercato (rosso e verticale)', svg: s => s.map((p, i) => i === 13 ? bar(p[0], p[1], 0, R) : i % 2 ? bar(p[0], p[1], 90, R) : bar(p[0], p[1], 0, B)).join('') },
+    { cap: '<b>Q tra le O</b>: salta all’occhio', svg: s => s.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="none" stroke="${G}" stroke-width="2.5"/>` + (i === 10 ? `<line x1="${p[0] + 3}" y1="${p[1] + 3}" x2="${p[0] + 10}" y2="${p[1] + 10}" stroke="${G}" stroke-width="2.5"/>` : '')).join('') },
+    { cap: '<b>O tra le Q</b>: va cercata', svg: s => s.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="none" stroke="${G}" stroke-width="2.5"/>` + (i === 19 ? '' : `<line x1="${p[0] + 3}" y1="${p[1] + 3}" x2="${p[0] + 10}" y2="${p[1] + 10}" stroke="${G}" stroke-width="2.5"/>`)).join('') }
+  ];
+  document.getElementById('gal').innerHTML = panels.map((p, k) => `<figure><svg viewBox="0 0 240 150" role="img" aria-label="${p.cap.replace(/<[^>]+>/g, '')}">${p.svg(spots(101 + k * 37))}</svg><figcaption>${p.cap}</figcaption></figure>`).join('');
+
+  /* ---------- prova di ricerca visiva ---------- */
+  const ex = document.getElementById('ex'), st = document.getElementById('ex-status'), go = document.getElementById('ex-go');
+  const chartBox = document.getElementById('ex-chart-box'), chart = document.getElementById('ex-chart');
+  const SIZES = [6, 12, 24];
+  let trials = [], ti = 0, t0 = 0, target = null, active = false, errors = 0, results = [];
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cross = '<g stroke="var(--ink)" stroke-width="3"><line x1="388" y1="225" x2="412" y2="225"/><line x1="400" y1="213" x2="400" y2="237"/></g>';
+  function showTrial() {
+    active = false;
+    const { c, n } = trials[ti];
+    ex.innerHTML = cross;
+    st.textContent = `Schermata ${ti + 1} di ${trials.length}: guardare la croce, poi toccare la barretta rossa verticale.`;
+    setTimeout(() => {
+      const cells = shuffle([...Array(60).keys()]).slice(0, n);
+      let s = '';
+      cells.forEach((cell, k) => {
+        const x = 50 + (cell % 10) * 78 + (Math.random() - 0.5) * 26, y = 45 + Math.floor(cell / 10) * 72 + (Math.random() - 0.5) * 20;
+        if (k === 0) { target = [x, y]; s += bar(x, y, 0, R, 40); }
+        else if (c === 'car') s += bar(x, y, 0, B, 40);
+        else s += k % 2 ? bar(x, y, 90, R, 40) : bar(x, y, 0, B, 40);
+      });
+      ex.innerHTML = s; t0 = performance.now(); active = true;
+    }, 700);
+  }
+  ex.addEventListener('pointerdown', e => {
+    if (!active) return;
+    const pt = ex.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(ex.getScreenCTM().inverse());
+    if (Math.hypot(p.x - target[0], p.y - target[1]) < 34) {
+      results.push({ ...trials[ti], rt: performance.now() - t0 });
+      ti++;
+      if (ti < trials.length) showTrial(); else finish();
+    } else errors++;
+  });
+  function start() {
+    trials = shuffle(['car', 'con'].flatMap(c => SIZES.flatMap(n => [{ c, n }, { c, n }])));
+    ti = 0; errors = 0; results = []; chartBox.hidden = true; go.textContent = 'Ricomincia'; showTrial();
+  }
+  go.addEventListener('click', start);
+  // schermata d'esempio prima di iniziare (non interattiva)
+  (() => {
+    const r = rnd(7), cells = shuffle([...Array(60).keys()]).slice(0, 24);
+    ex.innerHTML = cells.map((cell, k) => { const x = 50 + (cell % 10) * 78 + (r() - 0.5) * 26, y = 45 + Math.floor(cell / 10) * 72 + (r() - 0.5) * 20; return k === 0 ? bar(x, y, 0, R, 40) : k % 2 ? bar(x, y, 90, R, 40) : bar(x, y, 0, B, 40); }).join('') +
+      '<rect x="0" y="0" width="800" height="450" fill="var(--inset)" opacity=".55"/><text x="400" y="232" text-anchor="middle" font-size="22" font-weight="600" fill="var(--ink)" style="paint-order:stroke;stroke:var(--inset);stroke-width:6px">Esempio: congiunzione con 24 elementi</text>';
+  })();
+  const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+  const slope = pts => { const mx = mean(pts.map(p => p[0])), my = mean(pts.map(p => p[1])); let a = 0, b = 0; pts.forEach(([x, y]) => { a += (x - mx) * (y - my); b += (x - mx) ** 2; }); return a / b; };
+  let series = null;
+  function finish() {
+    active = false; ex.innerHTML = '';
+    series = ['car', 'con'].map(c => SIZES.map(n => [n, mean(results.filter(r => r.c === c && r.n === n).map(r => r.rt))]));
+    const sc = slope(series[0]), sj = slope(series[1]);
+    const f = v => (Math.round(v) || 0).toLocaleString('it-IT');
+    st.textContent = `Fatto. Pendenza: caratteristica ≈ ${f(sc)} ms per elemento, congiunzione ≈ ${f(sj)} ms per elemento${errors ? ` (${errors} tocchi fuori bersaglio)` : ''}.`;
+    document.getElementById('ex-cap').textContent = 'In laboratorio, con risposte da tastiera, la ricerca per caratteristica resta sotto i 10 ms per elemento e quella per congiunzione si aggira sui 20–30 ms quando il bersaglio c’è (Wolfe, 1998). Qui il tempo comprende anche lo spostamento della mano verso il bersaglio, e ogni punto è la media di due sole schermate: i numeri sono indicativi, ma di solito la linea della congiunzione sale più ripida.';
+    chartBox.hidden = false; drawChart();
+  }
+  function drawChart() {
+    if (!series || chartBox.hidden) return;
+    const W = chart.clientWidth, H = chart.clientHeight; if (!W) return;
+    const m = { l: 62, r: W < 520 ? 20 : 170, t: 18, b: 44 };
+    const ymax = Math.max(...series.flat().map(p => p[1])) * 1.15;
+    const X = n => m.l + (W - m.l - m.r) * (n - 0) / 26, Y = v => m.t + (H - m.t - m.b) * (1 - v / ymax);
+    const step = [100, 200, 250, 500, 1000, 2000].find(v => ymax / v <= 6) || 5000;
+    let s = '';
+    for (let v = 0; v <= ymax; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${Y(v) + 5}" text-anchor="end" font-size="13" fill="var(--ink2)">${v.toLocaleString('it-IT')} ms</text>`;
+    SIZES.forEach(n => s += `<text x="${X(n)}" y="${H - m.b + 20}" text-anchor="middle" font-size="13" fill="var(--ink2)">${n}</text>`);
+    s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle" font-size="13" fill="var(--ink2)">numero di elementi</text>`;
+    const cols = ['var(--cya)', 'var(--vio)'], names = ['caratteristica', 'congiunzione'];
+    series.forEach((pts, k) => {
+      s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]) + ',' + Y(p[1])).join('')}" fill="none" stroke="${cols[k]}" stroke-width="3"/>`;
+      pts.forEach(p => s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${cols[k]}"/>`);
+      const last = pts[pts.length - 1];
+      if (W >= 520) s += `<text x="${X(last[0]) + 12}" y="${Y(last[1]) + 5 + (k ? (series[1][2][1] < series[0][2][1] ? 14 : -4) : (series[0][2][1] <= series[1][2][1] ? 14 : -4))}" font-size="13" fill="${cols[k]}" font-weight="600">${names[k]}</text>`;
+    });
+    if (W < 520) s += `<text x="${m.l}" y="${m.t + 4}" font-size="13" fill="var(--cya)" font-weight="600">caratteristica</text><text x="${m.l + 110}" y="${m.t + 4}" font-size="13" fill="var(--vio)" font-weight="600">congiunzione</text>`;
+    chart.innerHTML = s;
+  }
+  const roC = new ResizeObserver(drawChart); roC.observe(chart);
+}
+</script>
+</body>
+</html>

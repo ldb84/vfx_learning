@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come vede l’occhio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Literata:opsz,wght@7..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.blind{background:#f3f1ea;border-radius:12px;border:1px solid var(--line)}
+.blind svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body data-page="occhio.html">
+<header class="topbar"><b>Percezione visiva</b><button class="btn" type="button" aria-controls="side">Indice</button></header>
+<div class="layout">
+<nav class="side" id="side" aria-label="Indice del corso"></nav>
+<main class="main">
+
+<div class="col">
+<h1>Come vede l’occhio</h1>
+<p class="lead">L’occhio vede nitido solo in una zona grande quanto un pollice a braccio teso. Tutto il resto è sfocato, e l’immagine completa che sembra di vedere è montata dal cervello a partire da tante occhiate rapide.</p>
+</div>
+
+<figure class="fig wide">
+  <div class="stage"><canvas id="fov" width="1280" height="720" aria-label="Simulazione della visione foveale su una scena sintetica: nitida attorno al puntatore, sempre più sfocata allontanandosi"></canvas><span class="hint" id="fov-hint">Sposta il puntatore o il dito sull’immagine</span></div>
+  <div class="ctrls">
+    <div class="ctrl"><label for="fov-ang">Angolo coperto dalla larghezza dell’immagine</label><div class="row"><input id="fov-ang" type="range" min="10" max="60" step="1" value="44"><output id="fov-ang-o">44°</output></div></div>
+    <div class="ctrl"><label for="fov-gain">Intensità dell’effetto</label><div class="row"><input id="fov-gain" type="range" min="1" max="6" step="0.5" value="4"><output id="fov-gain-o">×4</output></div></div>
+    <div class="ctrl">Sovrapposizioni<label class="chk"><input id="fov-ring" type="checkbox" checked> Mostra i 2° centrali (fovea)</label></div>
+  </div>
+  <figcaption>Il punto sotto il puntatore è il centro dello sguardo. Con lo sguardo fermo lì, l’occhio riceve dal resto della scena solo un’immagine sempre più povera di dettagli: i cartelli si leggono solo quando ci si va sopra. Il valore di partenza di 44° corrisponde a uno schermo da cinema visto dalla fila centrale (tabella nella sezione <a href="#angolo">Angolo visivo</a>); con angoli piccoli, come quello di un telefono, quasi tutta l’immagine resta vicina al centro. Il modello usato è spiegato nella sezione <a href="#acuita">Acuità</a>.</figcaption>
+</figure>
+
+<div class="col">
+<div class="goal"><b>In questa pagina</b>
+<ul>
+  <li>perché l’occhio ha un centro nitido e una periferia povera di dettagli, e quanto è piccolo quel centro;</li>
+  <li>come si misura la grandezza di un’immagine per l’occhio (gradi di angolo visivo) e perché lo stesso shot cambia da uno schermo all’altro;</li>
+  <li>come l’occhio esplora una scena a salti, con fissazioni e saccadi;</li>
+  <li>perché l’immagine completa che si «vede» è una ricostruzione, e cosa la periferia sa fare meglio del centro.</li>
+</ul></div>
+
+<h2 id="fovea">Un sensore nitido solo al centro <span class="prova mis">misurato</span></h2>
+<p>La <span class="t" data-t="retina">retina</span> è il sottile strato sul fondo dell’occhio che trasforma la luce in segnali nervosi. I suoi <span class="t" data-t="fotorecettori">fotorecettori</span> sono di due tipi: i <span class="t" data-t="coni">coni</span>, che lavorano con buona luce e distinguono i colori, e i <span class="t" data-t="bastoncelli">bastoncelli</span>, molto più sensibili ma ciechi ai colori. Una retina media contiene circa 4,6 milioni di coni e 92 milioni di bastoncelli: sono i valori medi contati su otto retine da Curcio e colleghi (1990).</p>
+<p>I coni però non sono distribuiti in modo uniforme. Si ammassano in una zona minuscola, la <span class="t" data-t="fovea">fovea</span>, dove la densità arriva in media a 199.000 coni per millimetro quadrato, con grandi differenze da persona a persona: da circa 100.000 a 324.000 (stesso studio). Al centro della fovea, su un diametro di 0,35 mm, i bastoncelli mancano del tutto. Allontanandosi dal centro i coni si diradano rapidamente e i segnali di molti fotorecettori vengono raccolti insieme: la risoluzione crolla.</p>
+<p>Nel campo visivo la fovea corrisponde a circa i 2° centrali. Un riferimento pratico: il pollice tenuto a braccio teso copre circa 2°, come ha verificato O’Shea (1991) misurando mani e braccia di 118 studenti. Tutto il resto del <span class="t" data-t="campo">campo visivo</span>, largo circa 200° in orizzontale, è visto con risoluzione via via più bassa.</p>
+<div class="box lavoro"><b>Un paragone dalla computer grafica</b>L’occhio funziona come il <span class="t" data-t="foveated">foveated rendering</span> dei visori VR, che calcola a piena risoluzione solo la zona dove l’utente sta guardando. La differenza è che l’occhio lo fa da sempre, e in modo molto più spinto: fuori dai 2° centrali la risoluzione scende subito a una frazione.</div>
+<p>Un effetto curioso della distribuzione dei fotorecettori: di notte una stella debole si vede meglio guardando un po’ di lato, perché così la sua luce cade fuori dalla fovea, dove ci sono i bastoncelli.</p>
+
+<h2 id="angolo" data-short="Angolo visivo">Misurare in gradi: l’angolo visivo</h2>
+<p>Per l’occhio conta quanto spazio un oggetto occupa sulla retina, e questo dipende sia dalla sua grandezza sia dalla sua distanza. Un pollice a braccio teso e uno schermo da cinema lontano possono occupare lo stesso spazio. Per questo la percezione si misura in gradi di <span class="t" data-t="angolo">angolo visivo</span>: l’angolo che un oggetto forma all’occhio.</p>
+<div class="formula">
+  <div class="f"><i>θ</i> = 2 · arctan <span class="frac"><span><i>s</i></span><span>2 <i>d</i></span></span></div>
+  <p class="legge"><b>Si legge:</b> theta è uguale a due volte l’arcotangente di esse fratto due di.</p>
+  <dl>
+    <dt>θ</dt><dd>angolo visivo, in gradi</dd>
+    <dt>s</dt><dd>grandezza dell’oggetto, per esempio la larghezza dell’immagine sullo schermo</dd>
+    <dt>d</dt><dd>distanza tra l’occhio e l’oggetto, nella stessa unità di <i>s</i></dd>
+    <dt>arctan</dt><dd>arcotangente: la funzione che restituisce l’angolo a partire dal rapporto tra i due cateti di un triangolo rettangolo (qui metà della grandezza e distanza)</dd>
+  </dl>
+</div>
+<p>La formula divide l’oggetto in due metà, calcola l’angolo di ciascuna metà con il triangolo rettangolo che forma con l’occhio, e lo raddoppia. Esempio: un monitor con un’immagine larga 60 cm, guardato da 70 cm, dà θ = 2 · arctan(30 / 70) = 2 · 23,2° = 46,4°.</p>
+<p>La tabella applica la formula a schermi diversi. Larghezze dell’immagine e distanze sono valori scelti come esempio, tipici di ciascuna situazione; l’ultima colonna, «Fovea», dice quale parte della larghezza dell’immagine cade nei 2° della fovea (2° diviso l’angolo).</p>
+<div class="scroll"><table>
+  <thead><tr><th>Schermo</th><th class="n">Larghezza</th><th class="n">Distanza</th><th class="n">Angolo</th><th class="n">Fovea</th></tr></thead>
+  <tbody>
+    <tr><td>Telefono orizzontale</td><td class="n">14 cm</td><td class="n">35 cm</td><td class="n">22,6°</td><td class="n">8,8%</td></tr>
+    <tr><td>Portatile</td><td class="n">31 cm</td><td class="n">55 cm</td><td class="n">31,5°</td><td class="n">6,4%</td></tr>
+    <tr><td>TV da 55 pollici</td><td class="n">121 cm</td><td class="n">2,5 m</td><td class="n">27,2°</td><td class="n">7,4%</td></tr>
+    <tr><td>Monitor da 27 pollici</td><td class="n">60 cm</td><td class="n">70 cm</td><td class="n">46,4°</td><td class="n">4,3%</td></tr>
+    <tr><td>Cinema, fila centrale</td><td class="n">12 m</td><td class="n">15 m</td><td class="n">43,6°</td><td class="n">4,6%</td></tr>
+  </tbody>
+</table></div>
+<p>In sala o su un monitor grande da vicino la fovea copre meno del 5% della larghezza del fotogramma; su un telefono quasi il 9%. Lo stesso shot, quindi, chiede all’occhio un lavoro diverso: sul grande schermo servono più occhiate, e più ampie, per esplorare l’inquadratura.</p>
+
+<h2 id="acuita" data-short="Acuità">Quanto cala la nitidezza fuori dal centro <span class="prova mis">misurato</span></h2>
+<p>L’<span class="t" data-t="acuita">acuità visiva</span> è la capacità di distinguere dettagli fini. Si misura con il <span class="t" data-t="mar">minimo angolo risolvibile</span>: il dettaglio più piccolo che l’occhio riesce a separare. Per una vista normale, i classici 10/10, vale 1 <span class="t" data-t="arcmin">minuto d’arco</span>, cioè 1/60 di grado: è il valore della definizione internazionale dell’acuità visiva, usato per costruire le tavole con gli anelli di Landolt (norma ISO 8596).</p>
+<p>Allontanandosi dal centro dello sguardo, l’acuità cala prima in fretta e poi più lentamente. La distanza dal centro dello sguardo si chiama <span class="t" data-t="eccentricita">eccentricità</span> e si misura in gradi. Una formula semplice descrive bene il calo misurato:</p>
+<div class="formula">
+  <div class="f"><i>a</i>(<i>E</i>) = <span class="frac"><span><i>E</i><sub>2</sub></span><span><i>E</i><sub>2</sub> + <i>E</i></span></span></div>
+  <p class="legge"><b>Si legge:</b> a di E è uguale a E due fratto E due più E.</p>
+  <dl>
+    <dt>a(E)</dt><dd>acuità all’eccentricità <i>E</i>, come frazione di quella al centro (1 = come al centro, 0,5 = metà)</dd>
+    <dt>E</dt><dd>eccentricità, in gradi</dd>
+    <dt>E<sub>2</sub></dt><dd>l’eccentricità alla quale l’acuità si dimezza: per l’acuità vale circa 2° (valore riassunto nella rassegna di Strasburger e colleghi, 2011)</dd>
+  </dl>
+</div>
+<p>Con <i>E</i> = 0 la frazione vale 1; con <i>E</i> = <i>E</i><sub>2</sub> vale 1/2. In modo equivalente, il minimo angolo risolvibile cresce in linea retta con l’eccentricità: a 2° serve un dettaglio grande il doppio che al centro, a 10° sei volte, a 20° undici volte.</p>
+<div class="grid2">
+  <figure class="fig" style="margin:0"><div class="svgbox" style="height:280px"><svg id="acu" role="img" aria-label="Grafico dell'acuità relativa in funzione dell'eccentricità, da 0 a 30 gradi"></svg></div>
+  <figcaption>Acuità relativa secondo la formula, con <i>E</i><sub>2</sub> = 2°. Il crollo è concentrato nei primi gradi.</figcaption></figure>
+  <div class="scroll"><table>
+    <thead><tr><th class="n">Eccentricità</th><th class="n">Acuità relativa</th><th class="n">Dettaglio minimo</th></tr></thead>
+    <tbody>
+      <tr><td class="n">0°</td><td class="n">100%</td><td class="n">1′</td></tr>
+      <tr><td class="n">2°</td><td class="n">50%</td><td class="n">2′</td></tr>
+      <tr><td class="n">5°</td><td class="n">29%</td><td class="n">3,5′</td></tr>
+      <tr><td class="n">10°</td><td class="n">17%</td><td class="n">6′</td></tr>
+      <tr><td class="n">20°</td><td class="n">9%</td><td class="n">11′</td></tr>
+      <tr><td class="n">30°</td><td class="n">6%</td><td class="n">16′</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<p>Il valore di <i>E</i><sub>2</sub> cambia secondo la capacità misurata: la sensibilità al contrasto o il riconoscimento di lettere calano con ritmi diversi dall’acuità, cioè con valori di <i>E</i><sub>2</sub> diversi (stessa rassegna). Il numero da ricordare è l’ordine di grandezza: a pochi gradi dal centro si è già persa metà della risoluzione.</p>
+<div class="box limite"><b>Come funziona la simulazione in alto</b>Per ogni pixel la pagina calcola l’eccentricità rispetto al puntatore (distanza in pixel divisa per i pixel che corrispondono a un grado, ricavati dall’angolo scelto) e ricava con la formula quanto deve essere grande il dettaglio minimo; poi sfoca il pixel di conseguenza, lasciando nitido il centro. Con intensità ×1 la sfocatura corrisponde alla sola perdita di acuità prevista dalla formula ed è appena percepibile: chi legge guarda lo schermo con i propri occhi, e la propria periferia sfoca già a sua volta. I valori più alti, fino a ×6, esagerano l’effetto per renderlo visibile; il valore di partenza ×4 è scelto per questo. La simulazione non mostra l’<a href="#periferia">affollamento</a>, che in periferia toglie più informazione della sola sfocatura.</div>
+
+<h2 id="saccadi">Fissazioni e saccadi <span class="prova mis">misurato</span></h2>
+<p>Per vedere nitido ciò che interessa, l’occhio deve puntarci la fovea. Lo fa con salti rapidissimi, le <span class="t" data-t="saccade">saccadi</span>, separati da brevi soste, le <span class="t" data-t="fissazione">fissazioni</span>, durante le quali l’occhio resta quasi fermo e raccoglie informazioni.</p>
+<ul>
+  <li>Guardando una scena si fanno circa tre saccadi al secondo, e una fissazione dura in media circa 300 ms, con grande variabilità attorno a questo valore (Nuthmann e colleghi, 2010; Henderson e Choi, 2015).</li>
+  <li>Tra un punto e l’altro di una scena le saccadi sono di solito ampie 2–4° (valori riportati da Cronin e colleghi, 2020).</li>
+  <li>Una saccade piccola, come quelle tipiche delle scene, dura tra 20 e 40 ms (Nicolas e colleghi, 2021); i salti più ampi durano di più.</li>
+</ul>
+<figure class="fig"><div class="svgbox" style="height:130px"><svg id="tl" role="img" aria-label="Sequenza di nove fissazioni e otto saccadi in circa tre secondi"></svg></div>
+<figcaption>Tre secondi di esplorazione di una scena: nove fissazioni separate da otto saccadi. Le durate sono valori scelti come esempio attorno alla media di 300 ms (la media qui è 291 ms); le saccadi sono fissate a 35 ms, dentro l’intervallo 20–40 ms.</figcaption></figure>
+<p>Durante una saccade l’immagine sulla retina scorre velocissima, eppure non si vede nessuna scia. La sensibilità visiva cala poco prima del salto e torna poco dopo: è la <span class="t" data-t="soppressione">soppressione saccadica</span>. Una prova semplice: allo specchio, spostando lo sguardo da un occhio all’altro, i propri occhi non si vedono mai muoversi, mentre una persona accanto li vede benissimo.</p>
+<p>La visione è quindi fatta a scatti: una serie di istantanee nitide prese in punti scelti, separate da brevi intervalli in cui la visione è attenuata. Quali punti vengono scelti è il tema delle pagine 2 e 3.</p>
+
+<h2 id="ricostruzione" data-short="Una ricostruzione">L’immagine completa è una ricostruzione <span class="prova mis">misurato</span></h2>
+<p>Il nervo ottico esce dall’occhio attraversando la retina in un punto, il <span class="t" data-t="disco">disco ottico</span>, dove non ci sono fotorecettori. Nel campo visivo corrisponde alla <span class="t" data-t="macchia">macchia cieca</span>: una zona centrata a circa 16° dal centro verso l’esterno e 2° sotto l’orizzontale, larga circa 6° e alta circa 7° (Ling e colleghi, 2021, che riassumono le misure precedenti). È grande: un volto largo 15 cm visto da 2 metri copre circa 4,3° e ci starebbe dentro tutto. Eppure nessuno vede un buco nel proprio campo visivo.</p>
+<figure class="fig">
+<div class="blind"><svg viewBox="0 0 600 220" role="img" aria-label="Prova della macchia cieca: un punto nero e una croce sulla prima riga, una linea interrotta e una croce sulla seconda">
+  <text x="16" y="66" font-size="16" fill="#555">1</text>
+  <circle cx="120" cy="60" r="14" fill="#1b1d24"/>
+  <g stroke="#1b1d24" stroke-width="4"><line x1="468" y1="60" x2="492" y2="60"/><line x1="480" y1="48" x2="480" y2="72"/></g>
+  <text x="16" y="166" font-size="16" fill="#555">2</text>
+  <g stroke="#b3322b" stroke-width="8"><line x1="40" y1="160" x2="106" y2="160"/><line x1="134" y1="160" x2="200" y2="160"/></g>
+  <g stroke="#1b1d24" stroke-width="4"><line x1="468" y1="160" x2="492" y2="160"/><line x1="480" y1="148" x2="480" y2="172"/></g>
+</svg></div>
+<figcaption>Chiudere l’occhio destro e guardare con il sinistro la croce della riga 1. Partire vicini allo schermo e allontanarsi lentamente senza staccare lo sguardo dalla croce: a una distanza pari a circa 3,6 volte la distanza tra croce e punto, il punto sparisce. Il fattore 3,6 viene dalla posizione della macchia cieca: 1 / tan(15,5°) ≈ 3,6, usando 15,5° come valore medio tra le misure riportate. Alla stessa distanza, guardando la croce della riga 2, la linea rossa appare continua.</figcaption>
+</figure>
+<p>Il punto non lascia un buco nero: la zona si riempie del colore dello sfondo. Nella seconda riga il cervello va oltre e prolunga la linea attraverso l’interruzione. È il <span class="t" data-t="riempimento">riempimento percettivo</span>: il cervello completa le zone senza informazione con ciò che le circonda. Ling e colleghi (2021) sottolineano che le prove fisiologiche e psicologiche indicano un processo attivo di inferenza, non una semplice mancata percezione del vuoto.</p>
+<p>La macchia cieca è solo il caso più evidente. Periferia sfocata, visione attenuata durante le saccadi, buco nel campo visivo: nessuna di queste cose si nota, perché ciò che si «vede» è un modello del mondo che il cervello aggiorna a ogni fissazione. Le conseguenze di questa ricostruzione, come la difficoltà a notare cambiamenti anche grandi, sono il tema della pagina 3.</p>
+
+<h2 id="periferia">Cosa sa fare la periferia</h2>
+<p>La periferia non è soltanto una versione sfocata del centro: perde certe capacità molto più di altre.</p>
+<h3>Affollamento <span class="prova mis">misurato</span></h3>
+<p>In periferia un oggetto circondato da altri vicini non si riconosce più, anche se da solo sarebbe abbastanza grande da vedersi: è l’<span class="t" data-t="affollamento">affollamento</span>. La distanza sotto la quale gli oggetti si mescolano è circa la metà dell’eccentricità (legge di Bouma, 1970; Strasburger, 2020): a 10° dal centro, due oggetti più vicini di circa 5° si confondono.</p>
+<figure class="fig"><div class="svgbox"><svg viewBox="0 0 700 120" role="img" aria-label="Prova dell'affollamento: una croce al centro, una R isolata a sinistra e una R tra due lettere a destra">
+  <g stroke="var(--ink)" stroke-width="3"><line x1="340" y1="60" x2="360" y2="60"/><line x1="350" y1="50" x2="350" y2="70"/></g>
+  <g font-family="Inter, sans-serif" font-size="30" font-weight="600" fill="var(--ink)" text-anchor="middle">
+    <text x="110" y="71">R</text>
+    <text x="560" y="71">K</text><text x="590" y="71">R</text><text x="620" y="71">Z</text>
+  </g>
+</svg></div>
+<figcaption>Guardare fisso la croce al centro. La R isolata a sinistra si riconosce; la R al centro del gruppo a destra, alla stessa distanza dalla croce, diventa un insieme confuso. La spaziatura tra le lettere a destra è un ottavo della loro distanza dalla croce, molto sotto la metà prevista dalla legge di Bouma; poiché il rapporto non cambia con la distanza dallo schermo, la prova funziona su qualunque dispositivo.</figcaption></figure>
+<p>È per questo che la sfocatura da sola descrive male la periferia: la simulazione in cima alla pagina mostra un’immagine sfocata ma ordinata, mentre in periferia gli elementi vicini tendono a fondersi in una «tessitura» indistinta.</p>
+<h3>Sfarfallii e cambiamenti nel tempo <span class="prova mis">misurato</span></h3>
+<p>Se la risoluzione dei dettagli crolla, la sensibilità ai cambiamenti rapidi no. La <span class="t" data-t="cff">frequenza critica di fusione</span>, cioè la frequenza oltre la quale una luce che lampeggia sembra continua, con buona luce cresce di 5–15 Hz passando dalla fovea alla periferia vicina, e cala solo oltre i 30–60° di eccentricità (Hartmann e colleghi, 1979). Misure più recenti, fatte per il rendering nei visori, trovano lo stesso andamento, con i valori più alti nella periferia vicina e media (Krajancich e colleghi, 2021). In pratica: uno sfarfallio può vedersi meglio con la coda dell’occhio che guardandolo direttamente.</p>
+<h3>Il colpo d’occhio <span class="prova mis">misurato</span></h3>
+<p>Anche senza dettagli, la periferia basta a cogliere l’insieme di una scena: che tipo di luogo è, dove sono le masse principali, dove c’è qualcosa di diverso. Proprio queste informazioni grossolane servono a decidere dove mandare la prossima fissazione (rassegna di Strasburger e colleghi, 2011).</p>
+
+<h2 id="lavoro" data-short="Per cinema e VFX">Cosa significa per cinema e VFX</h2>
+<div class="box lavoro"><b>Chi controlla e chi guarda</b>Chi fa compositing guarda lo shot in loop, ingrandito, spostando la fovea su ogni angolo: vede difetti che lo spettatore, con una sola visione e lo sguardo guidato, ha poche occasioni di vedere nitidi. Vale anche il contrario: chi controlla in loop non vede lo shot come lo vedrà lo spettatore. Guardarlo almeno una volta a schermo intero, alla velocità reale e senza cercare difetti, aiuta a capire dove va lo sguardo <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Lo stesso shot su schermi diversi</b>In sala la fovea copre il 4–5% della larghezza del fotogramma, su un telefono quasi il 9% (tabella della sezione <a href="#angolo">Angolo visivo</a>). Sul grande schermo i bordi dell’inquadratura sono più periferici e l’occhio deve fare salti più ampi per raggiungerli: un dettaglio nell’angolo ha meno probabilità di essere guardato, a meno che qualcosa non ci porti lo sguardo. Su un telefono tutta l’immagine sta entro circa 11° dal centro. Conviene giudicare uno shot nella condizione di visione a cui è destinato <span class="prova mes">regola di mestiere</span>.</div>
+<div class="box lavoro"><b>Lontano dal centro d’interesse non vuol dire invisibile</b>La periferia perde i dettagli fermi, non i cambiamenti. Un difetto statico e fine lontano da dove si guarda ha buone probabilità di passare inosservato; un difetto che cambia nel tempo, come un bordo di roto che «balla», una grana che cambia da un fotogramma all’altro o un elemento che sfarfalla, può essere colto proprio con la coda dell’occhio, e attirare lo sguardo verso di sé (pagina 2). La prima parte di questo consiglio è una deduzione dalle misure di acuità e di sensibilità agli sfarfallii, non un esperimento sugli spettatori di film <span class="prova mes">regola di mestiere</span>.</div>
+
+<h2 id="sintesi">In sintesi</h2>
+<ul>
+  <li>La fovea copre circa 2° del campo visivo, la larghezza di un pollice a braccio teso: solo lì la visione è nitida.</li>
+  <li>L’acuità si dimezza già a circa 2° dal centro e a 20° è circa un decimo.</li>
+  <li>La grandezza di un’immagine per l’occhio si misura in gradi e dipende da schermo e distanza: in sala la fovea copre meno del 5% della larghezza del fotogramma.</li>
+  <li>L’occhio esplora a salti: circa tre fissazioni al secondo, di circa 300 ms ciascuna, separate da saccadi durante le quali la visione è attenuata.</li>
+  <li>Macchia cieca, periferia sfocata e saccadi non si notano: l’immagine completa è una ricostruzione del cervello.</li>
+  <li>La periferia perde dettagli e separazione tra oggetti vicini, ma resta sensibile agli sfarfallii e coglie l’insieme della scena.</li>
+</ul>
+
+<h2 id="fonti">Fonti di questa pagina</h2>
+<ul class="fonti">
+  <li>Curcio C. A., Sloan K. R., Kalina R. E., Hendrickson A. E. (1990). <a href="https://doi.org/10.1002/cne.902920402">Human photoreceptor topography</a>. Journal of Comparative Neurology 292(4): 497–523.</li>
+  <li>O’Shea R. P. (1991). <a href="https://doi.org/10.1068/p200415">Thumb’s rule tested: visual angle of thumb’s width is about 2 deg</a>. Perception 20(3): 415–418.</li>
+  <li>Strasburger H., Rentschler I., Jüttner M. (2011). <a href="https://doi.org/10.1167/11.5.13">Peripheral vision and pattern recognition: a review</a>. Journal of Vision 11(5): 13.</li>
+  <li>ISO 8596, Ophthalmic optics — Visual acuity testing — Standard and clinical optotypes and their presentation (definizione dell’acuità con l’anello di Landolt).</li>
+  <li>Nuthmann A., Smith T. J., Engbert R., Henderson J. M. (2010). CRISP: a computational model of fixation durations in scene viewing. Psychological Review 117(2): 382–405.</li>
+  <li>Henderson J. M., Choi W. (2015). Neural correlates of fixation duration during real-world scene viewing: evidence from fixation-related (FIRE) fMRI. Journal of Cognitive Neuroscience 27(6): 1137–1145.</li>
+  <li>Cronin D. A., Hall E. H., Goold J. E., Hayes T. R., Henderson J. M. (2020). <a href="https://doi.org/10.3389/fpsyg.2019.02915">Eye movements in real-world scene photographs: general characteristics and effects of viewing task</a>. Frontiers in Psychology 10: 2915.</li>
+  <li>Nicolas G., Castet E., Rabier A., Kristensen E., Dojat M., Guérin-Dugué A. (2021). <a href="https://doi.org/10.1167/jov.21.11.19">Neural correlates of intra-saccadic motion perception</a>. Journal of Vision 21(11): 19.</li>
+  <li>Ling X., Silson E. H., McIntosh R. D. (2021). <a href="https://doi.org/10.1371/journal.pone.0254195">Did you see it? A Python tool for psychophysical assessment of the human blind spot</a>. PLoS ONE 16(11): e0254195.</li>
+  <li>Bouma H. (1970). Interaction effects in parafoveal letter recognition. Nature 226: 177–178.</li>
+  <li>Strasburger H. (2020). <a href="https://doi.org/10.1177/2041669520913052">Seven myths on crowding and peripheral vision</a>. i-Perception 11(3).</li>
+  <li>Hartmann E., Lachenmayr B., Brettel H. (1979). The peripheral critical flicker frequency. Vision Research 19(9): 1019–1023.</li>
+  <li>Krajancich B., Kellnhofer P., Wetzstein G. (2021). A perceptual model for eccentricity-dependent spatio-temporal flicker fusion and its applications to foveated graphics. ACM Transactions on Graphics 40(4), SIGGRAPH 2021.</li>
+</ul>
+
+<nav class="pn" aria-label="Pagine"></nav>
+</div>
+</main>
+</div>
+<script src="assets/glossario.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/salienza.js"></script>
+<script src="assets/course.js"></script>
+<script>
+{
+  /* simulazione della visione foveale */
+  const cv = document.getElementById('fov'), ctx = cv.getContext('2d');
+  const W = 1280, H = 720;
+  const base = document.createElement('canvas'); base.width = W; base.height = H;
+  const bx = base.getContext('2d', { willReadFrequently: true });
+  Scene.draw(bx, W, H, 'piazza', { ombrello: 'rosso' });
+  const src = bx.getImageData(0, 0, W, H).data;
+  const SIG = [0, 0.75, 1.5, 3, 6, 12, 24];
+  const levels = SIG.map(s => {
+    if (!s) return src;
+    const out = new Uint8ClampedArray(src.length), ch = new Float32Array(W * H);
+    for (let c = 0; c < 3; c++) {
+      for (let i = 0; i < W * H; i++) ch[i] = src[i * 4 + c];
+      const b = Salienza.blur(ch, W, H, s);
+      for (let i = 0; i < W * H; i++) out[i * 4 + c] = b[i];
+    }
+    for (let i = 0; i < W * H; i++) out[i * 4 + 3] = 255;
+    return out;
+  });
+  const img = ctx.createImageData(W, H), od = img.data;
+  const ang = document.getElementById('fov-ang'), gain = document.getElementById('fov-gain'), ring = document.getElementById('fov-ring');
+  let fx = W * 0.86, fy = H * 0.385, pending = false;
+  const maxD = Math.ceil(Math.hypot(W, H)) + 2, li = new Uint8Array(maxD), lf = new Float32Array(maxD);
+  function render() {
+    pending = false;
+    const ppd = W / +ang.value, g = +gain.value, top = SIG.length - 1;
+    for (let d = 0; d < maxD; d++) {
+      const E = d / ppd;
+      const s = g * 0.5 * (E / 2 / 60) * ppd; // sfocatura in più rispetto al centro: metà del dettaglio minimo, in pixel
+      let t = s <= 0 ? 0 : s < 0.75 ? s / 0.75 : 1 + Math.log2(s / 0.75);
+      t = Math.min(t, top - 1e-6); li[d] = Math.floor(t); lf[d] = t - li[d];
+    }
+    for (let y = 0; y < H; y++) {
+      const dy = y - fy;
+      for (let x = 0; x < W; x++) {
+        const d = Math.round(Math.sqrt((x - fx) * (x - fx) + dy * dy)), k = li[d], f = lf[d];
+        const A = levels[k], B = levels[k + 1], p = (y * W + x) * 4;
+        od[p] = A[p] + (B[p] - A[p]) * f; od[p + 1] = A[p + 1] + (B[p + 1] - A[p + 1]) * f; od[p + 2] = A[p + 2] + (B[p + 2] - A[p + 2]) * f; od[p + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    if (ring.checked) {
+      ctx.save(); ctx.strokeStyle = '#7fe3f2'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);
+      ctx.beginPath(); ctx.arc(fx, fy, ppd, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = '600 20px Inter, sans-serif'; ctx.fillStyle = '#7fe3f2'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(15,15,25,.7)'; ctx.strokeText('2°', fx + ppd + 6, fy - ppd * 0.6); ctx.fillText('2°', fx + ppd + 6, fy - ppd * 0.6);
+      ctx.restore();
+    }
+    document.getElementById('fov-ang-o').textContent = ang.value + '°';
+    document.getElementById('fov-gain-o').textContent = '×' + String(gain.value).replace('.', ',');
+  }
+  const req = () => { if (!pending) { pending = true; requestAnimationFrame(render); } };
+  const hint = document.getElementById('fov-hint');
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); fx = (e.clientX - r.left) * W / r.width; fy = (e.clientY - r.top) * H / r.height; hint.hidden = true; req(); });
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); fx = (e.clientX - r.left) * W / r.width; fy = (e.clientY - r.top) * H / r.height; hint.hidden = true; req(); });
+  [ang, gain, ring].forEach(el => el.addEventListener('input', req));
+  render();
+
+  /* grafico dell'acuità */
+  const acu = document.getElementById('acu');
+  const drawAcu = () => {
+    const Wd = acu.clientWidth, Hd = acu.clientHeight; if (!Wd) return;
+    const m = { l: 50, r: 18, t: 16, b: 42 }, X = e => m.l + (Wd - m.l - m.r) * e / 30, Y = a => m.t + (Hd - m.t - m.b) * (1 - a);
+    let s = '';
+    [0, 0.25, 0.5, 0.75, 1].forEach(a => { s += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(a)}" y2="${Y(a)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${Y(a) + 5}" font-size="13" text-anchor="end" fill="var(--ink2)">${a * 100}%</text>`; });
+    const step = Wd < 420 ? 10 : 5;
+    for (let e = 0; e <= 30; e += step) s += `<text x="${X(e)}" y="${Hd - m.b + 20}" font-size="13" text-anchor="middle" fill="var(--ink2)">${e}°</text>`;
+    s += `<text x="${(m.l + Wd - m.r) / 2}" y="${Hd - 6}" font-size="13" text-anchor="middle" fill="var(--ink2)">eccentricità</text>`;
+    let d = ''; for (let e = 0; e <= 30.001; e += 0.25) d += (e ? 'L' : 'M') + X(e).toFixed(1) + ',' + Y(2 / (2 + e)).toFixed(1);
+    s += `<path d="${d}" fill="none" stroke="var(--vio)" stroke-width="3"/>`;
+    s += `<line x1="${X(2)}" x2="${X(2)}" y1="${Y(0.5)}" y2="${Y(0)}" stroke="var(--cya)" stroke-dasharray="4 4"/><circle cx="${X(2)}" cy="${Y(0.5)}" r="5" fill="var(--cya)"/><text x="${X(2) + 10}" y="${Y(0.5) - 8}" font-size="13" fill="var(--ink)" style="paint-order:stroke;stroke:var(--surf);stroke-width:4px">E₂ = 2°: metà acuità</text>`;
+    [10, 20].forEach(e => { s += `<circle cx="${X(e)}" cy="${Y(2 / (2 + e))}" r="4" fill="var(--vio)"/><text x="${X(e)}" y="${Y(2 / (2 + e)) - 10}" font-size="13" text-anchor="middle" fill="var(--ink)" style="paint-order:stroke;stroke:var(--surf);stroke-width:4px">${Math.round(200 / (2 + e))}%</text>`; });
+    acu.innerHTML = s;
+  };
+  const roA = new ResizeObserver(drawAcu); roA.observe(acu);
+
+  /* sequenza di fissazioni e saccadi */
+  const tl = document.getElementById('tl');
+  const FIX = [230, 310, 180, 420, 260, 350, 200, 290, 380], SAC = 35;
+  const drawTL = () => {
+    const Wd = tl.clientWidth, Hd = tl.clientHeight; if (!Wd) return;
+    const m = { l: 12, r: 14, t: 36, b: 30 }, T = 3000, X = t => m.l + (Wd - m.l - m.r) * t / T, bh = Hd - m.t - m.b;
+    let s = '', t = 0;
+    FIX.forEach((d, i) => {
+      s += `<rect x="${X(t)}" y="${m.t}" width="${X(t + d) - X(t)}" height="${bh}" rx="4" fill="var(--cya-soft)" stroke="var(--cya)"/>`;
+      if (Wd >= 560) s += `<text x="${(X(t) + X(t + d)) / 2}" y="${m.t + bh / 2 + 5}" text-anchor="middle" font-size="13" fill="var(--ink)">${d}</text>`;
+      t += d;
+      if (i < FIX.length - 1) { s += `<rect x="${X(t)}" y="${m.t}" width="${Math.max(2, X(t + SAC) - X(t))}" height="${bh}" fill="var(--amb)"/>`; t += SAC; }
+    });
+    for (let k = 0; k <= 3; k++) s += `<line x1="${X(k * 1000)}" x2="${X(k * 1000)}" y1="${Hd - m.b + 2}" y2="${Hd - m.b + 7}" stroke="var(--ink2)"/><text x="${X(k * 1000)}" y="${Hd - 8}" font-size="13" text-anchor="${k === 0 ? 'start' : k === 3 ? 'end' : 'middle'}" fill="var(--ink2)">${k} s</text>`;
+    s += `<rect x="${m.l}" y="9" width="14" height="14" rx="3" fill="var(--cya-soft)" stroke="var(--cya)"/><text x="${m.l + 20}" y="21" font-size="13" fill="var(--ink)">fissazione${Wd >= 560 ? ' (ms)' : ''}</text>`;
+    const lx = m.l + (Wd >= 560 ? 150 : 104);
+    s += `<rect x="${lx}" y="9" width="6" height="14" fill="var(--amb)"/><text x="${lx + 12}" y="21" font-size="13" fill="var(--ink)">saccade${Wd >= 560 ? ', visione attenuata' : ''}</text>`;
+    tl.innerHTML = s;
+  };
+  const roT = new ResizeObserver(drawTL); roT.observe(tl);
+}
+</script>
+</body>
+</html>
