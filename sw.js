@@ -1,5 +1,5 @@
 // Cambia VERSIONE ogni volta che aggiorni un corso: la app scarica la nuova copia.
-const VERSIONE = 'corsi-v4';
+const VERSIONE = 'corsi-v5';
 const FILES = [
   './',
   './index.html',
@@ -27,7 +27,47 @@ const FILES = [
   './corsi/percezione/assets/style.css',
   './corsi/prospettiva/index.html',
   './corsi/python-nuke/index.html',
-  './corsi/color-correction/index.html'
+  './corsi/color-correction/index.html',
+  './corsi/color-correction/img/fig01.png',
+  './corsi/color-correction/img/fig02.png',
+  './corsi/color-correction/img/fig03.png',
+  './corsi/color-correction/img/fig04.png',
+  './corsi/color-correction/img/fig05.png',
+  './corsi/color-correction/img/fig06.png',
+  './corsi/color-correction/img/fig07.png',
+  './corsi/color-correction/img/fig08.png',
+  './corsi/color-correction/img/fig09.png',
+  './corsi/color-correction/img/fig10.png',
+  './corsi/color-correction/img/fig11.png',
+  './corsi/color-correction/img/fig12.png',
+  './corsi/color-correction/img/fig13.png',
+  './corsi/color-correction/img/fig14.png',
+  './corsi/color-correction/img/fig15.png',
+  './corsi/color-correction/img/fig16.png',
+  './corsi/color-correction/img/fig17.png',
+  './corsi/color-correction/img/fig18.png',
+  './corsi/color-correction/img/fig19.png',
+  './corsi/color-correction/img/fig20.png',
+  './corsi/color-correction/img/fig21.png',
+  './corsi/color-correction/img/fig22.png',
+  './corsi/color-correction/img/fig23.png',
+  './corsi/color-correction/img/fig24.png',
+  './corsi/color-correction/img/fig25.png',
+  './corsi/color-correction/img/fig26.png',
+  './corsi/color-correction/img/fig27.png',
+  './corsi/color-correction/img/fig28.png',
+  './corsi/color-correction/img/fig29.png',
+  './corsi/color-correction/img/fig30.png',
+  './corsi/color-correction/img/fig31.png',
+  './corsi/color-correction/img/fig32.png',
+  './corsi/color-correction/img/fig33.png',
+  './corsi/color-correction/img/fig34.png',
+  './corsi/color-correction/img/fig35.png',
+  './corsi/color-correction/img/fig36.png',
+  './corsi/color-correction/img/fig37.png',
+  './corsi/color-correction/img/fig38.png',
+  './corsi/color-correction/img/fig39.png',
+  './corsi/color-correction/img/fig40.png'
 ];
 
 self.addEventListener('install', e => {
